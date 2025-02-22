@@ -1,2 +1,41 @@
-package com.example.myapplication.View;public class ResetPasswordActivity {
+package com.example.myapplication.View;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import com.example.myapplication.R;
+import com.example.myapplication.Controller.AuthController;
+
+public class ResetPasswordActivity extends AppCompatActivity {
+    private EditText editTextEmail;
+    private Button buttonResetPassword;
+    private AuthController authController;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_reset_password);
+
+        editTextEmail = findViewById(R.id.editTextEmail);
+        buttonResetPassword = findViewById(R.id.buttonResetPassword);
+        authController = new AuthController();
+
+        buttonResetPassword.setOnClickListener(v -> {
+            String email = editTextEmail.getText().toString().trim();
+            authController.resetPassword(email, new AuthController.ResetPasswordCallback() {
+                @Override
+                public void onSuccess() {
+                    Toast.makeText(ResetPasswordActivity.this, "Reset password email sent", Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+
+                @Override
+                public void onFailure(String error) {
+                    Toast.makeText(ResetPasswordActivity.this, "Failed to send reset email: " + error, Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
+    }
 }
