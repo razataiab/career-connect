@@ -1,0 +1,73 @@
+package com.example.myapplication.View;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.example.myapplication.R;
+import com.example.myapplication.Controller.EventController;
+import com.example.myapplication.Model.Event;
+import com.example.myapplication.View.Adapters.EventAdapter;
+import java.util.List;
+
+public class EventSearchActivity extends AppCompatActivity {
+    private EventController eventController;
+    private EditText editTextQuery, editTextLocation, editTextCompany;
+    private Button buttonSearch;
+    private RecyclerView recyclerViewResults;
+    private EventAdapter adapter;
+    private BottomNavigationView bottomNavigationView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_event_search);
+
+        eventController = new EventController(this);
+        editTextQuery = findViewById(R.id.editTextQuery);
+        editTextLocation = findViewById(R.id.editTextLocation);
+        editTextCompany = findViewById(R.id.editTextCompany);
+        buttonSearch = findViewById(R.id.buttonSearch);
+        recyclerViewResults = findViewById(R.id.recyclerViewResults);
+        bottomNavigationView = findViewById(R.id.bottomNavigationView);
+
+        recyclerViewResults.setLayoutManager(new LinearLayoutManager(this));
+
+        buttonSearch.setOnClickListener(v -> {
+            String query = editTextQuery.getText().toString().trim();
+            String location = editTextLocation.getText().toString().trim();
+            String company = editTextCompany.getText().toString().trim();
+            List<Event> results = eventController.searchEvents(query, location, company);
+            adapter = new EventAdapter(results);
+            recyclerViewResults.setAdapter(adapter);
+        });
+
+        // Set up bottom navigation
+//        bottomNavigationView.setOnNavigationItemSelectedListener(item -> {
+//            switch (item.getItemId()) {
+//                case R.id.navigation_home:
+//                    startActivity(new Intent(EventSearchActivity.this, UserDashboardActivity.class));
+//                    return true;
+//                case R.id.navigation_search:
+//                    // Already on search
+//                    return true;
+//                case R.id.navigation_create_reminder:
+//                    startActivity(new Intent(EventSearchActivity.this, CreateReminderActivity.class));
+//                    return true;
+//                case R.id.navigation_reminder_list:
+//                    startActivity(new Intent(EventSearchActivity.this, ReminderListActivity.class));
+//                    return true;
+//                case R.id.navigation_profile:
+//                    startActivity(new Intent(EventSearchActivity.this, ProfileActivity.class));
+//                    return true;
+//                default:
+//                    return false;
+//            }
+//        });
+//        bottomNavigationView.setSelectedItemId(R.id.navigation_search);
+    }
+}

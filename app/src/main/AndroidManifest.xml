@@ -24,7 +24,8 @@
         <activity android:name=".View.LoginActivity" />
         <activity android:name=".View.RegisterActivity" />
         <activity android:name=".View.ResetPasswordActivity" />
-        <activity android:name=".View.MainActivity" />
+        <activity android:name=".View.UserDashboardActivity" />
+        <activity android:name=".View.UpcomingEventsActivity" />
     </application>
 
 </manifest>

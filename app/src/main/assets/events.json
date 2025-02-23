@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1",
+    "name": "Tech Conference 2023",
+    "date": "2023-11-15T09:00:00Z",
+    "location": "San Francisco, CA",
+    "company": "TechCorp"
+  },
+  {
+    "id": "2",
+    "name": "Startup Pitch Night",
+    "date": "2023-11-20T18:00:00Z",
+    "location": "New York, NY",
+    "company": "InnovateInc"
+  },
+  {
+    "id": "3",
+    "name": "AI Workshop",
+    "date": "2023-11-25T10:00:00Z",
+    "location": "Seattle, WA",
+    "company": "AIGurus"
+  }
+]
