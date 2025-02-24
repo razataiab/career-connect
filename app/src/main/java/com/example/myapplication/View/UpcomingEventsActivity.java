@@ -26,18 +26,12 @@ public class UpcomingEventsActivity extends AppCompatActivity implements Navigat
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_upcoming_events);
 
-        // Initialize components
         eventController = new EventController(this);
         recyclerView = findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // Initialize bottom navigation
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
-
-        // Set the home item as selected first
         bottomNavigationView.setSelectedItemId(R.id.navigation_home);
-
-        // Then set the listener
         bottomNavigationView.setOnItemSelectedListener(this);
 
         List<Event> upcomingEvents = eventController.getEventsInNextTenDays();
@@ -49,19 +43,19 @@ public class UpcomingEventsActivity extends AppCompatActivity implements Navigat
         int itemId = item.getItemId();
 
         if (itemId == R.id.navigation_home) {
-            // Do nothing if already in home section
+            startActivity(new Intent(this, UserDashboardActivity.class));
             return true;
         } else if (itemId == R.id.navigation_search) {
             startActivity(new Intent(this, EventSearchActivity.class));
             return true;
         } else if (itemId == R.id.navigation_create_reminder) {
-            startActivity(new Intent(UpcomingEventsActivity.this, CreateReminderActivity.class));
+            startActivity(new Intent(this, CreateReminderActivity.class));
             return true;
         } else if (itemId == R.id.navigation_reminder_list) {
-            startActivity(new Intent(UpcomingEventsActivity.this, ReminderListActivity.class));
+            startActivity(new Intent(this, ReminderListActivity.class));
             return true;
         } else if (itemId == R.id.navigation_profile) {
-            startActivity(new Intent(UpcomingEventsActivity.this, ProfileActivity.class));
+            startActivity(new Intent(this, ProfileActivity.class));
             return true;
         }
 

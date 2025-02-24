@@ -26,6 +26,10 @@
         <activity android:name=".View.ResetPasswordActivity" />
         <activity android:name=".View.UserDashboardActivity" />
         <activity android:name=".View.UpcomingEventsActivity" />
+        <activity android:name=".View.EventSearchActivity" />
+        <activity android:name=".View.CreateReminderActivity" />
+        <activity android:name=".View.ReminderListActivity" />
+        <activity android:name=".View.ProfileActivity" />
     </application>
 
 </manifest>
