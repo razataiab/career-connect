@@ -2,22 +2,22 @@ package com.example.myapplication.View;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.TextView;
-import android.widget.Toast;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.navigation.NavigationBarView;
 import com.example.myapplication.R;
 import com.example.myapplication.Controller.EventController;
 import com.example.myapplication.Model.Event;
 import com.example.myapplication.View.Adapters.EventAdapter;
 import java.util.List;
 
-public class UserDashboardActivity extends AppCompatActivity {
+public class UserDashboardActivity extends AppCompatActivity implements NavigationBarView.OnItemSelectedListener {
     private EventController eventController;
     private EventAdapter upcomingAdapter, nearbyAdapter;
     private RecyclerView recyclerViewUpcoming, recyclerViewNearby;
@@ -37,7 +37,13 @@ public class UserDashboardActivity extends AppCompatActivity {
         textViewSeeAll = findViewById(R.id.textViewSeeAll);
         recyclerViewUpcoming = findViewById(R.id.recyclerViewUpcoming);
         recyclerViewNearby = findViewById(R.id.recyclerViewNearby);
+
+        // Initialize bottom navigation
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
+        bottomNavigationView.setOnItemSelectedListener(this);
+
+        // Set the home item as selected
+        bottomNavigationView.setSelectedItemId(R.id.navigation_home);
 
         recyclerViewUpcoming.setLayoutManager(new LinearLayoutManager(this));
         recyclerViewNearby.setLayoutManager(new LinearLayoutManager(this));
@@ -61,49 +67,31 @@ public class UserDashboardActivity extends AppCompatActivity {
             Intent intent = new Intent(UserDashboardActivity.this, UpcomingEventsActivity.class);
             startActivity(intent);
         });
-
-        // Set up bottom navigation
-//        bottomNavigationView.setOnNavigationItemSelectedListener(item -> {
-//            switch (item.getItemId()) {
-//                case R.id.navigation_home:
-//                    // Already on home
-//                    return true;
-//                case R.id.navigation_search:
-//                    startActivity(new Intent(UserDashboardActivity.this, EventSearchActivity.class));
-//                    return true;
-//                case R.id.navigation_create_reminder:
-//                    startActivity(new Intent(UserDashboardActivity.this, CreateReminderActivity.class));
-//                    return true;
-//                case R.id.navigation_reminder_list:
-//                    startActivity(new Intent(UserDashboardActivity.this, ReminderListActivity.class));
-//                    return true;
-//                case R.id.navigation_profile:
-//                    startActivity(new Intent(UserDashboardActivity.this, ProfileActivity.class));
-//                    return true;
-//                default:
-//                    return false;
-//            }
-//        });
-//        bottomNavigationView.setSelectedItemId(R.id.navigation_home);
     }
 
-//    @Override
-//    public boolean onCreateOptionsMenu(Menu menu) {
-//        getMenuInflater().inflate(R.menu.toolbar_menu, menu);
-//        return true;
-//    }
-//
-//    @Override
-//    public boolean onOptionsItemSelected(MenuItem item) {
-//        switch (item.getItemId()) {
-//            case R.id.action_notifications:
-//                Toast.makeText(this, "Notifications clicked", Toast.LENGTH_SHORT).show();
-//                return true;
-//            case R.id.action_settings:
-//                Toast.makeText(this, "Settings clicked", Toast.LENGTH_SHORT).show();
-//                return true;
-//            default:
-//                return super.onOptionsItemSelected(item);
-//        }
-//    }
+    @Override
+    public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+        int itemId = item.getItemId();
+
+        if (itemId == R.id.navigation_home) {
+            // Already on home
+            return true;
+        } else if (itemId == R.id.navigation_search) {
+            startActivity(new Intent(UserDashboardActivity.this, EventSearchActivity.class));
+            return true;
+        } else if (itemId == R.id.navigation_create_reminder) {
+            startActivity(new Intent(UserDashboardActivity.this, CreateReminderActivity.class));
+            return true;
+        } else if (itemId == R.id.navigation_reminder_list) {
+            startActivity(new Intent(UserDashboardActivity.this, ReminderListActivity.class));
+            return true;
+        } else if (itemId == R.id.navigation_profile) {
+            startActivity(new Intent(UserDashboardActivity.this, ProfileActivity.class));
+            return true;
+        }
+
+        return false;
+    }
 }
+
+// when clicked on see all to view all the upcoming events , it takes you back to dashbaord instead of upcoming events activity page
