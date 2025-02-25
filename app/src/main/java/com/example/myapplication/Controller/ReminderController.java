@@ -20,7 +20,7 @@ public class ReminderController {
     private final String userId;
 
     public ReminderController() {
-        db = FirebaseDatabase.getInstance().getReference();
+        db = FirebaseDatabase.getInstance("https://career-connect-668f6-default-rtdb.firebaseio.com/").getReference("Reminders");
         userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
     }
 

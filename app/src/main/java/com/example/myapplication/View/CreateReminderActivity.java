@@ -16,6 +16,7 @@ import com.example.myapplication.Model.Event;
 import com.example.myapplication.Model.Reminder;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Date;
 
 public class CreateReminderActivity extends AppCompatActivity implements NavigationBarView.OnItemSelectedListener {
     private EditText editTextName, editTextDate, editTextLocation, editTextTime;
@@ -65,8 +66,17 @@ public class CreateReminderActivity extends AppCompatActivity implements Navigat
         }
 
         Reminder reminder = new Reminder();
+
+        try {
+            Date parsedDate = dateFormat.parse(dateStr); // Parse date string
+            reminder.setDate(parsedDate.getTime()); // Set milliseconds
+        } catch (ParseException e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Invalid date format", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         reminder.setName(name);
-        reminder.setDate(Long.parseLong(dateStr));
         reminder.setLocation(location);
         reminder.setTime(time);
 
@@ -74,7 +84,7 @@ public class CreateReminderActivity extends AppCompatActivity implements Navigat
             @Override
             public void onSuccess() {
                 Toast.makeText(CreateReminderActivity.this, "Reminder saved", Toast.LENGTH_SHORT).show();
-                finish();
+                finish(); // Close the activity after saving
             }
 
             @Override

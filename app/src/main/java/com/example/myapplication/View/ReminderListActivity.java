@@ -42,6 +42,10 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
     }
 
     private void loadReminders() {
+        // Clear previous adapters
+        upcomingAdapter = null;
+        pastAdapter = null;
+
         reminderController.getUpcomingReminders(new ReminderController.ReminderCallback() {
             @Override
             public void onSuccess(List<Reminder> reminders) {
@@ -88,5 +92,11 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
             return true;
         }
         return false;
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadReminders(); // Reload reminders
     }
 }
