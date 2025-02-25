@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1",
+    "name": "Tech Conference 2023",
+    "description": "A conference for tech enthusiasts to learn about the latest innovations.",
+    "date": "2023-11-15T09:00:00Z",
+    "location": "San Francisco, CA",
+    "companies": ["TechCorp", "InnovateInc", "AIGurus"]
+  },
+  {
+    "id": "2",
+    "name": "Startup Pitch Night",
+    "description": "An evening where startups pitch their ideas to investors.",
+    "date": "2023-11-20T18:00:00Z",
+    "location": "New York, NY",
+    "companies": ["StartupHub", "VentureCapitalCo"]
+  },
+  {
+    "id": "3",
+    "name": "AI Workshop",
+    "description": "A hands-on workshop on artificial intelligence and machine learning.",
+    "date": "2023-11-25T10:00:00Z",
+    "location": "Seattle, WA",
+    "companies": ["AIGurus", "MachineLearningLtd"]
+  },
+  {
+    "id": "4",
+    "name": "Green Energy Summit",
+    "description": "Discussing the future of renewable energy sources.",
+    "date": "2023-12-01T08:30:00Z",
+    "location": "Austin, TX",
+    "companies": ["GreenTech", "SolarSolutions"]
+  },
+  {
+    "id": "5",
+    "name": "Healthcare Innovation Forum",
+    "description": "Exploring new technologies in healthcare.",
+    "date": "2023-12-05T14:00:00Z",
+    "location": "Boston, MA",
+    "companies": ["HealthTech", "MedInnovate"]
+  },
+  {
+    "id": "6",
+    "name": "Fintech Conference",
+    "description": "A gathering of financial technology professionals.",
+    "date": "2023-12-10T09:00:00Z",
+    "location": "Chicago, IL",
+    "companies": ["FinTechCorp", "BankingInnovations"]
+  }
+]
