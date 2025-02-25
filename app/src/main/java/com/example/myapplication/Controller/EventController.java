@@ -2,7 +2,6 @@ package com.example.myapplication.Controller;
 
 import android.content.Context;
 import com.example.myapplication.Model.Event;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -34,11 +33,16 @@ public class EventController {
                 JSONObject jsonObject = jsonArray.getJSONObject(i);
                 String id = jsonObject.getString("id");
                 String name = jsonObject.getString("name");
+                String description = jsonObject.getString("description");
                 String dateStr = jsonObject.getString("date");
                 Date date = dateFormat.parse(dateStr);
                 String location = jsonObject.getString("location");
-                String company = jsonObject.getString("company");
-                Event event = new Event(id, name, date, location, company);
+                JSONArray companiesArray = jsonObject.getJSONArray("companies");
+                List<String> companies = new ArrayList<>();
+                for (int j = 0; j < companiesArray.length(); j++) {
+                    companies.add(companiesArray.getString(j));
+                }
+                Event event = new Event(id, name, description, date, location, companies);
                 events.add(event);
             }
         } catch (IOException | JSONException | ParseException e) {
@@ -48,6 +52,7 @@ public class EventController {
     }
 
     public List<Event> getUpcomingEvents() {
+        // Implement logic to filter upcoming events based on date
         List<Event> allEvents = getAllEvents();
         List<Event> upcoming = new ArrayList<>();
         Date now = new Date();
@@ -59,29 +64,10 @@ public class EventController {
         return upcoming;
     }
 
-    public List<Event> getEventsNearby(String location) {
-        List<Event> allEvents = getAllEvents();
-        List<Event> nearby = new ArrayList<>();
-        for (Event event : allEvents) {
-            if (event.getLocation().equalsIgnoreCase(location)) {
-                nearby.add(event);
-            }
-        }
-        return nearby;
-    }
-
-    public List<Event> getEventsInNextTenDays() {
-        List<Event> allEvents = getAllEvents();
-        List<Event> nextTenDays = new ArrayList<>();
-        Date now = new Date();
-        Date tenDaysLater = new Date(now.getTime() + 10 * 24 * 60 * 60 * 1000);
-        for (Event event : allEvents) {
-            Date eventDate = event.getDate();
-            if (eventDate.after(now) && eventDate.before(tenDaysLater)) {
-                nextTenDays.add(event);
-            }
-        }
-        return nextTenDays;
+    public List<Event> getEventsNearby(String userLocation) {
+        // Implement logic to filter nearby events based on location
+        // For simplicity, returning all events for now
+        return getAllEvents();
     }
 
     public List<Event> searchEvents(String query, String location, String company) {
@@ -91,7 +77,7 @@ public class EventController {
             boolean matches = true;
             if (query != null && !query.isEmpty()) {
                 if (!event.getName().toLowerCase().contains(query.toLowerCase()) &&
-                        !event.getCompany().toLowerCase().contains(query.toLowerCase())) {
+                        !event.getDescription().toLowerCase().contains(query.toLowerCase())) {
                     matches = false;
                 }
             }
@@ -101,7 +87,14 @@ public class EventController {
                 }
             }
             if (company != null && !company.isEmpty()) {
-                if (!event.getCompany().toLowerCase().contains(company.toLowerCase())) {
+                boolean companyMatch = false;
+                for (String c : event.getCompanies()) {
+                    if (c.toLowerCase().contains(company.toLowerCase())) {
+                        companyMatch = true;
+                        break;
+                    }
+                }
+                if (!companyMatch) {
                     matches = false;
                 }
             }
@@ -122,5 +115,19 @@ public class EventController {
         }
         bufferedReader.close();
         return stringBuilder.toString();
+    }
+
+    public List<Event> getEventsInNextTenDays() {
+        List<Event> allEvents = getAllEvents();
+        List<Event> upcoming = new ArrayList<>();
+        Date now = new Date();
+        long TEN_DAYS_IN_MILLIS = 10L * 24 * 60 * 60 * 1000; // 10 days in millis
+        Date tenDaysLater = new Date(now.getTime() + TEN_DAYS_IN_MILLIS);
+        for (Event event : allEvents) {
+            if (event.getDate().after(now) && event.getDate().before(tenDaysLater)) {
+                upcoming.add(event);
+            }
+        }
+        return upcoming;
     }
 }

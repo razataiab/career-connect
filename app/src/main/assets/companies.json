@@ -1,50 +1,302 @@
 [
   {
     "id": "1",
-    "name": "Tech Conference 2023",
-    "description": "A conference for tech enthusiasts to learn about the latest innovations.",
-    "date": "2023-11-15T09:00:00Z",
-    "location": "San Francisco, CA",
-    "companies": ["TechCorp", "InnovateInc", "AIGurus"]
+    "name": "TechCorp",
+    "description": "A leading technology company specializing in software development.",
+    "field": "Technology"
   },
   {
     "id": "2",
-    "name": "Startup Pitch Night",
-    "description": "An evening where startups pitch their ideas to investors.",
-    "date": "2023-11-20T18:00:00Z",
-    "location": "New York, NY",
-    "companies": ["StartupHub", "VentureCapitalCo"]
+    "name": "InnovateInc",
+    "description": "InnovateInc focuses on disruptive technologies and startups.",
+    "field": "Technology"
   },
   {
     "id": "3",
-    "name": "AI Workshop",
-    "description": "A hands-on workshop on artificial intelligence and machine learning.",
-    "date": "2023-11-25T10:00:00Z",
-    "location": "Seattle, WA",
-    "companies": ["AIGurus", "MachineLearningLtd"]
+    "name": "AIGurus",
+    "description": "Experts in artificial intelligence and machine learning solutions.",
+    "field": "Technology"
   },
   {
     "id": "4",
-    "name": "Green Energy Summit",
-    "description": "Discussing the future of renewable energy sources.",
-    "date": "2023-12-01T08:30:00Z",
-    "location": "Austin, TX",
-    "companies": ["GreenTech", "SolarSolutions"]
+    "name": "StartupHub",
+    "description": "A hub for startups to connect and grow.",
+    "field": "Technology"
   },
   {
     "id": "5",
-    "name": "Healthcare Innovation Forum",
-    "description": "Exploring new technologies in healthcare.",
-    "date": "2023-12-05T14:00:00Z",
-    "location": "Boston, MA",
-    "companies": ["HealthTech", "MedInnovate"]
+    "name": "VentureCapitalCo",
+    "description": "Investing in innovative tech startups.",
+    "field": "Finance"
   },
   {
     "id": "6",
-    "name": "Fintech Conference",
-    "description": "A gathering of financial technology professionals.",
-    "date": "2023-12-10T09:00:00Z",
-    "location": "Chicago, IL",
-    "companies": ["FinTechCorp", "BankingInnovations"]
+    "name": "MachineLearningLtd",
+    "description": "Specialists in machine learning applications.",
+    "field": "Technology"
+  },
+  {
+    "id": "7",
+    "name": "GreenTech",
+    "description": "Developing sustainable energy solutions.",
+    "field": "Energy"
+  },
+  {
+    "id": "8",
+    "name": "SolarSolutions",
+    "description": "Providing solar energy installations and services.",
+    "field": "Energy"
+  },
+  {
+    "id": "9",
+    "name": "HealthTech",
+    "description": "Innovating in medical technology and devices.",
+    "field": "Healthcare"
+  },
+  {
+    "id": "10",
+    "name": "MedInnovate",
+    "description": "Focused on healthcare innovation and research.",
+    "field": "Healthcare"
+  },
+  {
+    "id": "11",
+    "name": "FinTechCorp",
+    "description": "Leading financial technology solutions provider.",
+    "field": "Finance"
+  },
+  {
+    "id": "12",
+    "name": "BankingInnovations",
+    "description": "Revolutionizing banking with technology.",
+    "field": "Finance"
+  },
+  {
+    "id": "13",
+    "name": "DataDrivenSolutions",
+    "description": "Providing data analytics and insights.",
+    "field": "Technology"
+  },
+  {
+    "id": "14",
+    "name": "CloudTech",
+    "description": "Experts in cloud computing and storage.",
+    "field": "Technology"
+  },
+  {
+    "id": "15",
+    "name": "EnergyInnovators",
+    "description": "Innovating in renewable energy technologies.",
+    "field": "Energy"
+  },
+  {
+    "id": "16",
+    "name": "BioTechAdvancements",
+    "description": "Advancing biotechnology research.",
+    "field": "Healthcare"
+  },
+  {
+    "id": "17",
+    "name": "SecureSystems",
+    "description": "Specializing in cybersecurity solutions.",
+    "field": "Technology"
+  },
+  {
+    "id": "18",
+    "name": "EduTechSolutions",
+    "description": "Developing educational technology platforms.",
+    "field": "Education"
+  },
+  {
+    "id": "19",
+    "name": "HealthSystems",
+    "description": "Improving healthcare delivery systems.",
+    "field": "Healthcare"
+  },
+  {
+    "id": "20",
+    "name": "EcoEnergy",
+    "description": "Promoting eco-friendly energy solutions.",
+    "field": "Energy"
+  },
+  {
+    "id": "21",
+    "name": "FinServe",
+    "description": "Offering financial services and technology.",
+    "field": "Finance"
+  },
+  {
+    "id": "22",
+    "name": "TechVentures",
+    "description": "Investing in cutting-edge technology ventures.",
+    "field": "Technology"
+  },
+  {
+    "id": "23",
+    "name": "AIInnovations",
+    "description": "Pioneering AI-driven solutions.",
+    "field": "Technology"
+  },
+  {
+    "id": "24",
+    "name": "GreenSolutions",
+    "description": "Providing green technology consulting.",
+    "field": "Energy"
+  },
+  {
+    "id": "25",
+    "name": "HealthInnovators",
+    "description": "Innovating in healthcare technology.",
+    "field": "Healthcare"
+  },
+  {
+    "id": "26",
+    "name": "QuantumTech",
+    "description": "Exploring quantum computing applications.",
+    "field": "Technology"
+  },
+  {
+    "id": "27",
+    "name": "NanoTechSolutions",
+    "description": "Developing nanotechnology products.",
+    "field": "Technology"
+  },
+  {
+    "id": "28",
+    "name": "WindEnergyCo",
+    "description": "Specializing in wind energy installations.",
+    "field": "Energy"
+  },
+  {
+    "id": "29",
+    "name": "MedTechInnovations",
+    "description": "Advancing medical technology research.",
+    "field": "Healthcare"
+  },
+  {
+    "id": "30",
+    "name": "FinTechVentures",
+    "description": "Investing in financial technology startups.",
+    "field": "Finance"
+  },
+  {
+    "id": "31",
+    "name": "CyberSecure",
+    "description": "Providing cybersecurity consulting services.",
+    "field": "Technology"
+  },
+  {
+    "id": "32",
+    "name": "EduInnovate",
+    "description": "Innovating in educational technology.",
+    "field": "Education"
+  },
+  {
+    "id": "33",
+    "name": "HealthCareSystems",
+    "description": "Improving healthcare systems efficiency.",
+    "field": "Healthcare"
+  },
+  {
+    "id": "34",
+    "name": "EcoTech",
+    "description": "Developing eco-friendly technology solutions.",
+    "field": "Energy"
+  },
+  {
+    "id": "35",
+    "name": "FinServeInnovations",
+    "description": "Offering innovative financial services.",
+    "field": "Finance"
+  },
+  {
+    "id": "36",
+    "name": "TechStartups",
+    "description": "Supporting technology startup growth.",
+    "field": "Technology"
+  },
+  {
+    "id": "37",
+    "name": "AIResearch",
+    "description": "Conducting AI research and development.",
+    "field": "Technology"
+  },
+  {
+    "id": "38",
+    "name": "GreenEnergyCo",
+    "description": "Promoting green energy solutions.",
+    "field": "Energy"
+  },
+  {
+    "id": "39",
+    "name": "HealthTechResearch",
+    "description": "Researching healthcare technology advancements.",
+    "field": "Healthcare"
+  },
+  {
+    "id": "40",
+    "name": "FinTechSolutions",
+    "description": "Providing financial technology solutions.",
+    "field": "Finance"
+  },
+  {
+    "id": "41",
+    "name": "SecureTech",
+    "description": "Specializing in secure technology solutions.",
+    "field": "Technology"
+  },
+  {
+    "id": "42",
+    "name": "EduTechInnovations",
+    "description": "Developing innovative educational technology.",
+    "field": "Education"
+  },
+  {
+    "id": "43",
+    "name": "HealthCareInnovations",
+    "description": "Innovating in healthcare delivery.",
+    "field": "Healthcare"
+  },
+  {
+    "id": "44",
+    "name": "EcoSolutions",
+    "description": "Offering eco-friendly technology consulting.",
+    "field": "Energy"
+  },
+  {
+    "id": "45",
+    "name": "FinInnovate",
+    "description": "Innovating in financial services.",
+    "field": "Finance"
+  },
+  {
+    "id": "46",
+    "name": "TechGrowth",
+    "description": "Supporting technology company growth.",
+    "field": "Technology"
+  },
+  {
+    "id": "47",
+    "name": "AIdomination",
+    "description": "Leading AI solution providers.",
+    "field": "Technology"
+  },
+  {
+    "id": "48",
+    "name": "GreenTechInnovations",
+    "description": "Innovating in green technology.",
+    "field": "Energy"
+  },
+  {
+    "id": "49",
+    "name": "HealthTechSolutions",
+    "description": "Providing healthcare technology solutions.",
+    "field": "Healthcare"
+  },
+  {
+    "id": "50",
+    "name": "FinTechGrowth",
+    "description": "Supporting financial technology company growth.",
+    "field": "Finance"
   }
 ]

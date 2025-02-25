@@ -30,6 +30,7 @@
         <activity android:name=".View.CreateReminderActivity" />
         <activity android:name=".View.ReminderListActivity" />
         <activity android:name=".View.ProfileActivity" />
+        <activity android:name=".View.EventDetailsActivity" />
     </application>
 
 </manifest>

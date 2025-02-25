@@ -1,5 +1,6 @@
 package com.example.myapplication.View.Adapters;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapplication.R;
 import com.example.myapplication.Model.Event;
+import com.example.myapplication.View.EventDetailsActivity;
 import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Locale;
@@ -33,7 +35,13 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.textViewName.setText(event.getName());
         holder.textViewDate.setText(dateFormat.format(event.getDate()));
         holder.textViewLocation.setText(event.getLocation());
-        holder.textViewCompany.setText(event.getCompany());
+        holder.textViewCompany.setText(String.join(", ", event.getCompanies()));
+
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), EventDetailsActivity.class);
+            intent.putExtra("event", event);
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override

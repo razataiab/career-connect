@@ -46,6 +46,11 @@ public class EventSearchActivity extends AppCompatActivity implements Navigation
 
         recyclerViewResults.setLayoutManager(new LinearLayoutManager(this));
 
+        // Initially load all events
+        List<Event> allEvents = eventController.getAllEvents();
+        adapter = new EventAdapter(allEvents);
+        recyclerViewResults.setAdapter(adapter);
+
         buttonSearch.setOnClickListener(v -> {
             String query = editTextQuery.getText().toString().trim();
             String location = editTextLocation.getText().toString().trim();
