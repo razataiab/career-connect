@@ -11,9 +11,11 @@ import java.util.List;
 
 public class CompanyAdapter extends RecyclerView.Adapter<CompanyAdapter.CompanyViewHolder> {
     private List<String> companies;
+    private OnCompanyClickListener listener;
 
-    public CompanyAdapter(List<String> companies) {
+    public CompanyAdapter(List<String> companies, OnCompanyClickListener listener) {
         this.companies = companies;
+        this.listener = listener;
     }
 
     @NonNull
@@ -25,7 +27,9 @@ public class CompanyAdapter extends RecyclerView.Adapter<CompanyAdapter.CompanyV
 
     @Override
     public void onBindViewHolder(@NonNull CompanyViewHolder holder, int position) {
-        holder.companyName.setText(companies.get(position));
+        String companyName = companies.get(position);
+        holder.companyName.setText(companyName);
+        holder.itemView.setOnClickListener(v -> listener.onCompanyClick(companyName));
     }
 
     @Override
@@ -40,5 +44,9 @@ public class CompanyAdapter extends RecyclerView.Adapter<CompanyAdapter.CompanyV
             super(itemView);
             companyName = itemView.findViewById(R.id.textViewCompanyName);
         }
+    }
+
+    public interface OnCompanyClickListener {
+        void onCompanyClick(String companyName);
     }
 }

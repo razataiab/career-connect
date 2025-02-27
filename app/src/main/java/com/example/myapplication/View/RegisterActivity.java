@@ -31,19 +31,21 @@ public class RegisterActivity extends AppCompatActivity {
         buttonRegister.setOnClickListener(v -> {
             String email = editTextEmail.getText().toString().trim();
             String password = editTextPassword.getText().toString().trim();
-            authController.register(email, password, new AuthController.AuthCallback() {
-                @Override
-                public void onSuccess() {
-                    Toast.makeText(RegisterActivity.this, "Registration successful", Toast.LENGTH_SHORT).show();
-                    startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
-                    finish();
-                }
+            if (validateForm(email, password)) {
+                authController.register(email, password, new AuthController.AuthCallback() {
+                    @Override
+                    public void onSuccess() {
+                        Toast.makeText(RegisterActivity.this, "Registration successful", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
+                        finish();
+                    }
 
-                @Override
-                public void onFailure(String error) {
-                    Toast.makeText(RegisterActivity.this, "Registration failed: " + error, Toast.LENGTH_SHORT).show();
-                }
-            });
+                    @Override
+                    public void onFailure(String error) {
+                        Toast.makeText(RegisterActivity.this, "Registration failed: " + error, Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
         });
 
         buttonGoogleSignIn.setOnClickListener(v ->
@@ -53,5 +55,25 @@ public class RegisterActivity extends AppCompatActivity {
         textViewLogin.setOnClickListener(v ->
                 startActivity(new Intent(RegisterActivity.this, LoginActivity.class))
         );
+    }
+
+    private boolean validateForm(String email, String password) {
+        if (email.isEmpty()) {
+            editTextEmail.setError("Email is required");
+            return false;
+        }
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            editTextEmail.setError("Invalid email format");
+            return false;
+        }
+        if (password.isEmpty()) {
+            editTextPassword.setError("Password is required");
+            return false;
+        }
+        if (password.length() < 6) {
+            editTextPassword.setError("Password must be at least 6 characters");
+            return false;
+        }
+        return true;
     }
 }

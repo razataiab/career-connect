@@ -31,6 +31,9 @@
         <activity android:name=".View.ReminderListActivity" />
         <activity android:name=".View.ProfileActivity" />
         <activity android:name=".View.EventDetailsActivity" />
+        <activity android:name=".View.CompanyDetailsActivity" />
+        <activity android:name=".View.CompanyListActivity" />
+        <activity android:name=".View.SettingsActivity" />
     </application>
 
 </manifest>

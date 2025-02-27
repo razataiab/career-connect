@@ -9,53 +9,50 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.navigation.NavigationBarView;
+import com.google.firebase.auth.FirebaseAuth;
 import com.example.myapplication.R;
 import com.example.myapplication.Controller.UserController;
 import com.example.myapplication.Model.User;
 
-public class ProfileActivity extends AppCompatActivity implements NavigationBarView.OnItemSelectedListener {
-    private TextView textViewName;
+public class ProfileActivity extends AppCompatActivity implements BottomNavigationView.OnNavigationItemSelectedListener {
+    private TextView textViewName, textViewEmail;
     private EditText editTextAboutMe, editTextInterests;
-    private Button buttonSave;
+    private Button buttonSave, buttonLogout, buttonDeleteAccount;
     private BottomNavigationView bottomNavigationView;
     private UserController userController;
+    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
 
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Profile");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
         textViewName = findViewById(R.id.textViewName);
+        textViewEmail = findViewById(R.id.textViewEmail);
         editTextAboutMe = findViewById(R.id.editTextAboutMe);
         editTextInterests = findViewById(R.id.editTextInterests);
         buttonSave = findViewById(R.id.buttonSave);
+        buttonLogout = findViewById(R.id.buttonLogout);
+        buttonDeleteAccount = findViewById(R.id.buttonDeleteAccount);
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         userController = new UserController();
+        mAuth = FirebaseAuth.getInstance();
 
-        bottomNavigationView.setOnItemSelectedListener(this);
+        bottomNavigationView.setOnNavigationItemSelectedListener(this);
         bottomNavigationView.setSelectedItemId(R.id.navigation_profile);
 
         loadProfile();
 
-        buttonSave.setOnClickListener(v -> {
-            String name = textViewName.getText().toString().trim();
-            String aboutMe = editTextAboutMe.getText().toString().trim();
-            String interests = editTextInterests.getText().toString().trim();
-            User user = new User(name, aboutMe, interests);
-            userController.saveUserProfile(user, new UserController.SaveUserCallback() {
-                @Override
-                public void onSuccess() {
-                    Toast.makeText(ProfileActivity.this, "Profile saved", Toast.LENGTH_SHORT).show();
-                }
-
-                @Override
-                public void onFailure(String error) {
-                    Toast.makeText(ProfileActivity.this, "Failed to save profile: " + error, Toast.LENGTH_SHORT).show();
-                }
-            });
-        });
+        buttonSave.setOnClickListener(v -> saveProfile());
+        buttonLogout.setOnClickListener(v -> logout());
+        buttonDeleteAccount.setOnClickListener(v -> deleteAccount());
     }
 
     private void loadProfile() {
@@ -63,6 +60,7 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
             @Override
             public void onSuccess(User user) {
                 textViewName.setText(user.getName());
+                textViewEmail.setText(mAuth.getCurrentUser().getEmail());
                 editTextAboutMe.setText(user.getAboutMe());
                 editTextInterests.setText(user.getInterests());
             }
@@ -72,6 +70,51 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
                 Toast.makeText(ProfileActivity.this, "Failed to load profile: " + error, Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void saveProfile() {
+        String name = textViewName.getText().toString().trim();
+        String aboutMe = editTextAboutMe.getText().toString().trim();
+        String interests = editTextInterests.getText().toString().trim();
+        User user = new User(name, aboutMe, interests);
+        userController.saveUserProfile(user, new UserController.SaveUserCallback() {
+            @Override
+            public void onSuccess() {
+                Toast.makeText(ProfileActivity.this, "Profile saved", Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onFailure(String error) {
+                Toast.makeText(ProfileActivity.this, "Failed to save profile: " + error, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void logout() {
+        mAuth.signOut();
+        Intent intent = new Intent(ProfileActivity.this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+        finish();
+    }
+
+    private void deleteAccount() {
+        mAuth.getCurrentUser().delete()
+                .addOnSuccessListener(aVoid -> {
+                    Toast.makeText(ProfileActivity.this, "Account deleted", Toast.LENGTH_SHORT).show();
+                    startActivity(new Intent(ProfileActivity.this, LoginActivity.class));
+                    finish();
+                })
+                .addOnFailureListener(e -> Toast.makeText(ProfileActivity.this, "Failed to delete account: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     @Override

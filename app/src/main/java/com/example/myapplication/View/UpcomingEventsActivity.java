@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.MenuItem;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -26,6 +27,11 @@ public class UpcomingEventsActivity extends AppCompatActivity implements Navigat
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_upcoming_events);
 
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Upcoming Events");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
         eventController = new EventController(this);
         recyclerView = findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -37,6 +43,15 @@ public class UpcomingEventsActivity extends AppCompatActivity implements Navigat
         List<Event> upcomingEvents = eventController.getEventsInNextTenDays();
         adapter = new EventAdapter(upcomingEvents);
         recyclerView.setAdapter(adapter);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {

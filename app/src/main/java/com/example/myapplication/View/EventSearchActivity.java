@@ -7,6 +7,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -30,6 +31,11 @@ public class EventSearchActivity extends AppCompatActivity implements Navigation
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_event_search);
 
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Event Search");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
         eventController = new EventController(this);
         editTextQuery = findViewById(R.id.editTextQuery);
         editTextLocation = findViewById(R.id.editTextLocation);
@@ -37,16 +43,12 @@ public class EventSearchActivity extends AppCompatActivity implements Navigation
         buttonSearch = findViewById(R.id.buttonSearch);
         recyclerViewResults = findViewById(R.id.recyclerViewResults);
 
-        // Initialize bottom navigation
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         bottomNavigationView.setOnItemSelectedListener(this);
-
-        // Set the search item as selected
         bottomNavigationView.setSelectedItemId(R.id.navigation_search);
 
         recyclerViewResults.setLayoutManager(new LinearLayoutManager(this));
 
-        // Initially load all events
         List<Event> allEvents = eventController.getAllEvents();
         adapter = new EventAdapter(allEvents);
         recyclerViewResults.setAdapter(adapter);
@@ -62,6 +64,15 @@ public class EventSearchActivity extends AppCompatActivity implements Navigation
     }
 
     @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
 
@@ -69,7 +80,6 @@ public class EventSearchActivity extends AppCompatActivity implements Navigation
             startActivity(new Intent(EventSearchActivity.this, UserDashboardActivity.class));
             return true;
         } else if (itemId == R.id.navigation_search) {
-            // Already on search
             return true;
         } else if (itemId == R.id.navigation_create_reminder) {
             startActivity(new Intent(EventSearchActivity.this, CreateReminderActivity.class));

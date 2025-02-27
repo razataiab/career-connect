@@ -31,6 +31,7 @@ public class UserDashboardActivity extends AppCompatActivity implements Navigati
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Dashboard");
 
         eventController = new EventController(this);
         textViewLocation = findViewById(R.id.textViewLocation);

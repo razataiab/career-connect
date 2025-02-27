@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationBarView;
 import com.example.myapplication.R;
@@ -31,6 +32,11 @@ public class CreateReminderActivity extends AppCompatActivity implements Navigat
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_reminder);
 
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Create Reminder");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
         editTextName = findViewById(R.id.editTextName);
         editTextDate = findViewById(R.id.editTextDate);
         editTextLocation = findViewById(R.id.editTextLocation);
@@ -42,7 +48,6 @@ public class CreateReminderActivity extends AppCompatActivity implements Navigat
         bottomNavigationView.setOnItemSelectedListener(this);
         bottomNavigationView.setSelectedItemId(R.id.navigation_create_reminder);
 
-        // Pre-fill from event if available
         Event event = (Event) getIntent().getSerializableExtra("event");
         if (event != null) {
             editTextName.setText(event.getName());
@@ -68,8 +73,8 @@ public class CreateReminderActivity extends AppCompatActivity implements Navigat
         Reminder reminder = new Reminder();
 
         try {
-            Date parsedDate = dateFormat.parse(dateStr); // Parse date string
-            reminder.setDate(parsedDate.getTime()); // Set milliseconds
+            Date parsedDate = dateFormat.parse(dateStr);
+            reminder.setDate(parsedDate.getTime());
         } catch (ParseException e) {
             e.printStackTrace();
             Toast.makeText(this, "Invalid date format", Toast.LENGTH_SHORT).show();
@@ -84,7 +89,7 @@ public class CreateReminderActivity extends AppCompatActivity implements Navigat
             @Override
             public void onSuccess() {
                 Toast.makeText(CreateReminderActivity.this, "Reminder saved", Toast.LENGTH_SHORT).show();
-                finish(); // Close the activity after saving
+                finish();
             }
 
             @Override
@@ -92,6 +97,15 @@ public class CreateReminderActivity extends AppCompatActivity implements Navigat
                 Toast.makeText(CreateReminderActivity.this, "Failed to save reminder: " + error, Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     @Override

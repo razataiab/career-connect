@@ -10,7 +10,7 @@ import com.example.myapplication.Controller.AuthController;
 
 public class ResetPasswordActivity extends AppCompatActivity {
     private EditText editTextEmail;
-    private Button buttonResetPassword;
+    private Button buttonResetPassword, buttonGoBack;
     private AuthController authController;
 
     @Override
@@ -20,6 +20,7 @@ public class ResetPasswordActivity extends AppCompatActivity {
 
         editTextEmail = findViewById(R.id.editTextEmail);
         buttonResetPassword = findViewById(R.id.buttonResetPassword);
+        buttonGoBack = findViewById(R.id.buttonGoBack);
         authController = new AuthController();
 
         buttonResetPassword.setOnClickListener(v -> {
@@ -37,5 +38,7 @@ public class ResetPasswordActivity extends AppCompatActivity {
                 }
             });
         });
+
+        buttonGoBack.setOnClickListener(v -> finish());
     }
 }
