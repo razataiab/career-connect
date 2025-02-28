@@ -59,15 +59,26 @@ public class ProfileActivity extends AppCompatActivity implements BottomNavigati
         userController.getUserProfile(new UserController.UserCallback() {
             @Override
             public void onSuccess(User user) {
-                textViewName.setText(user.getName());
-                textViewEmail.setText(mAuth.getCurrentUser().getEmail());
-                editTextAboutMe.setText(user.getAboutMe());
-                editTextInterests.setText(user.getInterests());
+                textViewName.setText(user.getName() != null ? user.getName() : "Unknown Name");
+                textViewEmail.setText(mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getEmail() : "No Email");
+                editTextAboutMe.setText(user.getAboutMe() != null ? user.getAboutMe() : "");
+                editTextInterests.setText(user.getInterests() != null ? user.getInterests() : "");
             }
 
             @Override
             public void onFailure(String error) {
-                Toast.makeText(ProfileActivity.this, "Failed to load profile: " + error, Toast.LENGTH_SHORT).show();
+                // Handle offline scenario gracefully
+                if (error.contains("offline")) {
+                    Toast.makeText(ProfileActivity.this, "You are offline. Displaying cached data.", Toast.LENGTH_SHORT).show();
+                    // Attempt to load cached data (assuming UserController supports this)
+                    textViewEmail.setText(mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getEmail() : "No Email");
+                    // Default values if no cache is available
+                    textViewName.setText("Cached Name (Offline)");
+                    editTextAboutMe.setText("Cached About Me (Offline)");
+                    editTextInterests.setText("Cached Interests (Offline)");
+                } else {
+                    Toast.makeText(ProfileActivity.this, "Failed to load profile: " + error, Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }

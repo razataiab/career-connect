@@ -3,6 +3,7 @@ package com.example.myapplication.View;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,8 +22,9 @@ public class UserDashboardActivity extends AppCompatActivity implements Navigati
     private EventController eventController;
     private EventAdapter upcomingAdapter, nearbyAdapter;
     private RecyclerView recyclerViewUpcoming, recyclerViewNearby;
-    private TextView textViewLocation, textViewSeeAll;
+    private TextView textViewLocation, textViewSeeAll, textViewSeeAllNearby;
     private BottomNavigationView bottomNavigationView;
+    private String userLocation = "San Francisco, CA";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,39 +35,44 @@ public class UserDashboardActivity extends AppCompatActivity implements Navigati
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Dashboard");
 
+        ImageView settingsIcon = findViewById(R.id.settingsIcon);
+        settingsIcon.setOnClickListener(v -> {
+            Intent intent = new Intent(UserDashboardActivity.this, SettingsActivity.class);
+            startActivity(intent);
+        });
+
         eventController = new EventController(this);
         textViewLocation = findViewById(R.id.textViewLocation);
         textViewSeeAll = findViewById(R.id.textViewSeeAll);
+        textViewSeeAllNearby = findViewById(R.id.textViewSeeAllNearby);
         recyclerViewUpcoming = findViewById(R.id.recyclerViewUpcoming);
         recyclerViewNearby = findViewById(R.id.recyclerViewNearby);
 
-        // Initialize bottom navigation
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         bottomNavigationView.setOnItemSelectedListener(this);
-
-        // Set the home item as selected
         bottomNavigationView.setSelectedItemId(R.id.navigation_home);
 
         recyclerViewUpcoming.setLayoutManager(new LinearLayoutManager(this));
         recyclerViewNearby.setLayoutManager(new LinearLayoutManager(this));
 
-        // Hardcoded location for now (can be replaced with location services)
-        String userLocation = "San Francisco, CA";
         textViewLocation.setText("Current Location: " + userLocation);
 
-        // Load upcoming events
         List<Event> upcomingEvents = eventController.getUpcomingEvents();
         upcomingAdapter = new EventAdapter(upcomingEvents);
         recyclerViewUpcoming.setAdapter(upcomingAdapter);
 
-        // Load nearby events
         List<Event> nearbyEvents = eventController.getEventsNearby(userLocation);
         nearbyAdapter = new EventAdapter(nearbyEvents);
         recyclerViewNearby.setAdapter(nearbyAdapter);
 
-        // Handle "See all" click
         textViewSeeAll.setOnClickListener(v -> {
             Intent intent = new Intent(UserDashboardActivity.this, UpcomingEventsActivity.class);
+            startActivity(intent);
+        });
+
+        textViewSeeAllNearby.setOnClickListener(v -> {
+            Intent intent = new Intent(UserDashboardActivity.this, NearbyEventsActivity.class);
+            intent.putExtra("userLocation", userLocation);
             startActivity(intent);
         });
     }
@@ -73,26 +80,21 @@ public class UserDashboardActivity extends AppCompatActivity implements Navigati
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
-
         if (itemId == R.id.navigation_home) {
-            // Already on home
             return true;
         } else if (itemId == R.id.navigation_search) {
-            startActivity(new Intent(UserDashboardActivity.this, EventSearchActivity.class));
+            startActivity(new Intent(this, EventSearchActivity.class));
             return true;
         } else if (itemId == R.id.navigation_create_reminder) {
-            startActivity(new Intent(UserDashboardActivity.this, CreateReminderActivity.class));
+            startActivity(new Intent(this, CreateReminderActivity.class));
             return true;
         } else if (itemId == R.id.navigation_reminder_list) {
-            startActivity(new Intent(UserDashboardActivity.this, ReminderListActivity.class));
+            startActivity(new Intent(this, ReminderListActivity.class));
             return true;
         } else if (itemId == R.id.navigation_profile) {
-            startActivity(new Intent(UserDashboardActivity.this, ProfileActivity.class));
+            startActivity(new Intent(this, ProfileActivity.class));
             return true;
         }
-
         return false;
     }
 }
-
-// when clicked on see all to view all the upcoming events , it takes you back to dashbaord instead of upcoming events activity page

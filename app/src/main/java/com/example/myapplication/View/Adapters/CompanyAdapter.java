@@ -7,13 +7,14 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapplication.R;
+import com.example.myapplication.Model.Company;
 import java.util.List;
 
 public class CompanyAdapter extends RecyclerView.Adapter<CompanyAdapter.CompanyViewHolder> {
-    private List<String> companies;
+    private List<Company> companies;
     private OnCompanyClickListener listener;
 
-    public CompanyAdapter(List<String> companies, OnCompanyClickListener listener) {
+    public CompanyAdapter(List<Company> companies, OnCompanyClickListener listener) {
         this.companies = companies;
         this.listener = listener;
     }
@@ -27,9 +28,14 @@ public class CompanyAdapter extends RecyclerView.Adapter<CompanyAdapter.CompanyV
 
     @Override
     public void onBindViewHolder(@NonNull CompanyViewHolder holder, int position) {
-        String companyName = companies.get(position);
-        holder.companyName.setText(companyName);
-        holder.itemView.setOnClickListener(v -> listener.onCompanyClick(companyName));
+        Company company = companies.get(position);
+        holder.companyName.setText(company.getName());
+        holder.companyDescription.setText(company.getDescription());
+        if (listener != null) {
+            holder.itemView.setOnClickListener(v -> listener.onCompanyClick(company));
+        } else {
+            holder.itemView.setOnClickListener(null);
+        }
     }
 
     @Override
@@ -38,15 +44,16 @@ public class CompanyAdapter extends RecyclerView.Adapter<CompanyAdapter.CompanyV
     }
 
     static class CompanyViewHolder extends RecyclerView.ViewHolder {
-        TextView companyName;
+        TextView companyName, companyDescription;
 
         public CompanyViewHolder(@NonNull View itemView) {
             super(itemView);
             companyName = itemView.findViewById(R.id.textViewCompanyName);
+            companyDescription = itemView.findViewById(R.id.textViewCompanyDescription);
         }
     }
 
     public interface OnCompanyClickListener {
-        void onCompanyClick(String companyName);
+        void onCompanyClick(Company company);
     }
 }

@@ -34,6 +34,7 @@
         <activity android:name=".View.CompanyDetailsActivity" />
         <activity android:name=".View.CompanyListActivity" />
         <activity android:name=".View.SettingsActivity" />
+        <activity android:name=".View.NearbyEventsActivity" />
     </application>
 
 </manifest>

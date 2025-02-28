@@ -1,0 +1,84 @@
+package com.example.myapplication.View;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.MenuItem;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.navigation.NavigationBarView;
+import com.example.myapplication.R;
+import com.example.myapplication.Controller.EventController;
+import com.example.myapplication.Model.Event;
+import com.example.myapplication.View.Adapters.EventAdapter;
+import java.util.List;
+
+public class NearbyEventsActivity extends AppCompatActivity implements NavigationBarView.OnItemSelectedListener {
+    private EventController eventController;
+    private RecyclerView recyclerView;
+    private EventAdapter adapter;
+    private BottomNavigationView bottomNavigationView;
+    private String userLocation;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_nearby_events);
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Nearby Events");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+        eventController = new EventController(this);
+        recyclerView = findViewById(R.id.recyclerView);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        bottomNavigationView = findViewById(R.id.bottomNavigationView);
+        bottomNavigationView.setSelectedItemId(R.id.navigation_home);
+        bottomNavigationView.setOnItemSelectedListener(this);
+
+        userLocation = getIntent().getStringExtra("userLocation");
+        if (userLocation == null) {
+            userLocation = "San Francisco, CA"; // Default location
+        }
+
+        List<Event> nearbyEvents = eventController.getEventsNearby(userLocation);
+        adapter = new EventAdapter(nearbyEvents);
+        recyclerView.setAdapter(adapter);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    @Override
+    public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+        int itemId = item.getItemId();
+        if (itemId == R.id.navigation_home) {
+            startActivity(new Intent(this, UserDashboardActivity.class));
+            return true;
+        } else if (itemId == R.id.navigation_search) {
+            startActivity(new Intent(this, EventSearchActivity.class));
+            return true;
+        } else if (itemId == R.id.navigation_create_reminder) {
+            startActivity(new Intent(this, CreateReminderActivity.class));
+            return true;
+        } else if (itemId == R.id.navigation_reminder_list) {
+            startActivity(new Intent(this, ReminderListActivity.class));
+            return true;
+        } else if (itemId == R.id.navigation_profile) {
+            startActivity(new Intent(this, ProfileActivity.class));
+            return true;
+        }
+        return false;
+    }
+}

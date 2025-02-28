@@ -13,10 +13,8 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapplication.R;
-import com.example.myapplication.Controller.CompanyController;
-import com.example.myapplication.Model.Company;
 import com.example.myapplication.Model.Event;
-import com.example.myapplication.View.Adapters.CompanyAdapter;
+import com.example.myapplication.View.Adapters.CompanyNameAdapter;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 
@@ -57,17 +55,7 @@ public class EventDetailsActivity extends AppCompatActivity {
             textViewDate.setText(new SimpleDateFormat("dd/MM/yyyy HH:mm").format(event.getDate()));
             textViewLocation.setText(event.getLocation());
 
-            CompanyAdapter adapter = new CompanyAdapter(event.getCompanies(), companyName -> {
-                CompanyController companyController = new CompanyController(EventDetailsActivity.this);
-                Company company = companyController.getCompanyByName(companyName);
-                if (company != null) {
-                    Intent intent = new Intent(EventDetailsActivity.this, CompanyDetailsActivity.class);
-                    intent.putExtra("company", company);
-                    startActivity(intent);
-                } else {
-                    Toast.makeText(EventDetailsActivity.this, "Company details not found", Toast.LENGTH_SHORT).show();
-                }
-            });
+            CompanyNameAdapter adapter = new CompanyNameAdapter(event.getCompanies());
             recyclerViewCompanies.setLayoutManager(new LinearLayoutManager(this));
             recyclerViewCompanies.setAdapter(adapter);
 
