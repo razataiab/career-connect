@@ -30,6 +30,7 @@
                 android:layout_height="wrap_content"
                 android:text="Current Location: "
                 android:textSize="18sp"
+                android:textStyle="bold"
                 android:textColor="@color/black" />
 
             <!-- Nearby Events Section -->
@@ -42,7 +43,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Nearby Events"
-                    android:textSize="16sp"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     android:textColor="@color/black" />
                 <TextView
@@ -51,7 +52,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="See all"
-                    android:textColor="@color/blue" />
+                    android:textColor="@color/blue"
+                    android:clickable="true"
+                    android:focusable="true" />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
@@ -70,7 +73,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Upcoming Events"
-                    android:textSize="16sp"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     android:textColor="@color/black" />
                 <TextView
@@ -79,7 +82,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="See all"
-                    android:textColor="@color/blue" />
+                    android:textColor="@color/blue"
+                    android:clickable="true"
+                    android:focusable="true" />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
@@ -105,5 +110,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
+        android:background="@color/blue"
+        app:itemIconTint="@color/white"
+        app:itemTextColor="@color/white"
         app:menu="@menu/bottom_navigation_menu" />
 </RelativeLayout>

@@ -2,6 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white">
 
     <androidx.appcompat.widget.Toolbar
@@ -23,37 +24,68 @@
 
             <TextView
                 android:id="@+id/textViewName"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="18sp"
+                android:textSize="24sp"
                 android:textStyle="bold"
                 android:textColor="@color/black" />
 
             <TextView
                 android:id="@+id/textViewDescription"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/black" />
+                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:layout_marginTop="8dp" />
 
-            <TextView
-                android:id="@+id/textViewDate"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/black" />
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Date: "
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black" />
+                <TextView
+                    android:id="@+id/textViewDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textColor="@color/black" />
+            </LinearLayout>
 
-            <TextView
-                android:id="@+id/textViewLocation"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/black" />
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Location: "
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black" />
+                <TextView
+                    android:id="@+id/textViewLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textColor="@color/black" />
+            </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Companies Attending:"
+                android:text="Companies Attending"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@color/black"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="16dp" />
 
             <TextView
                 android:id="@+id/textViewSeeAllCompanies"
@@ -72,23 +104,34 @@
 
             <Button
                 android:id="@+id/buttonShare"
-                android:layout_width="match_parent"
+                app:backgroundTint="@color/dark_gray"
+                android:layout_width="wrap_content"
                 android:layout_height="56dp"
                 android:text="Share Event"
-                android:background="@color/blue"
                 android:textColor="@color/white"
+                android:width="1000dp"
                 android:textSize="18sp"
-                android:layout_marginTop="16dp" />
+                android:layout_marginTop="8dp" />
 
             <Button
                 android:id="@+id/buttonSetReminder"
-                android:layout_width="match_parent"
+                app:backgroundTint="@color/dark_gray"
+                android:layout_width="wrap_content"
                 android:layout_height="56dp"
                 android:text="Set Reminder"
-                android:background="@color/blue"
                 android:textColor="@color/white"
+                android:width="1000dp"
                 android:textSize="18sp"
                 android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Notes"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="16dp" />
 
             <EditText
                 android:id="@+id/editTextNotes"
@@ -97,17 +140,17 @@
                 android:hint="Take notes here"
                 android:gravity="top"
                 android:inputType="textMultiLine"
-                android:layout_marginTop="16dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/gray" />
 
             <Button
                 android:id="@+id/buttonSaveNotes"
-                android:layout_width="match_parent"
+                app:backgroundTint="@color/dark_gray"
+                android:layout_width="wrap_content"
                 android:layout_height="56dp"
                 android:text="Save Notes"
-                android:background="@color/blue"
                 android:textColor="@color/white"
+                android:width="1000dp"
                 android:textSize="18sp"
                 android:layout_marginTop="8dp" />
         </LinearLayout>

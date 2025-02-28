@@ -24,12 +24,20 @@
             android:padding="16dp">
 
             <TextView
-                android:id="@+id/textViewName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:text="Profile Information"
                 android:textSize="24sp"
                 android:textStyle="bold"
                 android:textColor="@color/black" />
+
+            <TextView
+                android:id="@+id/textViewName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textColor="@color/black"
+                android:layout_marginTop="8dp" />
 
             <TextView
                 android:id="@+id/textViewEmail"
@@ -37,58 +45,77 @@
                 android:layout_height="wrap_content"
                 android:textSize="18sp"
                 android:textColor="@color/black"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="About Me"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="16dp" />
 
             <EditText
                 android:id="@+id/editTextAboutMe"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
-                android:hint="About Me"
+                android:hint="Tell us about yourself"
                 android:gravity="top"
                 android:inputType="textMultiLine"
-                android:layout_marginTop="16dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/gray" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Interests"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="16dp" />
 
             <EditText
                 android:id="@+id/editTextInterests"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
-                android:hint="Interests"
+                android:hint="What are your interests?"
                 android:gravity="top"
                 android:inputType="textMultiLine"
-                android:layout_marginTop="16dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/gray" />
 
             <Button
                 android:id="@+id/buttonSave"
-                android:layout_width="match_parent"
+                app:backgroundTint="@color/dark_gray"
+                android:layout_width="wrap_content"
                 android:layout_height="56dp"
                 android:text="Save Profile"
-                android:textSize="18sp"
-                android:background="@color/blue"
                 android:textColor="@color/white"
-                android:layout_marginTop="16dp" />
+                android:width="1000dp"
+                android:textSize="18sp"
+                android:layout_marginTop="8dp" />
 
             <Button
                 android:id="@+id/buttonLogout"
-                android:layout_width="match_parent"
+                app:backgroundTint="@color/dark_gray"
+                android:layout_width="wrap_content"
                 android:layout_height="56dp"
                 android:text="Logout"
-                android:textSize="18sp"
-                android:background="@color/blue"
                 android:textColor="@color/white"
-                android:layout_marginTop="16dp" />
+                android:width="1000dp"
+                android:textSize="18sp"
+                android:layout_marginTop="8dp" />
 
             <Button
                 android:id="@+id/buttonDeleteAccount"
-                android:layout_width="match_parent"
+                app:backgroundTint="@color/dark_gray"
+                android:layout_width="wrap_content"
                 android:layout_height="56dp"
                 android:text="Delete Account"
-                android:textSize="18sp"
-                android:background="@color/blue"
                 android:textColor="@color/white"
+                android:width="1000dp"
+                android:textSize="18sp"
                 android:layout_marginTop="8dp" />
         </LinearLayout>
     </ScrollView>
@@ -98,5 +125,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
+        android:background="@color/blue"
+        app:itemIconTint="@color/white"
+        app:itemTextColor="@color/white"
         app:menu="@menu/bottom_navigation_menu" />
 </RelativeLayout>
