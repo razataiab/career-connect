@@ -1,6 +1,7 @@
 package com.example.myapplication.View;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.widget.Button;
@@ -23,6 +24,7 @@ public class ProfileActivity extends AppCompatActivity implements BottomNavigati
     private BottomNavigationView bottomNavigationView;
     private UserController userController;
     private FirebaseAuth mAuth;
+    private SharedPreferences sharedPreferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +46,7 @@ public class ProfileActivity extends AppCompatActivity implements BottomNavigati
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         userController = new UserController();
         mAuth = FirebaseAuth.getInstance();
+        sharedPreferences = getSharedPreferences("loginPrefs", MODE_PRIVATE);
 
         bottomNavigationView.setOnNavigationItemSelectedListener(this);
         bottomNavigationView.setSelectedItemId(R.id.navigation_profile);
@@ -67,12 +70,9 @@ public class ProfileActivity extends AppCompatActivity implements BottomNavigati
 
             @Override
             public void onFailure(String error) {
-                // Handle offline scenario gracefully
                 if (error.contains("offline")) {
                     Toast.makeText(ProfileActivity.this, "You are offline. Displaying cached data.", Toast.LENGTH_SHORT).show();
-                    // Attempt to load cached data (assuming UserController supports this)
                     textViewEmail.setText(mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getEmail() : "No Email");
-                    // Default values if no cache is available
                     textViewName.setText("Cached Name (Offline)");
                     editTextAboutMe.setText("Cached About Me (Offline)");
                     editTextInterests.setText("Cached Interests (Offline)");
@@ -103,6 +103,7 @@ public class ProfileActivity extends AppCompatActivity implements BottomNavigati
 
     private void logout() {
         mAuth.signOut();
+        sharedPreferences.edit().putBoolean("rememberMe", false).apply();
         Intent intent = new Intent(ProfileActivity.this, LoginActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
@@ -112,6 +113,7 @@ public class ProfileActivity extends AppCompatActivity implements BottomNavigati
     private void deleteAccount() {
         mAuth.getCurrentUser().delete()
                 .addOnSuccessListener(aVoid -> {
+                    sharedPreferences.edit().putBoolean("rememberMe", false).apply();
                     Toast.makeText(ProfileActivity.this, "Account deleted", Toast.LENGTH_SHORT).show();
                     startActivity(new Intent(ProfileActivity.this, LoginActivity.class));
                     finish();

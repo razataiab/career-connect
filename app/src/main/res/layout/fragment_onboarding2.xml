@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dashboard Overview"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_centerHorizontal="true" />
+
+    <TextView
+        android:id="@+id/description"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="View nearby and upcoming career events."
+        android:textSize="16sp"
+        android:textColor="@color/black"
+        android:layout_below="@id/title"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="16dp" />
+
+    <ImageView
+        android:id="@+id/settingsArrow"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_arrow_down"
+        android:contentDescription="Arrow pointing to settings icon"
+        android:layout_below="@id/description"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_alignParentEnd="true" />
+
+    <ImageView
+        android:id="@+id/settingsIcon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_settings"
+        android:contentDescription="Settings icon"
+        android:layout_below="@id/settingsArrow"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="16dp" />
+
+    <TextView
+        android:id="@+id/settingsLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tap here to access settings"
+        android:textSize="14sp"
+        android:textColor="@color/blue"
+        android:layout_below="@id/settingsIcon"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="16dp" />
+
+    <ImageView
+        android:id="@+id/seeAllArrow"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_arrow_right"
+        android:contentDescription="Arrow pointing to see all button"
+        android:layout_below="@id/settingsLabel"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="8dp"
+        android:layout_toStartOf="@id/seeAllText" />
+
+    <TextView
+        android:id="@+id/seeAllText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="See all"
+        android:textSize="16sp"
+        android:textColor="@color/blue"
+        android:layout_below="@id/settingsLabel"
+        android:layout_marginTop="32dp"
+        android:layout_centerHorizontal="true" />
+
+    <TextView
+        android:id="@+id/seeAllLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tap to view all events"
+        android:textSize="14sp"
+        android:textColor="@color/blue"
+        android:layout_below="@id/seeAllText"
+        android:layout_centerHorizontal="true" />
+</RelativeLayout>

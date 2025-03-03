@@ -4,7 +4,7 @@ import android.accessibilityservice.AccessibilityServiceInfo;
 import android.content.Intent;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.view.accessibility.AccessibilityManager;
+import android.widget.Button;
 import android.widget.Switch;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,32 +13,42 @@ import com.example.myapplication.R;
 import java.util.List;
 
 public class SettingsActivity extends AppCompatActivity {
-    private Switch switchScreenReader;
-    private AccessibilityManager accessibilityManager;
+    private Switch switchScreenReader, switchDarkTheme;
+    private Button buttonProfile;
+    private android.view.accessibility.AccessibilityManager accessibilityManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
 
-        accessibilityManager = (AccessibilityManager) getSystemService(ACCESSIBILITY_SERVICE);
+        accessibilityManager = (android.view.accessibility.AccessibilityManager) getSystemService(ACCESSIBILITY_SERVICE);
         switchScreenReader = findViewById(R.id.switchScreenReader);
+        switchDarkTheme = findViewById(R.id.switchDarkTheme);
+        buttonProfile = findViewById(R.id.buttonProfile);
 
-        // Set initial state based on TalkBack status
         switchScreenReader.setChecked(isTalkBackEnabled());
+        switchDarkTheme.setChecked(getSharedPreferences("settingsPrefs", MODE_PRIVATE).getBoolean("darkTheme", false));
 
         switchScreenReader.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
-                // Prompt user to enable TalkBack via system settings
                 Toast.makeText(this, "Please enable TalkBack in Accessibility settings", Toast.LENGTH_LONG).show();
                 Intent intent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
                 startActivity(intent);
             } else {
-                // Inform user TalkBack is disabled (cannot disable programmatically without root)
                 Toast.makeText(this, "TalkBack can only be disabled in Accessibility settings", Toast.LENGTH_LONG).show();
                 Intent intent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
                 startActivity(intent);
             }
+        });
+
+        switchDarkTheme.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            getSharedPreferences("settingsPrefs", MODE_PRIVATE).edit().putBoolean("darkTheme", isChecked).apply();
+            recreate(); // Restart activity to apply theme
+        });
+
+        buttonProfile.setOnClickListener(v -> {
+            startActivity(new Intent(SettingsActivity.this, ProfileActivity.class));
         });
     }
 
@@ -55,7 +65,6 @@ public class SettingsActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Update switch state when returning from settings
         switchScreenReader.setChecked(isTalkBackEnabled());
     }
 }

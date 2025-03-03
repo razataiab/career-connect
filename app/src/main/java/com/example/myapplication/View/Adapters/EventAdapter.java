@@ -34,8 +34,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         Event event = events.get(position);
         holder.textViewName.setText(event.getName());
         holder.textViewDate.setText(dateFormat.format(event.getDate()));
-        holder.textViewLocation.setText(event.getLocation());
-        holder.textViewCompany.setText(String.join(", ", event.getCompanies()));
+        holder.textViewEventLocation.setText(event.getLocation());
 
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(v.getContext(), EventDetailsActivity.class);
@@ -50,14 +49,13 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     }
 
     static class EventViewHolder extends RecyclerView.ViewHolder {
-        TextView textViewName, textViewDate, textViewLocation, textViewCompany;
+        TextView textViewName, textViewDate, textViewEventLocation; // Renamed
 
         public EventViewHolder(@NonNull View itemView) {
             super(itemView);
             textViewName = itemView.findViewById(R.id.textViewName);
             textViewDate = itemView.findViewById(R.id.textViewDate);
-            textViewLocation = itemView.findViewById(R.id.textViewLocation);
-            textViewCompany = itemView.findViewById(R.id.textViewCompany);
+            textViewEventLocation = itemView.findViewById(R.id.textViewEventLocation); // Updated
         }
     }
 }
