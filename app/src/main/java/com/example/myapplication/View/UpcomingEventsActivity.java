@@ -8,18 +8,17 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.navigation.NavigationBarView;
 import com.example.myapplication.R;
 import com.example.myapplication.Controller.EventController;
 import com.example.myapplication.Model.Event;
 import com.example.myapplication.View.Adapters.EventAdapter;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import java.util.List;
 
-public class UpcomingEventsActivity extends AppCompatActivity implements NavigationBarView.OnItemSelectedListener {
-    private EventController eventController;
+public class UpcomingEventsActivity extends AppCompatActivity implements BottomNavigationView.OnNavigationItemSelectedListener {
     private RecyclerView recyclerView;
     private EventAdapter adapter;
+    private EventController eventController;
     private BottomNavigationView bottomNavigationView;
 
     @Override
@@ -32,17 +31,16 @@ public class UpcomingEventsActivity extends AppCompatActivity implements Navigat
         getSupportActionBar().setTitle("Upcoming Events");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        eventController = new EventController(this);
         recyclerView = findViewById(R.id.recyclerView);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
-        bottomNavigationView.setSelectedItemId(R.id.navigation_home);
-        bottomNavigationView.setOnItemSelectedListener(this);
+        eventController = new EventController(this);
 
-        List<Event> upcomingEvents = eventController.getEventsInNextTenDays();
-        adapter = new EventAdapter(upcomingEvents);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        List<Event> upcomingEvents = eventController.getUpcomingEvents();
+        adapter = new EventAdapter(upcomingEvents, R.layout.item_event);
         recyclerView.setAdapter(adapter);
+
+        bottomNavigationView.setOnNavigationItemSelectedListener(this);
     }
 
     @Override
@@ -54,9 +52,9 @@ public class UpcomingEventsActivity extends AppCompatActivity implements Navigat
         return super.onOptionsItemSelected(item);
     }
 
+    @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
-
         if (itemId == R.id.navigation_home) {
             startActivity(new Intent(this, UserDashboardActivity.class));
             return true;
@@ -73,7 +71,6 @@ public class UpcomingEventsActivity extends AppCompatActivity implements Navigat
             startActivity(new Intent(this, ProfileActivity.class));
             return true;
         }
-
         return false;
     }
 }

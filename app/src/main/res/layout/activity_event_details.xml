@@ -2,7 +2,6 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white">
 
     <androidx.appcompat.widget.Toolbar
@@ -23,7 +22,7 @@
             android:padding="16dp">
 
             <TextView
-                android:id="@+id/textViewName"
+                android:id="@+id/textViewEventName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="24sp"
@@ -31,98 +30,55 @@
                 android:textColor="@color/black" />
 
             <TextView
-                android:id="@+id/textViewDescription"
+                android:id="@+id/textViewEventDescription"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="16sp"
                 android:textColor="@color/black"
                 android:layout_marginTop="8dp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="16dp">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Date: "
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/black" />
-                <TextView
-                    android:id="@+id/textViewDate"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="16sp"
-                    android:textColor="@color/black" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Location: "
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/black" />
-                <TextView
-                    android:id="@+id/textViewLocation"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="16sp"
-                    android:textColor="@color/black" />
-            </LinearLayout>
-
             <TextView
+                android:id="@+id/textViewEventDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Companies Attending"
-                android:textSize="18sp"
-                android:textStyle="bold"
+                android:textSize="16sp"
                 android:textColor="@color/black"
-                android:layout_marginTop="16dp" />
+                android:layout_marginTop="8dp" />
 
             <TextView
-                android:id="@+id/textViewSeeAllCompanies"
+                android:id="@+id/textViewEventLocation"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="See All"
-                android:textColor="@color/blue"
-                android:clickable="true"
-                android:focusable="true" />
+                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:layout_marginTop="8dp" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerViewCompanies"
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/textViewEventCompanies"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="@color/black"
                 android:layout_marginTop="8dp" />
 
             <Button
-                android:id="@+id/buttonShare"
-                app:backgroundTint="@color/dark_gray"
+                android:id="@+id/buttonViewCompanies"
                 android:layout_width="wrap_content"
-                android:layout_height="56dp"
-                android:text="Share Event"
-                android:textColor="@color/white"
-                android:width="1000dp"
-                android:textSize="18sp"
-                android:layout_marginTop="8dp" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="View Company Details"
+                android:onClick="onViewCompaniesClick"
+                android:backgroundTint="@color/blue"
+                android:textColor="@color/white" />
 
             <Button
-                android:id="@+id/buttonSetReminder"
-                app:backgroundTint="@color/dark_gray"
+                android:id="@+id/buttonCreateReminder"
                 android:layout_width="wrap_content"
-                android:layout_height="56dp"
-                android:text="Set Reminder"
+                android:layout_height="wrap_content"
+                android:text="Create Reminder"
+                android:backgroundTint="@color/blue"
                 android:textColor="@color/white"
-                android:width="1000dp"
-                android:textSize="18sp"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="16dp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -137,21 +93,21 @@
                 android:id="@+id/editTextNotes"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
-                android:hint="Take notes here"
-                android:gravity="top"
+                android:hint="Enter your notes here"
                 android:inputType="textMultiLine"
+                android:gravity="top"
                 android:textColor="@color/black"
-                android:textColorHint="@color/gray" />
+                android:textColorHint="@color/gray"
+                android:layout_marginTop="8dp" />
 
             <Button
                 android:id="@+id/buttonSaveNotes"
-                app:backgroundTint="@color/dark_gray"
                 android:layout_width="wrap_content"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
                 android:text="Save Notes"
+                android:layout_gravity="end"
+                android:backgroundTint="@color/blue"
                 android:textColor="@color/white"
-                android:width="1000dp"
-                android:textSize="18sp"
                 android:layout_marginTop="8dp" />
         </LinearLayout>
     </ScrollView>

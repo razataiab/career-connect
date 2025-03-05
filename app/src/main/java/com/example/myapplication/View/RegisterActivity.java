@@ -7,13 +7,15 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.myapplication.Controller.AuthController;
 import com.example.myapplication.R;
 import com.example.myapplication.Data.FirebaseAuthService;
 import com.example.myapplication.Controller.UserController;
 import com.example.myapplication.Model.User;
-import com.google.android.gms.auth.api.signin.GoogleSignIn;
+//import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+//import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.Task;
@@ -25,10 +27,10 @@ public class RegisterActivity extends AppCompatActivity {
     private EditText editTextFirstName, editTextLastName, editTextEmail, editTextPassword, editTextConfirmPassword;
     private Button buttonRegister, buttonGoogleSignIn;
     private TextView textViewLogin;
-    private FirebaseAuthService authService;
+    private AuthController authController;
     private UserController userController;
     private FirebaseAuth mAuth;
-    private GoogleSignInClient mGoogleSignInClient;
+//    private GoogleSignInClient mGoogleSignInClient;
     private static final int RC_SIGN_IN = 9001;
 
     @Override
@@ -44,16 +46,9 @@ public class RegisterActivity extends AppCompatActivity {
         buttonRegister = findViewById(R.id.buttonRegister);
         buttonGoogleSignIn = findViewById(R.id.buttonGoogleSignIn);
         textViewLogin = findViewById(R.id.textViewLogin);
-        authService = new FirebaseAuthService();
+        authController = new AuthController();
         userController = new UserController();
         mAuth = FirebaseAuth.getInstance();
-
-        // Configure Google Sign-In
-        GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestIdToken(getString(R.string.default_web_client_id))
-                .requestEmail()
-                .build();
-        mGoogleSignInClient = GoogleSignIn.getClient(this, gso);
 
         buttonRegister.setOnClickListener(v -> registerUser());
         buttonGoogleSignIn.setOnClickListener(v -> signInWithGoogle());
@@ -82,10 +77,11 @@ public class RegisterActivity extends AppCompatActivity {
 
         String fullName = firstName + " " + lastName;
 
-        authService.register(email, password, new FirebaseAuthService.AuthCallback() {
+        authController.register(email, password, new AuthController.AuthCallback() {
             @Override
             public void onSuccess() {
-                User user = new User(fullName, "", "");
+                String uid = mAuth.getCurrentUser().getUid();
+                User user = new User(uid, fullName, "", "");
                 userController.saveUserProfile(user, new UserController.SaveUserCallback() {
                     @Override
                     public void onSuccess() {
@@ -110,48 +106,48 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void signInWithGoogle() {
-        Intent signInIntent = mGoogleSignInClient.getSignInIntent();
-        startActivityForResult(signInIntent, RC_SIGN_IN);
+//        Intent signInIntent = mGoogleSignInClient.getSignInIntent();
+//        startActivityForResult(signInIntent, RC_SIGN_IN);
     }
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == RC_SIGN_IN) {
-            Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
-            try {
-                GoogleSignInAccount account = task.getResult(ApiException.class);
-                firebaseAuthWithGoogle(account);
-            } catch (ApiException e) {
-                Toast.makeText(this, "Google sign-in failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-            }
-        }
+//        if (requestCode == RC_SIGN_IN) {
+//            Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
+//            try {
+//                GoogleSignInAccount account = task.getResult(ApiException.class);
+//                firebaseAuthWithGoogle(account);
+//            } catch (ApiException e) {
+//                Toast.makeText(this, "Google sign-in failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+//            }
+//        }
     }
 
-    private void firebaseAuthWithGoogle(GoogleSignInAccount acct) {
-        AuthCredential credential = GoogleAuthProvider.getCredential(acct.getIdToken(), null);
-        mAuth.signInWithCredential(credential)
-                .addOnCompleteListener(this, task -> {
-                    if (task.isSuccessful()) {
-                        String fullName = acct.getGivenName() + " " + acct.getFamilyName();
-                        User user = new User(fullName, "", "");
-                        userController.saveUserProfile(user, new UserController.SaveUserCallback() {
-                            @Override
-                            public void onSuccess() {
-                                Intent intent = new Intent(RegisterActivity.this, UserDashboardActivity.class);
-                                startActivity(intent);
-                                finish();
-                            }
-
-                            @Override
-                            public void onFailure(String error) {
-                                Toast.makeText(RegisterActivity.this, "Failed to save profile: " + error, Toast.LENGTH_SHORT).show();
-                            }
-                        });
-                    } else {
-                        Toast.makeText(RegisterActivity.this, "Authentication failed: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
-                    }
-                });
-    }
+//    private void firebaseAuthWithGoogle(GoogleSignInAccount acct) {
+//        AuthCredential credential = GoogleAuthProvider.getCredential(acct.getIdToken(), null);
+//        mAuth.signInWithCredential(credential)
+//                .addOnCompleteListener(this, task -> {
+//                    if (task.isSuccessful()) {
+//                        String fullName = acct.getGivenName() + " " + acct.getFamilyName();
+//                        User user = new User(fullName, "", "");
+//                        userController.saveUserProfile(user, new UserController.SaveUserCallback() {
+//                            @Override
+//                            public void onSuccess() {
+//                                Intent intent = new Intent(RegisterActivity.this, UserDashboardActivity.class);
+//                                startActivity(intent);
+//                                finish();
+//                            }
+//
+//                            @Override
+//                            public void onFailure(String error) {
+//                                Toast.makeText(RegisterActivity.this, "Failed to save profile: " + error, Toast.LENGTH_SHORT).show();
+//                            }
+//                        });
+//                    } else {
+//                        Toast.makeText(RegisterActivity.this, "Authentication failed: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+//                    }
+//                });
+//          }
 }

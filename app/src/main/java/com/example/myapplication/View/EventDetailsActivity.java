@@ -3,27 +3,25 @@ package com.example.myapplication.View;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.MenuItem;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.myapplication.R;
 import com.example.myapplication.Model.Event;
-import com.example.myapplication.View.Adapters.CompanyNameAdapter;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class EventDetailsActivity extends AppCompatActivity {
-    private TextView textViewName, textViewDescription, textViewDate, textViewLocation, textViewSeeAllCompanies;
-    private RecyclerView recyclerViewCompanies;
-    private Button buttonShare, buttonSetReminder, buttonSaveNotes;
+    private TextView textViewEventName, textViewEventDescription, textViewEventDate, textViewEventLocation, textViewEventCompanies;
+    private Button buttonCreateReminder, buttonViewCompanies;
+    private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
     private EditText editTextNotes;
-    private Event event;
+    private Button buttonSaveNotes;
     private SharedPreferences prefs;
 
     @Override
@@ -36,71 +34,51 @@ public class EventDetailsActivity extends AppCompatActivity {
         getSupportActionBar().setTitle("Event Details");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
+        textViewEventName = findViewById(R.id.textViewEventName);
+        textViewEventDescription = findViewById(R.id.textViewEventDescription);
+        textViewEventDate = findViewById(R.id.textViewEventDate);
+        textViewEventLocation = findViewById(R.id.textViewEventLocation);
+        textViewEventCompanies = findViewById(R.id.textViewEventCompanies);
+        buttonCreateReminder = findViewById(R.id.buttonCreateReminder);
+        buttonViewCompanies = findViewById(R.id.buttonViewCompanies);
+        editTextNotes = findViewById(R.id.editTextNotes);
+        buttonSaveNotes = findViewById(R.id.buttonSaveNotes);
         prefs = getSharedPreferences("EventNotes", MODE_PRIVATE);
-        event = (Event) getIntent().getSerializableExtra("event");
+
+        Event event = (Event) getIntent().getSerializableExtra("event");
         if (event != null) {
-            textViewName = findViewById(R.id.textViewName);
-            textViewDescription = findViewById(R.id.textViewDescription);
-            textViewDate = findViewById(R.id.textViewDate);
-            textViewLocation = findViewById(R.id.textViewLocation);
-            recyclerViewCompanies = findViewById(R.id.recyclerViewCompanies);
-            buttonShare = findViewById(R.id.buttonShare);
-            buttonSetReminder = findViewById(R.id.buttonSetReminder);
-            buttonSaveNotes = findViewById(R.id.buttonSaveNotes);
-            editTextNotes = findViewById(R.id.editTextNotes);
-            textViewSeeAllCompanies = findViewById(R.id.textViewSeeAllCompanies);
-
-            textViewName.setText(event.getName());
-            textViewDescription.setText(event.getDescription());
-            textViewDate.setText(new SimpleDateFormat("dd/MM/yyyy HH:mm").format(event.getDate()));
-            textViewLocation.setText(event.getLocation());
-
-            CompanyNameAdapter adapter = new CompanyNameAdapter(event.getCompanies());
-            recyclerViewCompanies.setLayoutManager(new LinearLayoutManager(this));
-            recyclerViewCompanies.setAdapter(adapter);
-
-            String savedNotes = prefs.getString(event.getId(), "");
-            editTextNotes.setText(savedNotes);
-
-            buttonShare.setOnClickListener(v -> {
-                Intent shareIntent = new Intent(Intent.ACTION_SEND);
-                shareIntent.setType("text/plain");
-                shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Check out this event!");
-                shareIntent.putExtra(Intent.EXTRA_TEXT, event.getName() + " on " +
-                        new SimpleDateFormat("dd/MM/yyyy").format(event.getDate()) +
-                        " at " + event.getLocation());
-                startActivity(Intent.createChooser(shareIntent, "Share via"));
-            });
-
-            buttonSetReminder.setOnClickListener(v -> {
-                Intent intent = new Intent(EventDetailsActivity.this, CreateReminderActivity.class);
-                intent.putExtra("event", event);
-                startActivity(intent);
-            });
+            textViewEventName.setText(event.getName());
+            textViewEventDescription.setText("Description: " + event.getDescription());
+            textViewEventDate.setText("Date: " + dateFormat.format(event.getDate()));
+            textViewEventLocation.setText("Location: " + event.getLocation());
+            textViewEventCompanies.setText("Companies: " + String.join(", ", event.getCompanies()));
+            String notes = prefs.getString(event.getId(), "");
+            editTextNotes.setText(notes);
 
             buttonSaveNotes.setOnClickListener(v -> {
-                String notes = editTextNotes.getText().toString().trim();
-                SharedPreferences.Editor editor = prefs.edit();
-                editor.putString(event.getId(), notes);
-                editor.apply();
+                String notesText = editTextNotes.getText().toString();
+                prefs.edit().putString(event.getId(), notesText).apply();
                 Toast.makeText(this, "Notes saved", Toast.LENGTH_SHORT).show();
             });
-
-            textViewSeeAllCompanies.setOnClickListener(v -> {
-                Intent intent = new Intent(EventDetailsActivity.this, CompanyListActivity.class);
-                intent.putStringArrayListExtra("companies", new ArrayList<>(event.getCompanies()));
-                intent.putExtra("eventName", event.getName());
-                startActivity(intent);
-            });
         }
+
+        buttonCreateReminder.setOnClickListener(v -> {
+            Intent intent = new Intent(EventDetailsActivity.this, CreateReminderActivity.class);
+            intent.putExtra("event", event);
+            startActivity(intent);
+        });
+
+        buttonViewCompanies.setOnClickListener(v -> {
+            Intent intent = new Intent(EventDetailsActivity.this, CompanyListActivity.class);
+            intent.putExtra("eventName", event.getName());
+            intent.putStringArrayListExtra("companies", new ArrayList<>(event.getCompanies()));
+            startActivity(intent);
+        });
     }
 
     @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }

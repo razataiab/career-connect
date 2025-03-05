@@ -1,20 +1,22 @@
 package com.example.myapplication.Model;
 
 public class User {
+    private String uid;
     private String name;
     private String aboutMe;
     private String interests;
 
-    public User() {
-        // Default constructor for Firestore
-    }
+    public User() {}
 
-    public User(String name, String aboutMe, String interests) {
+    public User(String uid, String name, String aboutMe, String interests) {
+        this.uid = uid;
         this.name = name;
         this.aboutMe = aboutMe;
         this.interests = interests;
     }
 
+    public String getUid() { return uid; }
+    public void setUid(String uid) { this.uid = uid; }
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
     public String getAboutMe() { return aboutMe; }

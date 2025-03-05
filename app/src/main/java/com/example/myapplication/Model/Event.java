@@ -12,13 +12,13 @@ public class Event implements Serializable {
     private String location;
     private List<String> companies;
 
-    public Event(String id, String name, String description, Date date, String location, List<String> companies) {
-        this.id = id;
-        this.name = name;
-        this.description = description;
-        this.date = date;
-        this.location = location;
-        this.companies = companies;
+    public Event() {
+//        this.id = id;
+//        this.name = name;
+//        this.description = description;
+//        this.date = date;
+//        this.location = location;
+//        this.companies = companies;
     }
 
     public String getId() { return id; }
@@ -27,4 +27,28 @@ public class Event implements Serializable {
     public Date getDate() { return date; }
     public String getLocation() { return location; }
     public List<String> getCompanies() { return companies; }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public void setCompanies(List<String> companies) {
+        this.companies = companies;
+    }
 }

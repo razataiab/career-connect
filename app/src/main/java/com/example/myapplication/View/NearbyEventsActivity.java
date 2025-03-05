@@ -8,20 +8,18 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.navigation.NavigationBarView;
 import com.example.myapplication.R;
 import com.example.myapplication.Controller.EventController;
 import com.example.myapplication.Model.Event;
 import com.example.myapplication.View.Adapters.EventAdapter;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import java.util.List;
 
-public class NearbyEventsActivity extends AppCompatActivity implements NavigationBarView.OnItemSelectedListener {
-    private EventController eventController;
+public class NearbyEventsActivity extends AppCompatActivity implements BottomNavigationView.OnNavigationItemSelectedListener {
     private RecyclerView recyclerView;
     private EventAdapter adapter;
+    private EventController eventController;
     private BottomNavigationView bottomNavigationView;
-    private String userLocation;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,22 +31,17 @@ public class NearbyEventsActivity extends AppCompatActivity implements Navigatio
         getSupportActionBar().setTitle("Nearby Events");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
-        eventController = new EventController(this);
         recyclerView = findViewById(R.id.recyclerView);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
-        bottomNavigationView.setSelectedItemId(R.id.navigation_home);
-        bottomNavigationView.setOnItemSelectedListener(this);
+        eventController = new EventController(this);
 
-        userLocation = getIntent().getStringExtra("userLocation");
-        if (userLocation == null) {
-            userLocation = "San Francisco, CA"; // Default location
-        }
-
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        String userLocation = getIntent().getStringExtra("userLocation");
         List<Event> nearbyEvents = eventController.getEventsNearby(userLocation);
-        adapter = new EventAdapter(nearbyEvents);
+        adapter = new EventAdapter(nearbyEvents, R.layout.item_event);
         recyclerView.setAdapter(adapter);
+
+        bottomNavigationView.setOnNavigationItemSelectedListener(this);
     }
 
     @Override

@@ -58,4 +58,13 @@
         android:backgroundTint="@color/blue"
         android:drawablePadding="8dp"
         android:layout_marginTop="24dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="24dp"
+        android:text="Developed by [Your Name]"
+        android:textColor="@color/gray"
+        android:textSize="12sp" />
 </LinearLayout>

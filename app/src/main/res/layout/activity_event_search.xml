@@ -11,71 +11,69 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/blue" />
 
-    <ScrollView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
         android:layout_below="@id/toolbar"
-        android:layout_above="@+id/bottomNavigationView">
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:orientation="horizontal">
 
-            <TextView
+            <EditText
+                android:id="@+id/editTextSearch"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Search events"
+                android:textColor="@color/black"
+                android:textColorHint="@color/gray" />
+
+            <Button
+                android:id="@+id/buttonFilters"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Search Events"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:textColor="@color/black" />
+                android:text="Filters"
+                android:backgroundTint="@color/blue"
+                android:textColor="@color/white" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/filtersLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:padding="8dp">
 
             <EditText
-                android:id="@+id/editTextQuery"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Search query (e.g., event name or company)"
-                android:textColor="@color/black"
-                android:textColorHint="@color/gray"
-                android:layout_marginTop="16dp" />
-
-            <EditText
-                android:id="@+id/editTextLocation"
+                android:id="@+id/editTextLocationFilter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Location"
                 android:textColor="@color/black"
                 android:textColorHint="@color/gray"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="8dp"/>
 
             <EditText
-                android:id="@+id/editTextCompany"
+                android:id="@+id/editTextCompanyFilter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Company"
                 android:textColor="@color/black"
                 android:textColorHint="@color/gray"
-                android:layout_marginTop="8dp" />
-
-            <Button
-                android:id="@+id/buttonSearch"
-                app:backgroundTint="@color/dark_gray"
-                android:layout_width="wrap_content"
-                android:layout_height="56dp"
-                android:text="Search"
-                android:textColor="@color/white"
-                android:width="1000dp"
-                android:textSize="18sp"
-                android:layout_marginTop="8dp" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerViewResults"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" />
+                android:layout_marginTop="8dp"/>
         </LinearLayout>
-    </ScrollView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+    </LinearLayout>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigationView"
