@@ -13,6 +13,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
@@ -27,13 +28,13 @@ import com.example.myapplication.Model.Event;
 import com.example.myapplication.View.Adapters.EventAdapter;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
 import com.google.firebase.auth.FirebaseAuth;
 import java.io.IOException;
 import java.util.List;
 import android.location.Address;
 import android.location.Geocoder;
-import com.google.android.gms.location.FusedLocationProviderClient;
-import com.google.android.gms.location.LocationServices;
 
 public class UserDashboardActivity extends AppCompatActivity implements BottomNavigationView.OnNavigationItemSelectedListener, NavigationView.OnNavigationItemSelectedListener {
     private RecyclerView recyclerViewUpcoming, recyclerViewNearby;
@@ -103,6 +104,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
                     public void onSuccess() {
                         Toast.makeText(UserDashboardActivity.this, "Event saved", Toast.LENGTH_SHORT).show();
                     }
+
                     @Override
                     public void onFailure(String error) {
                         Toast.makeText(UserDashboardActivity.this, "Failed to save event: " + error, Toast.LENGTH_SHORT).show();
@@ -135,7 +137,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             textViewNotificationBadge.setVisibility(View.GONE);
         }
 
-        textViewLocation.setOnClickListener(v -> getCurrentLocation());
+        textViewLocation.setOnClickListener(v -> showLocationSelectionDialog());
 
         buttonInvite.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_SEND);
@@ -144,6 +146,35 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             intent.putExtra(Intent.EXTRA_TEXT, "Check out this app for career events: [App Link]");
             startActivity(Intent.createChooser(intent, "Invite Friends"));
         });
+    }
+
+    private void showLocationSelectionDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Select Location");
+
+        String[] cities = getResources().getStringArray(R.array.uk_cities);
+        String[] options = new String[cities.length + 1];
+        System.arraycopy(cities, 0, options, 0, cities.length);
+        options[cities.length] = "Use GPS";
+
+        builder.setItems(options, (dialog, which) -> {
+            if (which == options.length - 1) {
+                getCurrentLocation();
+            } else {
+                String selectedCity = options[which];
+                updateLocation(selectedCity);
+            }
+        });
+
+        builder.show();
+    }
+
+    private void updateLocation(String location) {
+        userLocation = location;
+        textViewLocation.setText(location);
+        sharedPreferences.edit().putString("userLocation", location).apply();
+        loadEventsForLocation(location);
+        Toast.makeText(this, "Location updated to " + location, Toast.LENGTH_SHORT).show();
     }
 
     private void loadEventsForLocation(String location) {
@@ -155,6 +186,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
                     public void onSuccess() {
                         Toast.makeText(UserDashboardActivity.this, "Event saved", Toast.LENGTH_SHORT).show();
                     }
+
                     @Override
                     public void onFailure(String error) {
                         Toast.makeText(UserDashboardActivity.this, "Failed to save event: " + error, Toast.LENGTH_SHORT).show();
@@ -174,9 +206,9 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
                     List<Address> addresses = geocoder.getFromLocation(location.getLatitude(), location.getLongitude(), 1);
                     if (!addresses.isEmpty()) {
                         String newLocation = addresses.get(0).getLocality() != null ? addresses.get(0).getLocality() : "Unknown Location";
-                        textViewLocation.setText(newLocation);
-                        sharedPreferences.edit().putString("userLocation", newLocation).apply();
-                        loadEventsForLocation(newLocation);
+                        updateLocation(newLocation);
+                    } else {
+                        Toast.makeText(this, "Unable to determine location", Toast.LENGTH_SHORT).show();
                     }
                 } catch (IOException e) {
                     Toast.makeText(this, "Error getting location: " + e.getMessage(), Toast.LENGTH_SHORT).show();

@@ -1,16 +1,20 @@
 package com.example.myapplication.View;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.myapplication.R;
 import com.example.myapplication.Controller.AuthController;
+import com.google.android.material.imageview.ShapeableImageView;
 
 public class ResetPasswordActivity extends AppCompatActivity {
     private EditText editTextEmail;
-    private Button buttonResetPassword, buttonGoBack;
+    private ImageView imageViewBack;
+    private Button buttonSendResetLink;
     private AuthController authController;
 
     @Override
@@ -19,11 +23,11 @@ public class ResetPasswordActivity extends AppCompatActivity {
         setContentView(R.layout.activity_reset_password);
 
         editTextEmail = findViewById(R.id.editTextEmail);
-        buttonResetPassword = findViewById(R.id.buttonResetPassword);
-        buttonGoBack = findViewById(R.id.buttonGoBack);
+        imageViewBack = findViewById(R.id.imageViewBack);
+        buttonSendResetLink = findViewById(R.id.buttonSendResetLink);
         authController = new AuthController();
 
-        buttonResetPassword.setOnClickListener(v -> {
+        buttonSendResetLink.setOnClickListener(v -> {
             String email = editTextEmail.getText().toString().trim();
             authController.resetPassword(email, new AuthController.ResetPasswordCallback() {
                 @Override
@@ -39,6 +43,6 @@ public class ResetPasswordActivity extends AppCompatActivity {
             });
         });
 
-        buttonGoBack.setOnClickListener(v -> finish());
+        imageViewBack.setOnClickListener(v -> finish());
     }
 }

@@ -4,6 +4,7 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import android.widget.TextView;
+
 import com.example.myapplication.R;
 import com.example.myapplication.Model.Company;
 

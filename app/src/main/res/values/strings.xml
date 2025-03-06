@@ -2,4 +2,12 @@
     <string name="app_name">Career Connect</string>
     <string name="open">Open navigation drawer</string>
     <string name="close">Close navigation drawer</string>
+    <string-array name="uk_cities">
+        <item>London</item>
+        <item>Manchester</item>
+        <item>Edinburgh</item>
+        <item>Birmingham</item>
+        <item>Glasgow</item>
+        <item>Liverpool</item>
+    </string-array>
 </resources>

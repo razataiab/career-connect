@@ -9,6 +9,8 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
+
 import com.example.myapplication.R;
 import com.example.myapplication.Data.FirebaseAuthService;
 //import com.google.android.gms.auth.api.signin.GoogleSignIn;
@@ -25,7 +27,7 @@ public class LoginActivity extends AppCompatActivity {
     private EditText editTextEmail, editTextPassword;
     private Button buttonLogin, buttonGoogleSignIn;
     private TextView textViewForgetPassword, textViewRegister;
-    private Switch switchRememberMe;
+    private SwitchCompat switchRememberMe;
     private FirebaseAuthService authService;
     private FirebaseAuth mAuth;
 //    private GoogleSignInClient mGoogleSignInClient;
@@ -42,7 +44,7 @@ public class LoginActivity extends AppCompatActivity {
         buttonLogin = findViewById(R.id.buttonLogin);
         buttonGoogleSignIn = findViewById(R.id.buttonGoogleSignIn);
         textViewForgetPassword = findViewById(R.id.textViewForgetPassword);
-        textViewRegister = findViewById(R.id.textViewRegister);
+        textViewRegister = findViewById(R.id.textViewRegisterNow);
         switchRememberMe = findViewById(R.id.switchRememberMe);
         authService = new FirebaseAuthService();
         mAuth = FirebaseAuth.getInstance();
