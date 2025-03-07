@@ -61,7 +61,7 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
 
         List<Event> allEvents = eventController.getAllEvents();
         adapter = new EventAdapter(allEvents, R.layout.item_event_dashboard);
-        adapter.setOnSaveClickListener(event -> new UserController().saveEvent(event.getId(),
+        adapter.setOnSaveClickListener((event, imageView) -> new UserController().saveEvent(event.getId(),
                 new UserController.SaveEventCallback() {
                     @Override
                     public void onSuccess() {
@@ -127,7 +127,7 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
     private void searchEvents(String query, String location, String company) {
         List<Event> results = eventController.searchEvents(query, location, company);
         adapter = new EventAdapter(results, R.layout.item_event_dashboard);
-        adapter.setOnSaveClickListener(event -> new UserController().saveEvent(event.getId(),
+        adapter.setOnSaveClickListener((event, imageView) -> new UserController().saveEvent(event.getId(),
                 new UserController.SaveEventCallback() {
                     @Override
                     public void onSuccess() {

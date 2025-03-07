@@ -12,8 +12,10 @@ import com.example.myapplication.R;
 import com.example.myapplication.Model.Event;
 import com.example.myapplication.View.EventDetailsActivity;
 import java.text.SimpleDateFormat;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
     private List<Event> events;
@@ -21,6 +23,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
     private OnSaveClickListener saveClickListener;
     private OnDeleteClickListener deleteClickListener;
+    private Set<String> savedEventIds = new HashSet<>();
 
     public EventAdapter(List<Event> events, int layoutResId) {
         this.events = events;
@@ -33,6 +36,11 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
 
     public void setOnDeleteClickListener(OnDeleteClickListener listener) {
         this.deleteClickListener = listener;
+    }
+
+    public void setSavedEventIds(Set<String> savedEventIds) {
+        this.savedEventIds = savedEventIds;
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -49,17 +57,24 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.textViewDate.setText(dateFormat.format(event.getDate()));
         holder.textViewEventLocation.setText(event.getLocation());
 
-        // Handle item_event_dashboard layout
+        // Set the initial bookmark icon based on saved state
+        if (savedEventIds.contains(event.getId())) {
+            holder.imageViewSave.setImageResource(R.drawable.bookmark_filled);
+        } else {
+            holder.imageViewSave.setImageResource(R.drawable.bookmark);
+        }
+
+        // Handle item_event_dashboard layout (for saving events)
         if (layoutResId == R.layout.item_event_dashboard) {
             if (saveClickListener != null) {
                 holder.imageViewSave.setVisibility(View.VISIBLE);
-                holder.imageViewSave.setOnClickListener(v -> saveClickListener.onSaveClick(event));
+                holder.imageViewSave.setOnClickListener(v -> saveClickListener.onSaveClick(event, holder.imageViewSave));
             } else {
                 holder.imageViewSave.setVisibility(View.GONE);
             }
         }
 
-        // Handle item_event layout
+        // Handle item_event layout (for deleting saved events)
         else if (layoutResId == R.layout.item_event) {
             if (deleteClickListener != null) {
                 holder.imageViewDelete.setVisibility(View.VISIBLE);
@@ -96,7 +111,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     }
 
     public interface OnSaveClickListener {
-        void onSaveClick(Event event);
+        void onSaveClick(Event event, ImageView imageView);
     }
 
     public interface OnDeleteClickListener {

@@ -32,7 +32,10 @@ import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.firebase.auth.FirebaseAuth;
 import java.io.IOException;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+
 import android.location.Address;
 import android.location.Geocoder;
 
@@ -54,6 +57,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
     private Geocoder geocoder;
     private FirebaseAuth mAuth;
     private boolean hasNotifications = false;
+    private Set<String> savedEventIds = new HashSet<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,9 +72,10 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setHomeButtonEnabled(true);
-        getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_menu);
+        getSupportActionBar().setHomeAsUpIndicator(R.drawable.align_left);
 
         navigationView.setNavigationItemSelectedListener(this);
 
@@ -98,7 +103,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
 
         List<Event> upcomingEvents = eventController.getUpcomingEvents();
         upcomingAdapter = new EventAdapter(upcomingEvents, R.layout.item_event_dashboard);
-        upcomingAdapter.setOnSaveClickListener(event -> userController.saveEvent(event.getId(),
+        upcomingAdapter.setOnSaveClickListener((event, imageView) -> userController.saveEvent(event.getId(),
                 new UserController.SaveEventCallback() {
                     @Override
                     public void onSuccess() {
@@ -146,6 +151,9 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             intent.putExtra(Intent.EXTRA_TEXT, "Check out this app for career events: [App Link]");
             startActivity(Intent.createChooser(intent, "Invite Friends"));
         });
+
+        upcomingAdapter.setSavedEventIds(savedEventIds);
+        nearbyAdapter.setSavedEventIds(savedEventIds);
     }
 
     private void showLocationSelectionDialog() {
@@ -180,11 +188,16 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
     private void loadEventsForLocation(String location) {
         List<Event> nearbyEvents = eventController.getEventsNearby(location);
         nearbyAdapter = new EventAdapter(nearbyEvents, R.layout.item_event_dashboard);
-        nearbyAdapter.setOnSaveClickListener(event -> userController.saveEvent(event.getId(),
+        upcomingAdapter.setOnSaveClickListener((event, imageView) -> userController.saveEvent(event.getId(),
                 new UserController.SaveEventCallback() {
                     @Override
                     public void onSuccess() {
                         Toast.makeText(UserDashboardActivity.this, "Event saved", Toast.LENGTH_SHORT).show();
+                        savedEventIds.add(event.getId());
+                        upcomingAdapter.setSavedEventIds(savedEventIds);
+                        nearbyAdapter.setSavedEventIds(savedEventIds);
+                        upcomingAdapter.notifyDataSetChanged();
+                        nearbyAdapter.notifyDataSetChanged();
                     }
 
                     @Override

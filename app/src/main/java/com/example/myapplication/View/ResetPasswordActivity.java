@@ -9,7 +9,6 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.myapplication.R;
 import com.example.myapplication.Controller.AuthController;
-import com.google.android.material.imageview.ShapeableImageView;
 
 public class ResetPasswordActivity extends AppCompatActivity {
     private EditText editTextEmail;
