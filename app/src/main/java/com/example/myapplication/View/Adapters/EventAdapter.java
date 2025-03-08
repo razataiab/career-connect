@@ -90,6 +90,9 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.textViewName.setText(event.getName());
         holder.textViewDate.setText(dateFormat.format(event.getDate()));
         holder.textViewEventLocation.setText(event.getLocation());
+        if (holder.textViewDescription != null) {
+            holder.textViewDescription.setText(event.getDescription());
+        }
 
         if (layoutResId == R.layout.item_event_dashboard) {
             if (savedEventIds.contains(event.getId())) {
@@ -128,7 +131,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     }
 
     static class EventViewHolder extends RecyclerView.ViewHolder {
-        TextView textViewName, textViewDate, textViewEventLocation;
+        TextView textViewName, textViewDate, textViewEventLocation, textViewDescription;
         ImageView imageViewSave, imageViewDelete;
 
         public EventViewHolder(@NonNull View itemView) {
@@ -136,6 +139,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
             textViewName = itemView.findViewById(R.id.textViewName);
             textViewDate = itemView.findViewById(R.id.textViewDate);
             textViewEventLocation = itemView.findViewById(R.id.textViewEventLocation);
+            textViewDescription = itemView.findViewById(R.id.textViewDescription);
             imageViewSave = itemView.findViewById(R.id.imageViewSave);
             imageViewDelete = itemView.findViewById(R.id.imageViewDelete);
         }

@@ -6,9 +6,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -20,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myapplication.Controller.UserController;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.textfield.TextInputLayout;
 import com.example.myapplication.R;
 import com.example.myapplication.Controller.EventController;
 import com.example.myapplication.Model.Event;
@@ -29,28 +28,20 @@ import java.util.List;
 public class EventSearchActivity extends AppCompatActivity implements BottomNavigationView.OnNavigationItemSelectedListener {
     private EventController eventController;
     private EditText editTextSearch;
-    private Button buttonFilters;
     private RecyclerView recyclerViewResults;
     private EventAdapter adapter;
     private BottomNavigationView bottomNavigationView;
     private String locationFilter = "";
     private String companyFilter = "";
-    private LinearLayout filtersLayout;
-    private boolean filtersVisible = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_event_search);
 
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle("Event Search");
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
         eventController = new EventController(this);
+        TextInputLayout searchLayout = findViewById(R.id.searchLayout);
         editTextSearch = findViewById(R.id.editTextSearch);
-        buttonFilters = findViewById(R.id.buttonFilters);
         recyclerViewResults = findViewById(R.id.recyclerViewResults);
 
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
@@ -60,7 +51,7 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
         recyclerViewResults.setLayoutManager(new LinearLayoutManager(this));
 
         List<Event> allEvents = eventController.getAllEvents();
-        adapter = new EventAdapter(allEvents, R.layout.item_event_dashboard);
+        adapter = new EventAdapter(allEvents, R.layout.item_event);
         adapter.setOnSaveClickListener((event, imageView, position) -> new UserController().saveEvent(event.getId(),
                 new UserController.SaveEventCallback() {
                     @Override
@@ -74,31 +65,18 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
                 }));
         recyclerViewResults.setAdapter(adapter);
 
-        buttonFilters.setOnClickListener(v -> showFilterDialog());
-
-        filtersLayout = findViewById(R.id.filtersLayout);
-
-        buttonFilters.setOnClickListener(v -> {
-            filtersVisible = !filtersVisible;
-            filtersLayout.setVisibility(filtersVisible ? View.VISIBLE : View.GONE);
-        });
+        searchLayout.setEndIconOnClickListener(v -> showFilterDialog());
 
         editTextSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                searchEvents(s.toString(), locationFilter, companyFilter);
-            }
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
 
             @Override
             public void afterTextChanged(Editable s) {
-                searchEvents(
-                        s.toString(),
-                        ((EditText) findViewById(R.id.editTextLocationFilter)).getText().toString(),
-                        ((EditText) findViewById(R.id.editTextCompanyFilter)).getText().toString()
-                );
+                searchEvents(s.toString(), locationFilter, companyFilter);
             }
         });
     }
@@ -126,7 +104,7 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
 
     private void searchEvents(String query, String location, String company) {
         List<Event> results = eventController.searchEvents(query, location, company);
-        adapter = new EventAdapter(results, R.layout.item_event_dashboard);
+        adapter = new EventAdapter(results, R.layout.item_event);
         adapter.setOnSaveClickListener((event, imageView, position) -> new UserController().saveEvent(event.getId(),
                 new UserController.SaveEventCallback() {
                     @Override
