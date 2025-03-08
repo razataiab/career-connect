@@ -23,12 +23,6 @@ public class CompanyListActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_company_list);
-
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle("Companies at " + getIntent().getStringExtra("eventName"));
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
         recyclerViewCompanies = findViewById(R.id.recyclerViewCompanies);
         recyclerViewCompanies.setLayoutManager(new LinearLayoutManager(this));
 
