@@ -103,7 +103,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
 
         List<Event> upcomingEvents = eventController.getUpcomingEvents();
         upcomingAdapter = new EventAdapter(upcomingEvents, R.layout.item_event_dashboard);
-        upcomingAdapter.setOnSaveClickListener((event, imageView) -> userController.saveEvent(event.getId(),
+        upcomingAdapter.setOnSaveClickListener((event, imageView, position) -> userController.saveEvent(event.getId(),
                 new UserController.SaveEventCallback() {
                     @Override
                     public void onSuccess() {
@@ -148,7 +148,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType("text/plain");
             intent.putExtra(Intent.EXTRA_SUBJECT, "Join Career Connect");
-            intent.putExtra(Intent.EXTRA_TEXT, "Check out this app for career events: [App Link]");
+            intent.putExtra(Intent.EXTRA_TEXT, "Check out this app for career events");
             startActivity(Intent.createChooser(intent, "Invite Friends"));
         });
 
@@ -188,7 +188,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
     private void loadEventsForLocation(String location) {
         List<Event> nearbyEvents = eventController.getEventsNearby(location);
         nearbyAdapter = new EventAdapter(nearbyEvents, R.layout.item_event_dashboard);
-        upcomingAdapter.setOnSaveClickListener((event, imageView) -> userController.saveEvent(event.getId(),
+        nearbyAdapter.setOnSaveClickListener((event, imageView, position) -> userController.saveEvent(event.getId(),
                 new UserController.SaveEventCallback() {
                     @Override
                     public void onSuccess() {
