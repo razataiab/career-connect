@@ -2,7 +2,7 @@
   {
     "id": "1",
     "name": "London Tech Expo 2025",
-    "description": "A technology exhibition showcasing the latest innovations.",
+    "description": "The London Tech Expo 2025 is a premier technology exhibition that brings together innovators, entrepreneurs, and tech enthusiasts from around the world. This event showcases the latest advancements in artificial intelligence, blockchain, cybersecurity, and more. Attendees will have the opportunity to explore cutting-edge products, attend insightful keynote sessions, and network with industry leaders. Whether you're a startup looking for investment or a professional seeking to stay ahead of the curve, the London Tech Expo is the place to be.",
     "date": "2025-05-15T09:00:00Z",
     "location": "London, UK",
     "companies": ["TechCorp", "InnovateInc"]
@@ -10,7 +10,7 @@
   {
     "id": "2",
     "name": "Manchester Startup Pitch",
-    "description": "Startups pitch to investors in Manchester.",
+    "description": "The Manchester Startup Pitch is an exciting event where emerging startups from various industries present their innovative ideas to a panel of seasoned investors and venture capitalists. This event provides a platform for entrepreneurs to secure funding, gain valuable feedback, and connect with potential partners. Attendees can witness groundbreaking pitches, learn about the latest trends in the startup ecosystem, and network with like-minded individuals. Join us in Manchester to be part of the future of innovation.",
     "date": "2025-06-10T18:00:00Z",
     "location": "Manchester, UK",
     "companies": ["StartupHub", "VentureCapitalCo"]
@@ -18,7 +18,7 @@
   {
     "id": "3",
     "name": "Edinburgh AI Summit",
-    "description": "A summit on artificial intelligence and its applications.",
+    "description": "The Edinburgh AI Summit is a must-attend event for anyone interested in the future of artificial intelligence. This summit features keynote speeches from leading AI researchers, panel discussions on ethical AI, and hands-on workshops on machine learning applications. Attendees will gain insights into how AI is transforming industries such as healthcare, finance, and transportation. Whether you're a developer, a business leader, or a policymaker, the Edinburgh AI Summit offers valuable knowledge and networking opportunities.",
     "date": "2025-07-20T10:00:00Z",
     "location": "Edinburgh, UK",
     "companies": ["AIGurus", "DataDrivenSolutions"]
@@ -26,7 +26,7 @@
   {
     "id": "4",
     "name": "London Finance Conference",
-    "description": "A conference for finance professionals in London.",
+    "description": "The London Finance Conference is a prestigious gathering of finance professionals, industry leaders, and innovators in the financial sector. This event explores the latest trends in fintech, investment strategies, and regulatory changes affecting global markets. Participants can attend expert-led panels, engage in Q&A sessions, and network with peers to foster collaborations. Ideal for bankers, investors, and fintech entrepreneurs, this conference is a key opportunity to shape the future of finance.",
     "date": "2025-08-05T08:30:00Z",
     "location": "London, UK",
     "companies": ["FinTechCorp", "BankingInnovations"]
@@ -34,7 +34,7 @@
   {
     "id": "5",
     "name": "Manchester Healthcare Forum",
-    "description": "Exploring innovations in healthcare technology in Manchester.",
+    "description": "The Manchester Healthcare Forum is dedicated to exploring cutting-edge innovations in healthcare technology. This event brings together medical professionals, technologists, and policymakers to discuss advancements in telemedicine, wearable devices, and patient care solutions. Featuring interactive demonstrations and expert talks, the forum offers insights into improving healthcare delivery. It’s an essential event for anyone passionate about the intersection of technology and health.",
     "date": "2025-09-12T14:00:00Z",
     "location": "Manchester, UK",
     "companies": ["HealthTech", "MedInnovate"]
@@ -42,7 +42,7 @@
   {
     "id": "6",
     "name": "Edinburgh Green Energy Workshop",
-    "description": "Workshop on sustainable energy solutions in Edinburgh.",
+    "description": "The Edinburgh Green Energy Workshop focuses on sustainable energy solutions to combat climate change. This hands-on event includes workshops on renewable energy technologies, such as solar and wind power, and discussions on policy frameworks for sustainability. Attendees will collaborate with experts and innovators to develop actionable strategies for a greener future. Perfect for environmentalists, engineers, and policymakers committed to eco-friendly progress.",
     "date": "2025-10-01T09:00:00Z",
     "location": "Edinburgh, UK",
     "companies": ["GreenSolutions", "EcoEnergy"]
@@ -50,7 +50,7 @@
   {
     "id": "7",
     "name": "London Startup Meetup",
-    "description": "Networking event for startups in London.",
+    "description": "The London Startup Meetup is a vibrant networking event designed for startups, founders, and investors in the London tech scene. This casual yet dynamic gathering offers opportunities to pitch ideas, share experiences, and forge partnerships over drinks and discussions. With a focus on fostering a supportive startup community, it’s an ideal event for entrepreneurs looking to grow their network and gain inspiration.",
     "date": "2025-11-15T18:00:00Z",
     "location": "London, UK",
     "companies": ["StartupHub", "TechVentures"]
@@ -58,7 +58,7 @@
   {
     "id": "8",
     "name": "Manchester AI Workshop",
-    "description": "Hands-on workshop on AI and ML in Manchester.",
+    "description": "The Manchester AI Workshop is a hands-on experience for developers and tech enthusiasts eager to dive into artificial intelligence and machine learning. Led by industry experts, this workshop covers practical applications, from building AI models to deploying them in real-world scenarios. Participants will leave with new skills and insights into AI’s transformative potential, making it a must for tech professionals.",
     "date": "2025-12-10T10:00:00Z",
     "location": "Manchester, UK",
     "companies": ["AIGurus", "MachineLearningLtd"]
@@ -66,7 +66,7 @@
   {
     "id": "9",
     "name": "Edinburgh Fintech Conference",
-    "description": "Conference for fintech professionals in Edinburgh.",
+    "description": "The Edinburgh Fintech Conference brings together fintech innovators, financial institutions, and regulators to explore the future of financial technology. This event features talks on blockchain, digital payments, and open banking, alongside networking sessions to connect with industry pioneers. It’s an unmissable opportunity for fintech professionals to stay ahead in a rapidly evolving field.",
     "date": "2026-01-20T09:00:00Z",
     "location": "Edinburgh, UK",
     "companies": ["FinTechVentures", "FinServe"]

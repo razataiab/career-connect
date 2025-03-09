@@ -1,59 +1,92 @@
 package com.example.myapplication.View;
 
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 
 import com.example.myapplication.R;
 import com.example.myapplication.Model.Event;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Locale;
 
 public class EventDetailsActivity extends AppCompatActivity {
 
-    private TextView textViewName, textViewDate, textViewLocation, textViewDescription;
+    private TextView textViewName, textViewFormattedDate, textViewDayAndTime, textViewLocationName,
+            textViewAddress, textViewDescription, textViewCompanyCount, textViewSeeAll;
+    private LinearLayout dateSection, locationSection;
     private Event event;
-    private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_event_details);
 
+        // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Event Details");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setTitleTextColor(getResources().getColor(R.color.white));
+        Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
+        backIcon.setTint(getResources().getColor(R.color.white));
+        toolbar.setNavigationIcon(backIcon);
 
+        // Initialize views
         textViewName = findViewById(R.id.textViewEventName);
-        textViewDate = findViewById(R.id.textViewDate);
-        textViewLocation = findViewById(R.id.textViewLocation);
+        textViewFormattedDate = findViewById(R.id.textViewFormattedDate);
+        textViewDayAndTime = findViewById(R.id.textViewDayAndTime);
+        textViewLocationName = findViewById(R.id.textViewLocationName);
+        textViewAddress = findViewById(R.id.textViewAddress);
         textViewDescription = findViewById(R.id.textViewEventDescription);
+        textViewCompanyCount = findViewById(R.id.textViewCompanyCount);
+        textViewSeeAll = findViewById(R.id.textViewSeeAll);
+        dateSection = findViewById(R.id.dateSection);
+        locationSection = findViewById(R.id.locationSection);
 
+        // Get event data
         event = (Event) getIntent().getSerializableExtra("event");
         if (event != null) {
             textViewName.setText(event.getName());
-            textViewDate.setText(dateFormat.format(event.getDate()));
-            textViewLocation.setText(event.getLocation());
+
+            // Format date with ordinal suffix
+            Date eventDate = event.getDate();
+            textViewFormattedDate.setText(getFormattedDate(eventDate));
+            SimpleDateFormat dayTimeFormat = new SimpleDateFormat("EEEE, HH:mm", Locale.getDefault());
+            textViewDayAndTime.setText(dayTimeFormat.format(eventDate));
+
+            // Location (using same value for name and address due to JSON limitation)
+            textViewLocationName.setText(event.getLocation());
+            textViewAddress.setText(event.getLocation());
+
+            // Description
             textViewDescription.setText(event.getDescription());
+
+            // Company count
+            textViewCompanyCount.setText("(" + event.getCompanies().size() + ")");
         }
 
-        textViewDate.setOnClickListener(v -> {
+        // Date section click listener
+        dateSection.setOnClickListener(v -> {
             Intent intent = new Intent(EventDetailsActivity.this, CreateReminderActivity.class);
             intent.putExtra("event", event);
             startActivity(intent);
         });
 
-        textViewLocation.setOnClickListener(v -> {
+        // Location section click listener
+        locationSection.setOnClickListener(v -> {
             String location = event.getLocation();
             String uri = "geo:0,0?q=" + Uri.encode(location);
             Intent mapIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
@@ -63,6 +96,14 @@ public class EventDetailsActivity extends AppCompatActivity {
             } else {
                 Toast.makeText(EventDetailsActivity.this, "Google Maps not installed", Toast.LENGTH_SHORT).show();
             }
+        });
+
+        // See All click listener
+        textViewSeeAll.setOnClickListener(v -> {
+            Intent intent = new Intent(EventDetailsActivity.this, CompanyListActivity.class);
+            intent.putStringArrayListExtra("companies", new ArrayList<>(event.getCompanies()));
+            intent.putExtra("eventName", event.getName());
+            startActivity(intent);
         });
     }
 
@@ -75,10 +116,22 @@ public class EventDetailsActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    public void onViewCompaniesClick(View view) {
-        Intent intent = new Intent(EventDetailsActivity.this, CompanyListActivity.class);
-        intent.putStringArrayListExtra("companies", new ArrayList<>(event.getCompanies()));
-        intent.putExtra("eventName", event.getName());
-        startActivity(intent);
+    // Helper method to format date with ordinal suffix (e.g., "15th December 2025")
+    private String getFormattedDate(Date date) {
+        SimpleDateFormat dayFormat = new SimpleDateFormat("d", Locale.getDefault());
+        String day = dayFormat.format(date);
+        int dayNum = Integer.parseInt(day);
+        String suffix;
+        if (dayNum % 10 == 1 && dayNum != 11) {
+            suffix = "st";
+        } else if (dayNum % 10 == 2 && dayNum != 12) {
+            suffix = "nd";
+        } else if (dayNum % 10 == 3 && dayNum != 13) {
+            suffix = "rd";
+        } else {
+            suffix = "th";
+        }
+        SimpleDateFormat dateFormat = new SimpleDateFormat("d'" + suffix + "' MMMM yyyy", Locale.getDefault());
+        return dateFormat.format(date);
     }
 }
