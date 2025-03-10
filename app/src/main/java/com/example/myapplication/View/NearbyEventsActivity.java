@@ -1,11 +1,13 @@
 package com.example.myapplication.View;
 
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.MenuItem;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapplication.R;
@@ -30,6 +32,10 @@ public class NearbyEventsActivity extends AppCompatActivity implements BottomNav
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Nearby Events");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setTitleTextColor(getResources().getColor(R.color.white));
+        Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
+        backIcon.setTint(getResources().getColor(R.color.white));
+        toolbar.setNavigationIcon(backIcon);
 
         recyclerView = findViewById(R.id.recyclerView);
         bottomNavigationView = findViewById(R.id.bottomNavigationView);

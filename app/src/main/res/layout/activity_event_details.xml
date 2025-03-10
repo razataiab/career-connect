@@ -26,7 +26,7 @@
                 android:id="@+id/textViewEventName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="41sp"
+                android:textSize="36sp"
                 android:textColor="@color/black" />
 
             <!-- Date Section -->
@@ -57,7 +57,7 @@
                         android:id="@+id/textViewFormattedDate"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="22sp"
+                        android:textSize="18sp"
                         android:textColor="@color/black" />
 
                     <TextView
@@ -97,7 +97,7 @@
                         android:id="@+id/textViewLocationName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="22sp"
+                        android:textSize="18sp"
                         android:textColor="@color/black" />
 
                     <TextView
@@ -114,7 +114,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="About Event"
-                android:textSize="34sp"
+                android:textSize="24sp"
                 android:textColor="@color/black"
                 android:layout_marginTop="24dp" />
 
@@ -132,7 +132,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Company List"
-                android:textSize="34sp"
+                android:textSize="24sp"
                 android:textColor="@color/black"
                 android:layout_marginTop="24dp" />
 

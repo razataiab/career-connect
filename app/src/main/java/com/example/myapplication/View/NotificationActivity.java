@@ -1,10 +1,12 @@
 package com.example.myapplication.View;
 
 import android.content.SharedPreferences;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.MenuItem;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapplication.R;
@@ -26,6 +28,10 @@ public class NotificationActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Notifications");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setTitleTextColor(getResources().getColor(R.color.white));
+        Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
+        backIcon.setTint(getResources().getColor(R.color.white));
+        toolbar.setNavigationIcon(backIcon);
 
         recyclerViewNotifications = findViewById(R.id.recyclerViewNotifications);
         recyclerViewNotifications.setLayoutManager(new LinearLayoutManager(this));

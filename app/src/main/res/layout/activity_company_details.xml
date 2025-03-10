@@ -8,7 +8,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/blue" />
+        android:background="#242327" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -21,14 +21,15 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- Company Name -->
             <TextView
                 android:id="@+id/textViewCompanyName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textSize="24sp"
-                android:textStyle="bold"
                 android:textColor="@color/black" />
 
+            <!-- Company Field -->
             <TextView
                 android:id="@+id/textViewCompanyField"
                 android:layout_width="match_parent"
@@ -37,6 +38,7 @@
                 android:textSize="16sp"
                 android:textColor="@color/black" />
 
+            <!-- Company Description -->
             <TextView
                 android:id="@+id/textViewCompanyDescription"
                 android:layout_width="match_parent"
@@ -45,6 +47,7 @@
                 android:textSize="16sp"
                 android:textColor="@color/black" />
 
+            <!-- Application Requirements -->
             <TextView
                 android:id="@+id/textViewApplicationRequirements"
                 android:layout_width="match_parent"
@@ -53,6 +56,7 @@
                 android:textSize="16sp"
                 android:textColor="@color/black" />
 
+            <!-- Headquarters -->
             <TextView
                 android:id="@+id/textViewHeadquarters"
                 android:layout_width="match_parent"
@@ -60,6 +64,106 @@
                 android:layout_marginTop="8dp"
                 android:textSize="16sp"
                 android:textColor="@color/black" />
+
+            <!-- Additional sections inspired by the first design -->
+
+            <!-- Founded Section -->
+            <LinearLayout
+                android:id="@+id/foundedSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="24dp">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_calendar"
+                    android:background="@drawable/bg_gray_rounded"
+                    android:padding="8dp"
+                    android:scaleType="centerInside"
+                    android:contentDescription="Founded" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Founded"
+                        android:textSize="16sp"
+                        android:textColor="@color/black" />
+
+                    <TextView
+                        android:id="@+id/textViewFoundedYear"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@color/gray" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Employees Section -->
+            <LinearLayout
+                android:id="@+id/employeesSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp">
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/user"
+                    android:background="@drawable/bg_gray_rounded"
+                    android:padding="8dp"
+                    android:scaleType="centerInside"
+                    android:contentDescription="Employees" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Employees"
+                        android:textSize="16sp"
+                        android:textColor="@color/black" />
+
+                    <TextView
+                        android:id="@+id/textViewEmployeeCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textColor="@color/gray" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Website Section -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Website"
+                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:layout_marginTop="24dp" />
+
+            <TextView
+                android:id="@+id/textViewCompanyWebsite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="@color/blue"
+                android:layout_marginTop="8dp" />
+
         </LinearLayout>
     </ScrollView>
 </RelativeLayout>

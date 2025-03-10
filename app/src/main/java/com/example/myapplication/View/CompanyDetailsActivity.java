@@ -17,11 +17,6 @@ public class CompanyDetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_company_details);
 
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle("Company Details");
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
         textViewCompanyName = findViewById(R.id.textViewCompanyName);
         textViewCompanyField = findViewById(R.id.textViewCompanyField);
         textViewCompanyDescription = findViewById(R.id.textViewCompanyDescription);

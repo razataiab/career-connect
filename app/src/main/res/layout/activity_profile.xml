@@ -9,13 +9,13 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/blue" />
+        android:background="#242327" />
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/toolbar"
-        android:layout_above="@+id/bottomNavigationView">
+        android:layout_above="@id/bottomNavigationView">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -28,76 +28,110 @@
                 android:layout_width="100dp"
                 android:layout_height="100dp"
                 android:layout_gravity="center"
-                android:src="@drawable/ic_profile"
-                android:contentDescription="Profile Picture" />
+                android:src="@drawable/user"
+                android:contentDescription="Profile Picture"
+                android:clickable="true"
+                android:focusable="true" />
 
             <TextView
                 android:id="@+id/textViewName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center"
                 android:textSize="24sp"
                 android:textStyle="bold"
-                android:textColor="@color/black" />
+                android:textColor="@color/black"
+                android:layout_marginTop="16dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonEditProfile"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="Edit Profile"
+                android:textSize="16dp"
+                android:textColor="@color/black"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="8dp"
+                app:iconGravity="textStart"
+                app:iconPadding="8dp"
+                app:strokeColor="@color/gray"
+                app:strokeWidth="1dp"
+                android:layout_marginTop="16dp" />
 
             <TextView
-                android:id="@+id/textViewEmail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="About Me"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="24dp" />
+
+            <TextView
+                android:id="@+id/textViewAboutMe"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="16sp"
-                android:textColor="@color/black" />
+                android:textColor="@color/black"
+                android:layout_marginTop="8dp" />
 
-            <EditText
-                android:id="@+id/editTextAboutMe"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="About Me"
+                android:orientation="horizontal"
+                android:layout_marginTop="24dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Interests"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black" />
+
+                <Button
+                    android:id="@+id/buttonChangeInterests"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Change"
+                    android:backgroundTint="#2196F3"
+                    android:textColor="@color/white" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/textViewInterests"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
                 android:textColor="@color/black"
-                android:textColorHint="@color/gray" />
+                android:layout_marginTop="8dp" />
 
-            <CheckBox
-                android:id="@+id/checkMath"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Mathematics"
-                android:textColor="@color/black" />
+                android:text="Socials"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="24dp" />
 
-            <CheckBox
-                android:id="@+id/checkCompScience"
+            <TextView
+                android:id="@+id/textViewLinkedIn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Computer Science"
-                android:textColor="@color/black" />
+                android:textSize="16sp"
+                android:textColor="#2196F3"
+                android:layout_marginTop="8dp" />
 
-            <CheckBox
-                android:id="@+id/checkLiterature"
+            <TextView
+                android:id="@+id/textViewGitHub"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Literature"
-                android:textColor="@color/black" />
-
-            <Button
-                android:id="@+id/buttonSave"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Save Profile"
-                android:backgroundTint="@color/blue"
-                android:textColor="@color/white" />
-
-            <Button
-                android:id="@+id/buttonLogout"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Logout"
-                android:backgroundTint="@color/blue"
-                android:textColor="@color/white" />
-
-            <Button
-                android:id="@+id/buttonDeleteAccount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Delete Account"
-                android:backgroundTint="@color/red"
-                android:textColor="@color/white" />
+                android:textSize="16sp"
+                android:textColor="#2196F3"
+                android:layout_marginTop="8dp" />
         </LinearLayout>
     </ScrollView>
 
@@ -106,8 +140,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@color/blue"
-        app:itemIconTint="@color/white"
-        app:itemTextColor="@color/white"
+        android:background="@color/white"
+        app:itemIconTint="@color/bottom_nav_item_color"
+        app:itemTextColor="@color/bottom_nav_item_color"
+        app:itemRippleColor="@color/white"
+        app:itemActiveIndicatorStyle="@android:color/transparent"
+        app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_navigation_menu" />
 </RelativeLayout>

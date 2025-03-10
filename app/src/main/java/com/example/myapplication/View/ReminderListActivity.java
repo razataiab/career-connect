@@ -1,11 +1,17 @@
 package com.example.myapplication.View;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.Button;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -17,60 +23,103 @@ import com.example.myapplication.View.Adapters.ReminderAdapter;
 import java.util.List;
 
 public class ReminderListActivity extends AppCompatActivity implements NavigationBarView.OnItemSelectedListener {
-    private RecyclerView recyclerViewUpcoming, recyclerViewPast;
-    private ReminderAdapter upcomingAdapter, pastAdapter;
+    private RecyclerView recyclerViewReminders;
+    private ReminderAdapter adapter;
     private BottomNavigationView bottomNavigationView;
     private ReminderController reminderController;
+    private boolean isUpcomingSelected = true;
+    private Toolbar toolbar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_reminder_list);
 
-        recyclerViewUpcoming = findViewById(R.id.recyclerViewUpcoming);
-        recyclerViewPast = findViewById(R.id.recyclerViewPast);
+        // Initialize views
+        toolbar = findViewById(R.id.toolbar);
+        recyclerViewReminders = findViewById(R.id.recyclerViewReminders);
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         reminderController = new ReminderController();
 
+        // Setup Toolbar
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Reminders");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setTitleTextColor(getResources().getColor(R.color.white));
+
+        Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
+        if (backIcon != null) {
+            backIcon.setTint(getResources().getColor(R.color.white));
+            toolbar.setNavigationIcon(backIcon);
+        }
+
+        // Setup Bottom Navigation
         bottomNavigationView.setOnItemSelectedListener(this);
         bottomNavigationView.setSelectedItemId(R.id.navigation_reminder_list);
 
-        recyclerViewUpcoming.setLayoutManager(new LinearLayoutManager(this));
-        recyclerViewPast.setLayoutManager(new LinearLayoutManager(this));
+        // Setup RecyclerView
+        recyclerViewReminders.setLayoutManager(new LinearLayoutManager(this));
 
+        // Setup filter buttons
+        setupFilterButtons();
+
+        // Load initial reminders
         loadReminders();
     }
 
+    private void setupFilterButtons() {
+        findViewById(R.id.buttonUpcoming).setOnClickListener(v -> {
+            loadReminders();
+        });
+
+        findViewById(R.id.buttonPast).setOnClickListener(v -> {
+            loadReminders();
+        });
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.toolbar_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
     private void loadReminders() {
-        // Clear previous adapters
-        upcomingAdapter = null;
-        pastAdapter = null;
+        if (isUpcomingSelected) {
+            reminderController.getUpcomingReminders(new ReminderController.ReminderCallback() {
+                @Override
+                public void onSuccess(List<Reminder> reminders) {
+                    adapter = new ReminderAdapter(reminders);
+                    recyclerViewReminders.setAdapter(adapter);
+                }
 
-        reminderController.getUpcomingReminders(new ReminderController.ReminderCallback() {
-            @Override
-            public void onSuccess(List<Reminder> reminders) {
-                upcomingAdapter = new ReminderAdapter(reminders);
-                recyclerViewUpcoming.setAdapter(upcomingAdapter);
-            }
+                @Override
+                public void onFailure(String error) {
+                    Toast.makeText(ReminderListActivity.this, "Failed to load upcoming reminders: " + error, Toast.LENGTH_SHORT).show();
+                }
+            });
+        } else {
+            reminderController.getPastReminders(new ReminderController.ReminderCallback() {
+                @Override
+                public void onSuccess(List<Reminder> reminders) {
+                    adapter = new ReminderAdapter(reminders);
+                    recyclerViewReminders.setAdapter(adapter);
+                }
 
-            @Override
-            public void onFailure(String error) {
-                Toast.makeText(ReminderListActivity.this, "Failed to load upcoming reminders: " + error, Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        reminderController.getPastReminders(new ReminderController.ReminderCallback() {
-            @Override
-            public void onSuccess(List<Reminder> reminders) {
-                pastAdapter = new ReminderAdapter(reminders);
-                recyclerViewPast.setAdapter(pastAdapter);
-            }
-
-            @Override
-            public void onFailure(String error) {
-                Toast.makeText(ReminderListActivity.this, "Failed to load past reminders: " + error, Toast.LENGTH_SHORT).show();
-            }
-        });
+                @Override
+                public void onFailure(String error) {
+                    Toast.makeText(ReminderListActivity.this, "Failed to load past reminders: " + error, Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
     }
 
     @Override
@@ -97,6 +146,6 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
     @Override
     protected void onResume() {
         super.onResume();
-        loadReminders(); // Reload reminders
+        loadReminders(); // Reload reminders when returning to this activity
     }
 }
