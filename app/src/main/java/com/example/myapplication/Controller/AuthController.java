@@ -51,6 +51,20 @@ public class AuthController {
         });
     }
 
+    public void signInAnonymously(AuthCallback callback) {
+        authService.signInAnonymously(new FirebaseAuthService.AuthCallback() {
+            @Override
+            public void onSuccess() {
+                callback.onSuccess();
+            }
+
+            @Override
+            public void onFailure(String error) {
+                callback.onFailure(error);
+            }
+        });
+    }
+
     public interface AuthCallback {
         void onSuccess();
         void onFailure(String error);

@@ -26,7 +26,7 @@
                 android:id="@+id/textViewEventName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="36sp"
+                android:textSize="24sp"
                 android:textColor="@color/black" />
 
             <!-- Date Section -->
@@ -140,33 +140,56 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="8dp"
-                android:gravity="center_vertical">
+                android:layout_marginTop="0dp">
 
-                <TextView
-                    android:id="@+id/textViewCompanyCount"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:id="@+id/companiesSection"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="0"
-                    android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_marginEnd="3dp" />
+                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Companies are attending. "
-                    android:textSize="16sp" />
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/building"
+                        android:background="@drawable/bg_gray_rounded"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:contentDescription="Companies" />
 
-                <TextView
-                    android:id="@+id/textViewSeeAll"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="See All."
-                    android:textSize="16sp"
-                    android:textColor="@color/blue"
-                    android:clickable="true"
-                    android:focusable="true" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Companies"
+                            android:textSize="18sp"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:id="@+id/textViewCompanyCountNew"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="16sp"
+                            android:textColor="@color/black" />
+
+                        <TextView
+                            android:id="@+id/textViewSeeAllNew"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="See All"
+                            android:textSize="16sp"
+                            android:textColor="@color/blue"
+                            android:clickable="true"
+                            android:focusable="true" />
+                    </LinearLayout>
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

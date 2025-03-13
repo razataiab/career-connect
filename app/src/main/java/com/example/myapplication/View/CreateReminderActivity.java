@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -45,6 +46,19 @@ public class CreateReminderActivity extends AppCompatActivity implements Navigat
 
         bottomNavigationView.setOnItemSelectedListener(this);
         bottomNavigationView.setSelectedItemId(R.id.navigation_create_reminder);
+
+        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        // Toolbar setup
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Create Reminder");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setTitleTextColor(getResources().getColor(R.color.black));
+        Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
+        backIcon.setTint(getResources().getColor(R.color.black));
+        toolbar.setNavigationIcon(backIcon);
+        toolbar.setBackgroundColor(getResources().getColor(R.color.white));
 
         Event event = (Event) getIntent().getSerializableExtra("event");
         if (event != null) {

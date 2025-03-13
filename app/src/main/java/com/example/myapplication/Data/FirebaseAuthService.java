@@ -42,6 +42,17 @@ public class FirebaseAuthService {
                 });
     }
 
+    public void signInAnonymously(AuthCallback callback) {
+        FirebaseAuth.getInstance().signInAnonymously()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        callback.onSuccess();
+                    } else {
+                        callback.onFailure(task.getException() != null ? task.getException().getMessage() : "Unknown error");
+                    }
+                });
+    }
+
     public interface AuthCallback {
         void onSuccess();
         void onFailure(String error);

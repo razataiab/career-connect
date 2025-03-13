@@ -9,21 +9,30 @@ public class Company implements Serializable {
     private String field;
     private String applicationRequirements;
     private String headquarters;
+    private String founded;
+    private String employees;
+    private String brief;
+    private String history;
+    private String companyFunctions;
+    private String website;
 
-    public Company(String id,
-     String name,
-     String description,
-     String field,
-     String applicationRequirements,
-     String headquarters)
-    {
+    public Company(String id, String name, String description, String field, String applicationRequirements,
+                   String headquarters, String founded, String employees, String brief, String history,
+                   String companyFunctions, String website) {
         this.id = id;
         this.name = name;
-        this.headquarters = headquarters;
-        this.field = field;
         this.description = description;
+        this.field = field;
         this.applicationRequirements = applicationRequirements;
+        this.headquarters = headquarters;
+        this.founded = founded;
+        this.employees = employees;
+        this.brief = brief;
+        this.history = history;
+        this.companyFunctions = companyFunctions;
+        this.website = website;
     }
+
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
     public String getName() { return name; }
@@ -36,4 +45,16 @@ public class Company implements Serializable {
     public void setApplicationRequirements(String applicationRequirements) { this.applicationRequirements = applicationRequirements; }
     public String getHeadquarters() { return headquarters; }
     public void setHeadquarters(String headquarters) { this.headquarters = headquarters; }
+    public String getFounded() { return founded; }
+    public void setFounded(String founded) { this.founded = founded; }
+    public String getEmployees() { return employees; }
+    public void setEmployees(String employees) { this.employees = employees; }
+    public String getBrief() { return brief; }
+    public void setBrief(String brief) { this.brief = brief; }
+    public String getHistory() { return history; }
+    public void setHistory(String history) { this.history = history; }
+    public String getCompanyFunctions() { return companyFunctions; }
+    public void setCompanyFunctions(String companyFunctions) { this.companyFunctions = companyFunctions; }
+    public String getWebsite() { return website; }
+    public void setWebsite(String website) { this.website = website; }
 }

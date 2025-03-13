@@ -7,7 +7,9 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -16,6 +18,7 @@ import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.cardview.widget.CardView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -26,6 +29,7 @@ import com.example.myapplication.Controller.EventController;
 import com.example.myapplication.Controller.UserController;
 import com.example.myapplication.Model.Event;
 import com.example.myapplication.View.Adapters.EventAdapter;
+import com.google.android.flexbox.FlexboxLayout;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.gms.location.FusedLocationProviderClient;
@@ -35,6 +39,13 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import android.location.Address;
+import android.location.Geocoder;
+import android.widget.ArrayAdapter;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import java.util.List;
+import java.util.Locale;
 
 import android.location.Address;
 import android.location.Geocoder;
@@ -42,7 +53,7 @@ import android.location.Geocoder;
 public class UserDashboardActivity extends AppCompatActivity implements BottomNavigationView.OnNavigationItemSelectedListener, NavigationView.OnNavigationItemSelectedListener {
     private RecyclerView recyclerViewUpcoming, recyclerViewNearby;
     private EventAdapter upcomingAdapter, nearbyAdapter;
-    private TextView textViewLocation, textViewSeeAllUpcoming, textViewSeeAllNearby, textViewNotificationBadge;
+    private TextView textViewLocation, textViewSeeAllUpcoming, textViewSeeAllNearby, textViewNotificationBadge, textViewEmptyNearby;
     private ImageView imageViewNotifications;
     private Button buttonInvite;
     private EventController eventController;
@@ -95,6 +106,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         sharedPreferences = getSharedPreferences("loginPrefs", MODE_PRIVATE);
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
         geocoder = new Geocoder(this);
+        textViewEmptyNearby = findViewById(R.id.textViewEmptyNearby);
 
         recyclerViewUpcoming.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
         recyclerViewNearby.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
@@ -152,60 +164,87 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             startActivity(Intent.createChooser(intent, "Invite Friends"));
         });
 
-        upcomingAdapter.setSavedEventIds(savedEventIds);
-        nearbyAdapter.setSavedEventIds(savedEventIds);
+        CardView searchEditText = findViewById(R.id.searchCardView);
+        searchEditText.setOnClickListener(v -> {
+            startActivity(new Intent(this, EventSearchActivity.class));
+        });
+
+        showLocationPromptDialog();
+    }
+
+    private void showLocationPromptDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_location_prompt, null);
+        builder.setView(dialogView);
+        final AlertDialog dialog = builder.create();
+
+        dialog.show();
+
+        Button buttonSelectLocation = dialogView.findViewById(R.id.buttonSelectLocation);
+        Button buttonCancel = dialogView.findViewById(R.id.buttonCancel);
+
+        buttonSelectLocation.setOnClickListener(v -> {
+            dialog.dismiss();
+            showLocationSelectionDialog();
+        });
+
+        buttonCancel.setOnClickListener(v -> {
+            dialog.dismiss();
+        });
     }
 
     private void showLocationSelectionDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Select Location");
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_location_selection, null);
+        builder.setView(dialogView);
+        AlertDialog dialog = builder.create();
 
-        String[] cities = getResources().getStringArray(R.array.uk_cities);
-        String[] options = new String[cities.length + 1];
-        System.arraycopy(cities, 0, options, 0, cities.length);
-        options[cities.length] = "Use GPS";
+        dialog.show();
 
-        builder.setItems(options, (dialog, which) -> {
-            if (which == options.length - 1) {
-                getCurrentLocation();
-            } else {
-                String selectedCity = options[which];
-                updateLocation(selectedCity);
-            }
+        Button buttonCurrentLocation = dialogView.findViewById(R.id.buttonCurrentLocation);
+        EditText editTextSearchLocation = dialogView.findViewById(R.id.editTextSearchLocation);
+        FlexboxLayout bubbleContainer = dialogView.findViewById(R.id.bubbleContainer);
+
+        buttonCurrentLocation.setOnClickListener(v -> {
+            getCurrentLocation();
+            dialog.dismiss();
         });
 
-        builder.show();
-    }
+        editTextSearchLocation.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                String searchedLocation = editTextSearchLocation.getText().toString();
+                updateLocation(searchedLocation);
+                dialog.dismiss();
+                return true;
+            }
+            return false;
+        });
 
-    private void updateLocation(String location) {
-        userLocation = location;
-        textViewLocation.setText(location);
-        sharedPreferences.edit().putString("userLocation", location).apply();
-        loadEventsForLocation(location);
-        Toast.makeText(this, "Location updated to " + location, Toast.LENGTH_SHORT).show();
-    }
+        String[] cities = getResources().getStringArray(R.array.uk_cities);
 
-    private void loadEventsForLocation(String location) {
-        List<Event> nearbyEvents = eventController.getEventsNearby(location);
-        nearbyAdapter = new EventAdapter(nearbyEvents, R.layout.item_event_dashboard);
-        nearbyAdapter.setOnSaveClickListener((event, imageView, position) -> userController.saveEvent(event.getId(),
-                new UserController.SaveEventCallback() {
-                    @Override
-                    public void onSuccess() {
-                        Toast.makeText(UserDashboardActivity.this, "Event saved", Toast.LENGTH_SHORT).show();
-                        savedEventIds.add(event.getId());
-                        upcomingAdapter.setSavedEventIds(savedEventIds);
-                        nearbyAdapter.setSavedEventIds(savedEventIds);
-                        upcomingAdapter.notifyDataSetChanged();
-                        nearbyAdapter.notifyDataSetChanged();
-                    }
+        for (String city : cities) {
+            TextView bubble = new TextView(this);
+            bubble.setText(city);
+            bubble.setPadding(24, 12, 24, 12);
+            bubble.setTextSize(14);
+            bubble.setBackgroundResource(R.drawable.rounded_bubble);
+            bubble.setTextColor(getResources().getColor(android.R.color.black));
 
-                    @Override
-                    public void onFailure(String error) {
-                        Toast.makeText(UserDashboardActivity.this, "Failed to save event: " + error, Toast.LENGTH_SHORT).show();
-                    }
-                }));
-        recyclerViewNearby.setAdapter(nearbyAdapter);
+            // Add margin between bubbles with increased top margin
+            FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(
+                    FlexboxLayout.LayoutParams.WRAP_CONTENT,
+                    FlexboxLayout.LayoutParams.WRAP_CONTENT
+            );
+            params.setMargins(8, 16, 8, 8);  // left, top, right, bottom margins
+            bubble.setLayoutParams(params);
+
+            bubble.setClickable(true);
+            bubble.setOnClickListener(v -> {
+                updateLocation(city);
+                dialog.dismiss();
+            });
+            bubbleContainer.addView(bubble);
+        }
     }
 
     private void getCurrentLocation() {
@@ -216,6 +255,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         fusedLocationClient.getLastLocation().addOnSuccessListener(this, location -> {
             if (location != null) {
                 try {
+                    Geocoder geocoder = new Geocoder(this, Locale.getDefault());
                     List<Address> addresses = geocoder.getFromLocation(location.getLatitude(), location.getLongitude(), 1);
                     if (!addresses.isEmpty()) {
                         String newLocation = addresses.get(0).getLocality() != null ? addresses.get(0).getLocality() : "Unknown Location";
@@ -230,6 +270,68 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
                 Toast.makeText(this, "Unable to get location", Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void updateLocation(String location) {
+        userLocation = location;
+        textViewLocation.setText(location);
+        sharedPreferences.edit().putString("userLocation", location).apply();
+        loadEventsForLocation(location);
+        Toast.makeText(this, "Location updated to " + location, Toast.LENGTH_SHORT).show();
+    }
+
+    private void loadEventsForLocation(String location) {
+        List<Event> nearbyEvents = eventController.getEventsNearby(location);
+
+        if (nearbyEvents.isEmpty()) {
+            recyclerViewNearby.setVisibility(View.GONE);
+            textViewEmptyNearby.setVisibility(View.VISIBLE);
+        } else {
+            recyclerViewNearby.setVisibility(View.VISIBLE);
+            textViewEmptyNearby.setVisibility(View.GONE);
+
+            nearbyAdapter = new EventAdapter(nearbyEvents, R.layout.item_event_dashboard);
+            nearbyAdapter.setOnSaveClickListener((event, imageView, position) -> userController.saveEvent(event.getId(),
+                    new UserController.SaveEventCallback() {
+                        @Override
+                        public void onSuccess() {
+                            Toast.makeText(UserDashboardActivity.this, "Event saved", Toast.LENGTH_SHORT).show();
+                            savedEventIds.add(event.getId());
+                            upcomingAdapter.setSavedEventIds(savedEventIds);
+                            nearbyAdapter.setSavedEventIds(savedEventIds);
+                            upcomingAdapter.notifyDataSetChanged();
+                            nearbyAdapter.notifyDataSetChanged();
+                        }
+
+                        @Override
+                        public void onFailure(String error) {
+                            Toast.makeText(UserDashboardActivity.this, "Failed to save event: " + error, Toast.LENGTH_SHORT).show();
+                        }
+                    }));
+            nearbyAdapter.setSavedEventIds(savedEventIds); // Move this line here
+            recyclerViewNearby.setAdapter(nearbyAdapter);
+        }
+
+        // Also initialize upcomingAdapter here if not already initialized
+        if (upcomingAdapter == null) {
+            List<Event> upcomingEvents = eventController.getUpcomingEvents();
+            upcomingAdapter = new EventAdapter(upcomingEvents, R.layout.item_event_dashboard);
+            upcomingAdapter.setOnSaveClickListener((event, imageView, position) -> userController.saveEvent(event.getId(),
+                    new UserController.SaveEventCallback() {
+                        @Override
+                        public void onSuccess() {
+                            Toast.makeText(UserDashboardActivity.this, "Event saved", Toast.LENGTH_SHORT).show();
+                        }
+
+                        @Override
+                        public void onFailure(String error) {
+                            Toast.makeText(UserDashboardActivity.this, "Failed to save event: " + error, Toast.LENGTH_SHORT).show();
+                        }
+                    }));
+            recyclerViewUpcoming.setAdapter(upcomingAdapter);
+        }
+
+        upcomingAdapter.setSavedEventIds(savedEventIds); // And this line here
     }
 
     @Override

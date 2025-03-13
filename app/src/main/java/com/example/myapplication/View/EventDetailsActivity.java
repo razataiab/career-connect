@@ -34,15 +34,19 @@ public class EventDetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_event_details);
 
+        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Event Details");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        toolbar.setTitleTextColor(getResources().getColor(R.color.white));
+        toolbar.setTitleTextColor(getResources().getColor(R.color.black));
         Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
-        backIcon.setTint(getResources().getColor(R.color.white));
+        backIcon.setTint(getResources().getColor(R.color.black));
         toolbar.setNavigationIcon(backIcon);
+        toolbar.setBackgroundColor(getResources().getColor(R.color.white));
+
 
         // Initialize views
         textViewName = findViewById(R.id.textViewEventName);
@@ -51,10 +55,11 @@ public class EventDetailsActivity extends AppCompatActivity {
         textViewLocationName = findViewById(R.id.textViewLocationName);
         textViewAddress = findViewById(R.id.textViewAddress);
         textViewDescription = findViewById(R.id.textViewEventDescription);
-        textViewCompanyCount = findViewById(R.id.textViewCompanyCount);
-        textViewSeeAll = findViewById(R.id.textViewSeeAll);
         dateSection = findViewById(R.id.dateSection);
         locationSection = findViewById(R.id.locationSection);
+
+        TextView textViewCompanyCountNew = findViewById(R.id.textViewCompanyCountNew);
+        TextView textViewSeeAllNew = findViewById(R.id.textViewSeeAllNew);
 
         // Get event data
         event = (Event) getIntent().getSerializableExtra("event");
@@ -75,7 +80,7 @@ public class EventDetailsActivity extends AppCompatActivity {
             textViewDescription.setText(event.getDescription());
 
             // Company count
-            textViewCompanyCount.setText("(" + event.getCompanies().size() + ")");
+            textViewCompanyCountNew.setText(String.valueOf(event.getCompanies().size()) + " Companies are Attending");
         }
 
         // Date section click listener
@@ -99,7 +104,7 @@ public class EventDetailsActivity extends AppCompatActivity {
         });
 
         // See All click listener
-        textViewSeeAll.setOnClickListener(v -> {
+        textViewSeeAllNew.setOnClickListener(v -> {
             Intent intent = new Intent(EventDetailsActivity.this, CompanyListActivity.class);
             intent.putStringArrayListExtra("companies", new ArrayList<>(event.getCompanies()));
             intent.putExtra("eventName", event.getName());

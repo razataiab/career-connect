@@ -4,6 +4,7 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -42,16 +43,17 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
         userController = new UserController();
         mAuth = FirebaseAuth.getInstance();
 
-        // Setup Toolbar
+        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        // Toolbar setup
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Profile");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        toolbar.setTitleTextColor(getResources().getColor(R.color.white));
+        toolbar.setTitleTextColor(getResources().getColor(R.color.black));
         Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
-        if (backIcon != null) {
-            backIcon.setTint(getResources().getColor(R.color.white));
-            toolbar.setNavigationIcon(backIcon);
-        }
+        backIcon.setTint(getResources().getColor(R.color.black));
+        toolbar.setNavigationIcon(backIcon);
+        toolbar.setBackgroundColor(getResources().getColor(R.color.white));
 
         // Setup Bottom Navigation
         bottomNavigationView.setOnItemSelectedListener(this);
@@ -62,6 +64,11 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
             Intent intent = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
             startActivityForResult(intent, 1);
         });
+
+        if (FirebaseAuth.getInstance().getCurrentUser().isAnonymous()) {
+            Toast.makeText(this, "Guests cannot view profiles", Toast.LENGTH_SHORT).show();
+            finish();
+        }
 
         // Load profile data
         loadProfile();

@@ -3,10 +3,25 @@
     <string name="close">Close navigation drawer</string>
     <string-array name="uk_cities">
         <item>London</item>
-        <item>Manchester</item>
-        <item>Edinburgh</item>
         <item>Birmingham</item>
-        <item>Glasgow</item>
+        <item>Manchester</item>
+        <item>Leeds</item>
+        <item>Sheffield</item>
+        <item>Bradford</item>
+        <item>Nottingham</item>
         <item>Liverpool</item>
+        <item>Newcastle upon Tyne</item>
+        <item>Edinburgh</item>
+        <item>Glasgow</item>
+        <item>Sheffield</item>
+        <item>Leicester</item>
+        <item>Coventry</item>
+        <item>Bradford</item>
+        <item>Cardiff</item>
+        <item>Bristol</item>
+        <item>Wakefield</item>
+        <item>York</item>
+        <item>Plymouth</item>
+        <item>Derby</item>
     </string-array>
 </resources>

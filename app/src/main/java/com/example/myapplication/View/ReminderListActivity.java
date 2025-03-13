@@ -6,6 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -35,8 +36,20 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_reminder_list);
 
-        // Initialize views
+        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        // Toolbar setup
         toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Event Details");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setTitleTextColor(getResources().getColor(R.color.black));
+        Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
+        backIcon.setTint(getResources().getColor(R.color.black));
+        toolbar.setNavigationIcon(backIcon);
+        toolbar.setBackgroundColor(getResources().getColor(R.color.white));
+
+
         recyclerViewReminders = findViewById(R.id.recyclerViewReminders);
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         reminderController = new ReminderController();
@@ -46,12 +59,6 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
         getSupportActionBar().setTitle("Reminders");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         toolbar.setTitleTextColor(getResources().getColor(R.color.white));
-
-        Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
-        if (backIcon != null) {
-            backIcon.setTint(getResources().getColor(R.color.white));
-            toolbar.setNavigationIcon(backIcon);
-        }
 
         // Setup Bottom Navigation
         bottomNavigationView.setOnItemSelectedListener(this);

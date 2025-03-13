@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -29,13 +31,17 @@ public class NearbyEventsActivity extends AppCompatActivity implements BottomNav
         setContentView(R.layout.activity_nearby_events);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
+        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        // Toolbar setup
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Nearby Events");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        toolbar.setTitleTextColor(getResources().getColor(R.color.white));
+        toolbar.setTitleTextColor(getResources().getColor(R.color.black));
         Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
-        backIcon.setTint(getResources().getColor(R.color.white));
+        backIcon.setTint(getResources().getColor(R.color.black));
         toolbar.setNavigationIcon(backIcon);
+        toolbar.setBackgroundColor(getResources().getColor(R.color.white));
 
         recyclerView = findViewById(R.id.recyclerView);
         bottomNavigationView = findViewById(R.id.bottomNavigationView);

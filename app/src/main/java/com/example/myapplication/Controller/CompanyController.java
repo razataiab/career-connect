@@ -34,7 +34,14 @@ public class CompanyController {
                 String field = jsonObject.getString("field");
                 String applicationRequirements = jsonObject.getString("applicationRequirements");
                 String headquarters = jsonObject.getString("headquarters");
-                Company company = new Company(id, name, description, field, applicationRequirements, headquarters);
+                String founded = jsonObject.getString("founded");
+                String employees = jsonObject.getString("employees");
+                String brief = jsonObject.getString("brief");
+                String history = jsonObject.getString("history");
+                String companyFunctions = jsonObject.getString("companyFunctions");
+                String website = jsonObject.getString("website");
+                Company company = new Company(id, name, description, field, applicationRequirements, headquarters,
+                        founded, employees, brief, history, companyFunctions, website);
                 companies.add(company);
             }
         } catch (IOException | JSONException e) {

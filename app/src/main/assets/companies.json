@@ -5,7 +5,13 @@
     "description": "A leading technology company specializing in software development.",
     "field": "Technology",
     "applicationRequirements": "Bachelor’s degree in Computer Science or related field, 3+ years of software development experience, proficiency in Java and Python, strong problem-solving skills, and a portfolio of completed projects.",
-    "headquarters": "Palo Alto, CA, USA"
+    "headquarters": "Palo Alto, CA, USA",
+    "founded": "2005",
+    "employees": "500",
+    "brief": "TechCorp is a leading technology company specializing in software development. With a focus on innovation and quality, TechCorp has been at the forefront of the tech industry for over a decade.",
+    "history": "Founded in 2005 by John Doe, TechCorp started as a small startup in Silicon Valley. Over the years, it has grown into a multinational corporation with offices worldwide. Key milestones include the launch of their flagship product in 2010, which revolutionized the industry, and their IPO in 2015.",
+    "companyFunctions": "TechCorp operates in various domains including software development, cloud computing, and artificial intelligence. The company is structured into several departments such as R&D, marketing, sales, and customer support, each playing a crucial role in the company's success.",
+    "website": "https://www.techcorp.com"
   },
   {
     "id": "2",

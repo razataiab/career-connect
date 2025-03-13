@@ -8,29 +8,7 @@
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="#242327">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/arrow_left"
-                android:contentDescription="Back"
-                android:layout_marginEnd="16dp"
-                app:tint="@color/white" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Create Reminder"
-                android:textSize="18sp"
-                android:textColor="@color/white" />
-        </LinearLayout>
+        android:layout_height="?attr/actionBarSize">
     </androidx.appcompat.widget.Toolbar>
 
     <ScrollView
