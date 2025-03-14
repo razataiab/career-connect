@@ -6,9 +6,13 @@ import com.example.myapplication.Model.Event;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -80,13 +84,34 @@ public class EventController {
         return nearbyEvents;
     }
 
-    public List<Event> searchEvents(String query, String location, String company) {
+    public List<Event> searchEvents(String query, String location, String company, String startDate, String endDate) {
         List<Event> results = new ArrayList<>();
         for (Event event : events) {
             boolean matchesQuery = query.isEmpty() || event.getName().toLowerCase().contains(query.toLowerCase());
             boolean matchesLocation = location.isEmpty() || event.getLocation().toLowerCase().contains(location.toLowerCase());
             boolean matchesCompany = company.isEmpty() || event.getCompanies().stream().anyMatch(c -> c.toLowerCase().contains(company.toLowerCase()));
-            if (matchesQuery && matchesLocation && matchesCompany) {
+
+            boolean matchesDate = true;
+            if (!startDate.isEmpty() || !endDate.isEmpty()) {
+                SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+                Date eventDate = event.getDate();
+
+                try {
+                    Date start = startDate.isEmpty() ? null : dateFormat.parse(startDate);
+                    Date end = endDate.isEmpty() ? null : dateFormat.parse(endDate);
+
+                    if (start != null && eventDate.before(start)) {
+                        matchesDate = false;
+                    }
+                    if (end != null && eventDate.after(end)) {
+                        matchesDate = false;
+                    }
+                } catch (ParseException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            if (matchesQuery && matchesLocation && matchesCompany && matchesDate) {
                 results.add(event);
             }
         }

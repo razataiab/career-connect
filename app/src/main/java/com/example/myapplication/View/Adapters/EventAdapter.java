@@ -120,7 +120,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
 
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(v.getContext(), EventDetailsActivity.class);
-            intent.putExtra("event", event);
+            intent.putExtra("event", (CharSequence) event);
             v.getContext().startActivity(intent);
         });
     }

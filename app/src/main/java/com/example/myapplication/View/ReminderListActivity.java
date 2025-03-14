@@ -29,7 +29,6 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
     private BottomNavigationView bottomNavigationView;
     private ReminderController reminderController;
     private boolean isUpcomingSelected = true;
-    private Toolbar toolbar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,7 +38,7 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         // Toolbar setup
-        toolbar = findViewById(R.id.toolbar);
+        Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Reminders List");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -53,12 +52,6 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
         recyclerViewReminders = findViewById(R.id.recyclerViewReminders);
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         reminderController = new ReminderController();
-
-        // Setup Toolbar
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle("Reminders");
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        toolbar.setTitleTextColor(getResources().getColor(R.color.white));
 
         // Setup Bottom Navigation
         bottomNavigationView.setOnItemSelectedListener(this);

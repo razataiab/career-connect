@@ -205,6 +205,11 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
                 drawerLayout.closeDrawer(GravityCompat.START);
                 return true;
             }
+            else if (id == R.id.nav_saved) {
+                startActivity(new Intent(this, SavedEventsActivity.class));
+                drawerLayout.closeDrawer(GravityCompat.START);
+                return true;
+            }
             drawerLayout.closeDrawer(GravityCompat.START);
             return true;
         });

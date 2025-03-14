@@ -1,5 +1,6 @@
 package com.example.myapplication.View;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
@@ -13,7 +14,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
@@ -37,7 +37,8 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
     private BottomNavigationView bottomNavigationView;
     private String locationFilter = "";
     private String companyFilter = "";
-    private EditText editTextCompany;
+    private String startDateFilter = "";
+    private String endDateFilter = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,7 +62,6 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
         TextInputLayout searchLayout = findViewById(R.id.searchLayout);
         editTextSearch = findViewById(R.id.editTextSearch);
         recyclerViewResults = findViewById(R.id.recyclerViewResults);
-
 
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         bottomNavigationView.setOnNavigationItemSelectedListener(this);
@@ -92,13 +92,50 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
 
             @Override
             public void afterTextChanged(Editable s) {
-                searchEvents(s.toString(), locationFilter, companyFilter);
+                searchEvents(s.toString(), locationFilter, companyFilter, startDateFilter, endDateFilter);
             }
         });
+
+        // Set click listener for filter icon
+        searchLayout.setEndIconOnClickListener(v -> showFilterDialog());
     }
 
-    private void searchEvents(String query, String location, String company) {
-        List<Event> results = eventController.searchEvents(query, location, company);
+    private void showFilterDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        View view = getLayoutInflater().inflate(R.layout.dialog_filters, null);
+        builder.setView(view);
+
+        EditText editTextStartDate = view.findViewById(R.id.editTextStartDate);
+        EditText editTextEndDate = view.findViewById(R.id.editTextEndDate);
+        EditText editTextLocation = view.findViewById(R.id.editTextLocation);
+        TextView editTextCompany = view.findViewById(R.id.editTextCompany);
+        Button buttonCancel = view.findViewById(R.id.buttonCancel);
+        Button buttonApply = view.findViewById(R.id.buttonApply);
+
+        // Set current filter values
+        editTextStartDate.setText(startDateFilter);
+        editTextEndDate.setText(endDateFilter);
+        editTextLocation.setText(locationFilter);
+        editTextCompany.setText(companyFilter);
+
+        AlertDialog dialog = builder.create();
+
+        buttonCancel.setOnClickListener(v -> dialog.dismiss());
+
+        buttonApply.setOnClickListener(v -> {
+            startDateFilter = editTextStartDate.getText().toString();
+            endDateFilter = editTextEndDate.getText().toString();
+            locationFilter = editTextLocation.getText().toString();
+            companyFilter = editTextCompany.getText().toString();
+            searchEvents(editTextSearch.getText().toString(), locationFilter, companyFilter, startDateFilter, endDateFilter);
+            dialog.dismiss();
+        });
+
+        dialog.show();
+    }
+
+    private void searchEvents(String query, String location, String company, String startDate, String endDate) {
+        List<Event> results = eventController.searchEvents(query, location, company, startDate, endDate);
         adapter = new EventAdapter(results, R.layout.item_event);
         adapter.setOnSaveClickListener((event, imageView, position) -> new UserController().saveEvent(event.getId(),
                 new UserController.SaveEventCallback() {
