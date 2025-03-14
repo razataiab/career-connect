@@ -3,6 +3,7 @@ package com.example.myapplication.View;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Switch;
@@ -10,14 +11,11 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
-
 import com.example.myapplication.Controller.AuthController;
 import com.example.myapplication.R;
 import com.example.myapplication.Data.FirebaseAuthService;
-//import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-//import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
@@ -33,17 +31,19 @@ public class LoginActivity extends AppCompatActivity {
     private SwitchCompat switchRememberMe;
     private FirebaseAuthService authService;
     private FirebaseAuth mAuth;
-//    private GoogleSignInClient mGoogleSignInClient;
     private SharedPreferences sharedPreferences;
-    private static final int RC_SIGN_IN = 9001;
     private GoogleSignInClient mGoogleSignInClient;
+    private static final int RC_SIGN_IN = 9001;
     private AuthController authController;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+
+        // Set status bar color to white
+        getWindow().setStatusBarColor(getResources().getColor(android.R.color.white));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
         editTextEmail = findViewById(R.id.editTextEmail);
         editTextPassword = findViewById(R.id.editTextPassword);
@@ -86,6 +86,22 @@ public class LoginActivity extends AppCompatActivity {
         textViewRegister.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
             startActivity(intent);
+        });
+
+        // Setup text change listeners for email and password fields
+        setupTextChangeListener(editTextEmail);
+        setupTextChangeListener(editTextPassword);
+    }
+
+    private void setupTextChangeListener(EditText editText) {
+        editText.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) {
+                // Change hint color to pink when focused
+                editText.setHintTextColor(getResources().getColor(R.color.gray));
+            } else {
+                // Reset hint color to gray when not focused
+                editText.setHintTextColor(getResources().getColor(R.color.gray));
+            }
         });
     }
 
@@ -148,7 +164,7 @@ public class LoginActivity extends AppCompatActivity {
                         startActivity(intent);
                         finish();
                     } else {
-                        Toast.makeText(LoginActivity.this, "Authentication failed: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "Authentication failed: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
     }

@@ -1,100 +1,111 @@
 package com.example.myapplication.View;
 
-import android.accessibilityservice.AccessibilityServiceInfo;
+import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
-import android.graphics.drawable.Drawable;
+import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
-import android.provider.Settings;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.Button;
-import android.widget.Switch;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
-import androidx.core.content.ContextCompat;
+import androidx.appcompat.app.AppCompatDelegate;
+import com.google.android.material.button.MaterialButton;
+import androidx.appcompat.widget.SwitchCompat;
 
 import com.example.myapplication.R;
 
-import java.util.List;
+import android.widget.Toast;
 
 public class SettingsActivity extends AppCompatActivity {
-    private Switch switchScreenReader, switchDarkTheme;
-    private Button buttonProfile;
-    private android.view.accessibility.AccessibilityManager accessibilityManager;
+
+    private SwitchCompat switchLargeText, switchHighContrast, switchBatteryPreservation, switchDarkMode;
+    private MaterialButton buttonViewPrivacyPolicy, buttonRequestDataDeletion;
+    private SharedPreferences prefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        prefs = getSharedPreferences("SettingsPrefs", Context.MODE_PRIVATE);
+        if (prefs.getBoolean("darkMode", false)) {
+            setTheme(R.style.Theme_MyApplication_Dark);
+        } else {
+            setTheme(R.style.Theme_MyApplication);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
 
-        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-        // Toolbar setup
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle("Settings");
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        toolbar.setTitleTextColor(getResources().getColor(R.color.black));
-        Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
-        backIcon.setTint(getResources().getColor(R.color.black));
-        toolbar.setNavigationIcon(backIcon);
-        toolbar.setBackgroundColor(getResources().getColor(R.color.white));
+        switchLargeText = findViewById(R.id.switchLargeText);
+        switchHighContrast = findViewById(R.id.switchHighContrast);
+        switchBatteryPreservation = findViewById(R.id.switchBatteryPreservation);
+        switchDarkMode = findViewById(R.id.switchDarkMode);
+        buttonViewPrivacyPolicy = findViewById(R.id.buttonViewPrivacyPolicy);
+        buttonRequestDataDeletion = findViewById(R.id.buttonRequestDataDeletion);
 
-        accessibilityManager = (android.view.accessibility.AccessibilityManager) getSystemService(ACCESSIBILITY_SERVICE);
-        switchScreenReader = findViewById(R.id.switchScreenReader);
-        switchDarkTheme = findViewById(R.id.switchDarkTheme);
-        buttonProfile = findViewById(R.id.buttonEditProfile);
+        // Load saved preferences
+        switchLargeText.setChecked(prefs.getBoolean("largeText", false));
+        switchHighContrast.setChecked(prefs.getBoolean("highContrast", false));
+        switchBatteryPreservation.setChecked(prefs.getBoolean("batteryPreservation", false));
+        switchDarkMode.setChecked(prefs.getBoolean("darkMode", false));
 
-        switchScreenReader.setChecked(isTalkBackEnabled());
-        switchDarkTheme.setChecked(getSharedPreferences("settingsPrefs", MODE_PRIVATE).getBoolean("darkTheme", false));
+        switchLargeText.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putBoolean("largeText", isChecked);
+            editor.apply();
+            // Apply text size changes (requires custom implementation)
+            Toast.makeText(this, "Restart app to apply text size changes", Toast.LENGTH_SHORT).show();
+        });
 
-        switchScreenReader.setOnCheckedChangeListener((buttonView, isChecked) -> {
+        switchHighContrast.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putBoolean("highContrast", isChecked);
+            editor.apply();
+            // Apply high contrast (requires custom theme implementation)
+            Toast.makeText(this, "Restart app to apply high contrast mode", Toast.LENGTH_SHORT).show();
+        });
+
+        switchBatteryPreservation.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putBoolean("batteryPreservation", isChecked);
+            editor.apply();
             if (isChecked) {
-                Toast.makeText(this, "Please enable TalkBack in Accessibility settings", Toast.LENGTH_LONG).show();
-                Intent intent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
-                startActivity(intent);
+                getWindow().setWindowAnimations(0);
             } else {
-                Toast.makeText(this, "TalkBack can only be disabled in Accessibility settings", Toast.LENGTH_LONG).show();
-                Intent intent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
-                startActivity(intent);
+                getWindow().setWindowAnimations(android.R.style.Animation_Activity);
             }
         });
 
-        switchDarkTheme.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            getSharedPreferences("settingsPrefs", MODE_PRIVATE).edit().putBoolean("darkTheme", isChecked).apply();
-            recreate(); // Restart activity to apply theme
-        });
-
-        buttonProfile.setOnClickListener(v -> {
-            startActivity(new Intent(SettingsActivity.this, ProfileActivity.class));
-        });
-    }
-
-    private boolean isTalkBackEnabled() {
-        List<AccessibilityServiceInfo> enabledServices = accessibilityManager.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_SPOKEN);
-        for (AccessibilityServiceInfo service : enabledServices) {
-            if ("com.google.android.marvin.talkback/.TalkBackService".equals(service.getId())) {
-                return true;
+        switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putBoolean("darkMode", isChecked);
+            editor.apply();
+            if (isChecked) {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+            } else {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
             }
-        }
-        return false;
-    }
+            recreate();
+        });
 
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            Intent intent = new Intent(SettingsActivity.this, UserDashboardActivity.class);
+        buttonViewPrivacyPolicy.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com/privacy"));
             startActivity(intent);
-            finish();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
-    }
+        });
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        switchScreenReader.setChecked(isTalkBackEnabled());
+        buttonRequestDataDeletion.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Request Data Deletion")
+                    .setMessage("Are you sure you want to request deletion of your data?")
+                    .setPositiveButton("Yes", (dialog, which) -> {
+                        Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
+                        emailIntent.setData(Uri.parse("mailto:support@example.com"));
+                        emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Data Deletion Request");
+                        emailIntent.putExtra(Intent.EXTRA_TEXT, "Please delete my data.");
+                        try {
+                            startActivity(Intent.createChooser(emailIntent, "Send email..."));
+                        } catch (android.content.ActivityNotFoundException ex) {
+                            Toast.makeText(this, "No email client installed.", Toast.LENGTH_SHORT).show();
+                        }
+                    })
+                    .setNegativeButton("No", null)
+                    .show();
+        });
     }
 }

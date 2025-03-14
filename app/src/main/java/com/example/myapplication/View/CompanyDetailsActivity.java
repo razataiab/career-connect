@@ -13,6 +13,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
 import com.example.myapplication.R;
 import com.example.myapplication.Model.Company;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class CompanyDetailsActivity extends AppCompatActivity {
     private TextView textViewCompanyName, textViewCompanyField, textViewFoundedYear, textViewEmployeeCount,
@@ -37,6 +38,27 @@ public class CompanyDetailsActivity extends AppCompatActivity {
         backIcon.setTint(getResources().getColor(R.color.black));
         toolbar.setNavigationIcon(backIcon);
         toolbar.setBackgroundColor(getResources().getColor(R.color.white));
+
+        BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
+        bottomNavigationView.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            if (itemId == R.id.navigation_home) {
+                startActivity(new Intent(this, UserDashboardActivity.class));
+                return true;
+            } else if (itemId == R.id.navigation_search) {
+                return true;
+            } else if (itemId == R.id.navigation_create_reminder) {
+                startActivity(new Intent(this, CreateReminderActivity.class));
+                return true;
+            } else if (itemId == R.id.navigation_reminder_list) {
+                startActivity(new Intent(this, ReminderListActivity.class));
+                return true;
+            } else if (itemId == R.id.navigation_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
+                return true;
+            }
+            return false;
+        });
 
         // Initialize views
         textViewCompanyName = findViewById(R.id.textViewCompanyName);

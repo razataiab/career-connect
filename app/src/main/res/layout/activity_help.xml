@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Help &amp; FAQs"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/black" />
+
+        <!-- FAQ 1 -->
+        <LinearLayout
+            android:id="@+id/faq1Layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="8dp"
+            android:background="@drawable/rounded_border_background"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:id="@+id/textViewQuestion1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="How do I search for events?"
+                android:textSize="18sp"
+                android:textColor="@color/black" />
+
+            <ImageView
+                android:id="@+id/imageViewArrow1"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_arrow_down"
+                android:contentDescription="Expand" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textViewAnswer1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="To search for events, navigate to the Search page via the bottom navigation. Enter your query in the search bar and use the filter button to refine your search by date, location, or companies."
+            android:textSize="16sp"
+            android:textColor="@color/gray"
+            android:visibility="gone"
+            android:layout_marginTop="8dp" />
+
+        <!-- FAQ 2 -->
+        <LinearLayout
+            android:id="@+id/faq2Layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="8dp"
+            android:background="@drawable/rounded_border_background"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:id="@+id/textViewQuestion2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="How do I save an event?"
+                android:textSize="18sp"
+                android:textColor="@color/black" />
+
+            <ImageView
+                android:id="@+id/imageViewArrow2"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_arrow_down"
+                android:contentDescription="Expand" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textViewAnswer2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="To save an event, find the event in the search results or upcoming events list, and tap the bookmark icon. Saved events can be viewed in the Saved Events page."
+            android:textSize="16sp"
+            android:textColor="@color/gray"
+            android:visibility="gone"
+            android:layout_marginTop="8dp" />
+
+        <!-- FAQ 3 -->
+        <LinearLayout
+            android:id="@+id/faq3Layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="8dp"
+            android:background="@drawable/rounded_border_background"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:id="@+id/textViewQuestion3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="What if I encounter a technical issue?"
+                android:textSize="18sp"
+                android:textColor="@color/black" />
+
+            <ImageView
+                android:id="@+id/imageViewArrow3"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_arrow_down"
+                android:contentDescription="Expand" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textViewAnswer3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="If you encounter a technical issue, try restarting the app. If the problem persists, use the query form below to contact support with details of the issue."
+            android:textSize="16sp"
+            android:textColor="@color/gray"
+            android:visibility="gone"
+            android:layout_marginTop="8dp" />
+
+        <!-- Query Form -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Have a Question?"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginTop="24dp" />
+
+        <EditText
+            android:id="@+id/editTextQuery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter your query"
+            android:minLines="3"
+            android:gravity="top|start"
+            android:background="@drawable/rounded_border_background"
+            android:padding="8dp"
+            android:textColor="@color/black" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonSendQuery"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Send Query"
+            android:layout_gravity="end"
+            android:layout_marginTop="16dp"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/black"
+            app:cornerRadius="16dp" />
+    </LinearLayout>
+</ScrollView>

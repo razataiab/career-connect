@@ -41,7 +41,7 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
         // Toolbar setup
         toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle("Event Details");
+        getSupportActionBar().setTitle("Reminders List");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         toolbar.setTitleTextColor(getResources().getColor(R.color.black));
         Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);

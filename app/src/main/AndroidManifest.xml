@@ -7,6 +7,7 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
 
     <application
         android:allowBackup="true"
@@ -43,6 +44,8 @@
         <activity android:name=".View.OnboardingActivity" />
         <activity android:name=".View.NotificationActivity" />
         <activity android:name=".View.SavedEventsActivity" />
+        <activity android:name=".View.HelpActivity" />
+
     </application>
 
 </manifest>

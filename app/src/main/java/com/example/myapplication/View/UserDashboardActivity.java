@@ -5,6 +5,10 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -35,20 +39,16 @@ import com.google.android.material.navigation.NavigationView;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import android.location.Address;
 import android.location.Geocoder;
-import android.widget.ArrayAdapter;
-import android.widget.LinearLayout;
-import android.widget.ListView;
-import java.util.List;
-import java.util.Locale;
-
-import android.location.Address;
-import android.location.Geocoder;
+import android.text.TextPaint;
 
 public class UserDashboardActivity extends AppCompatActivity implements BottomNavigationView.OnNavigationItemSelectedListener, NavigationView.OnNavigationItemSelectedListener {
     private RecyclerView recyclerViewUpcoming, recyclerViewNearby;
@@ -63,7 +63,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
     private NavigationView navigationView;
     private ActionBarDrawerToggle drawerToggle;
     private SharedPreferences sharedPreferences;
-    private String userLocation = "Unknown Location";
+    private String userLocation = "Select a Location";
     private FusedLocationProviderClient fusedLocationClient;
     private Geocoder geocoder;
     private FirebaseAuth mAuth;
@@ -89,6 +89,13 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         getSupportActionBar().setHomeAsUpIndicator(R.drawable.align_left);
 
         navigationView.setNavigationItemSelectedListener(this);
+
+        // Make sidebar header clickable
+        View headerView = navigationView.getHeaderView(0);
+        headerView.setOnClickListener(v -> {
+            startActivity(new Intent(this, ProfileActivity.class));
+            drawerLayout.closeDrawer(GravityCompat.START);
+        });
 
         imageViewNotifications = findViewById(R.id.imageViewNotifications);
         textViewNotificationBadge = findViewById(R.id.textViewNotificationBadge);
@@ -129,8 +136,22 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
                 }));
         recyclerViewUpcoming.setAdapter(upcomingAdapter);
 
-        userLocation = sharedPreferences.getString("userLocation", "Unknown Location");
+        // Search and Filter click listeners
+        EditText editTextSearch = findViewById(R.id.editTextSearch);
+        editTextSearch.setOnClickListener(v -> startActivity(new Intent(this, EventSearchActivity.class)));
+
+        View filterButton = findViewById(R.id.filterButton);
+        filterButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, EventSearchActivity.class);
+            intent.putExtra("openFilters", true);
+            startActivity(intent);
+        });
+
+        userLocation = sharedPreferences.getString("userLocation", "Select a Location");
         textViewLocation.setText(userLocation);
+        if (savedInstanceState == null && userLocation.equals("Select a Location")) {
+//            showLocationPromptDialog();
+        }
         loadEventsForLocation(userLocation);
 
         textViewSeeAllUpcoming.setOnClickListener(v -> {
@@ -164,34 +185,58 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             startActivity(Intent.createChooser(intent, "Invite Friends"));
         });
 
-        CardView searchEditText = findViewById(R.id.searchCardView);
-        searchEditText.setOnClickListener(v -> {
-            startActivity(new Intent(this, EventSearchActivity.class));
+        navigationView.setNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_home) {
+                drawerLayout.closeDrawer(GravityCompat.START);
+                return true;
+            } else if (id == R.id.nav_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
+                drawerLayout.closeDrawer(GravityCompat.START);
+                return true;
+            }
+            else if (id == R.id.nav_help) {
+                startActivity(new Intent(this, HelpActivity.class));
+                drawerLayout.closeDrawer(GravityCompat.START);
+                return true;
+            }
+            else if (id == R.id.nav_settings) {
+                startActivity(new Intent(this, SettingsActivity.class));
+                drawerLayout.closeDrawer(GravityCompat.START);
+                return true;
+            }
+            drawerLayout.closeDrawer(GravityCompat.START);
+            return true;
         });
 
-        showLocationPromptDialog();
+        // Set user's actual name in sidebar header
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user != null) {
+            TextView nameTextView = navigationView.getHeaderView(0).findViewById(R.id.textViewUserName);
+            nameTextView.setText(user.getDisplayName() != null ? user.getDisplayName() : "User");
+        }
     }
 
-    private void showLocationPromptDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        View dialogView = getLayoutInflater().inflate(R.layout.dialog_location_prompt, null);
-        builder.setView(dialogView);
-        final AlertDialog dialog = builder.create();
-
-        dialog.show();
-
-        Button buttonSelectLocation = dialogView.findViewById(R.id.buttonSelectLocation);
-        Button buttonCancel = dialogView.findViewById(R.id.buttonCancel);
-
-        buttonSelectLocation.setOnClickListener(v -> {
-            dialog.dismiss();
-            showLocationSelectionDialog();
-        });
-
-        buttonCancel.setOnClickListener(v -> {
-            dialog.dismiss();
-        });
-    }
+//    private void showLocationPromptDialog() {
+//        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+//        View dialogView = getLayoutInflater().inflate(R.layout.dialog_location_prompt, null);
+//        builder.setView(dialogView);
+//        final AlertDialog dialog = builder.create();
+//
+//        dialog.show();
+//
+//        Button buttonSelectLocation = dialogView.findViewById(R.id.buttonSelectLocation);
+//        Button buttonCancel = dialogView.findViewById(R.id.buttonCancel);
+//
+//        buttonSelectLocation.setOnClickListener(v -> {
+//            dialog.dismiss();
+//            showLocationSelectionDialog();
+//        });
+//
+//        buttonCancel.setOnClickListener(v -> {
+//            dialog.dismiss();
+//        });
+//    }
 
     private void showLocationSelectionDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -200,6 +245,9 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         AlertDialog dialog = builder.create();
 
         dialog.show();
+
+        ImageView closeIcon = dialogView.findViewById(R.id.closeIcon);
+        closeIcon.setOnClickListener(v -> dialog.dismiss());
 
         Button buttonCurrentLocation = dialogView.findViewById(R.id.buttonCurrentLocation);
         EditText editTextSearchLocation = dialogView.findViewById(R.id.editTextSearchLocation);
@@ -230,12 +278,11 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             bubble.setBackgroundResource(R.drawable.rounded_bubble);
             bubble.setTextColor(getResources().getColor(android.R.color.black));
 
-            // Add margin between bubbles with increased top margin
             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(
                     FlexboxLayout.LayoutParams.WRAP_CONTENT,
                     FlexboxLayout.LayoutParams.WRAP_CONTENT
             );
-            params.setMargins(8, 16, 8, 8);  // left, top, right, bottom margins
+            params.setMargins(8, 16, 8, 8);
             bubble.setLayoutParams(params);
 
             bubble.setClickable(true);
@@ -286,6 +333,27 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         if (nearbyEvents.isEmpty()) {
             recyclerViewNearby.setVisibility(View.GONE);
             textViewEmptyNearby.setVisibility(View.VISIBLE);
+
+            String text = "Nothing to show here. Click here to select a location.";
+            SpannableString spannableString = new SpannableString(text);
+            ClickableSpan clickableSpan = new ClickableSpan() {
+                @Override
+                public void onClick(@NonNull View widget) {
+                    showLocationSelectionDialog();
+                }
+
+                @Override
+                public void updateDrawState(@NonNull TextPaint ds) {
+                    super.updateDrawState(ds);
+                    ds.setColor(getResources().getColor(android.R.color.holo_blue_dark));
+                    ds.setUnderlineText(false);
+                }
+            };
+            int start = text.indexOf("Click here");
+            int end = start + "Click here".length();
+            spannableString.setSpan(clickableSpan, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            textViewEmptyNearby.setText(spannableString);
+            textViewEmptyNearby.setMovementMethod(LinkMovementMethod.getInstance());
         } else {
             recyclerViewNearby.setVisibility(View.VISIBLE);
             textViewEmptyNearby.setVisibility(View.GONE);
@@ -308,11 +376,10 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
                             Toast.makeText(UserDashboardActivity.this, "Failed to save event: " + error, Toast.LENGTH_SHORT).show();
                         }
                     }));
-            nearbyAdapter.setSavedEventIds(savedEventIds); // Move this line here
+            nearbyAdapter.setSavedEventIds(savedEventIds);
             recyclerViewNearby.setAdapter(nearbyAdapter);
         }
 
-        // Also initialize upcomingAdapter here if not already initialized
         if (upcomingAdapter == null) {
             List<Event> upcomingEvents = eventController.getUpcomingEvents();
             upcomingAdapter = new EventAdapter(upcomingEvents, R.layout.item_event_dashboard);
@@ -331,7 +398,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             recyclerViewUpcoming.setAdapter(upcomingAdapter);
         }
 
-        upcomingAdapter.setSavedEventIds(savedEventIds); // And this line here
+        upcomingAdapter.setSavedEventIds(savedEventIds);
     }
 
     @Override
@@ -358,14 +425,6 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             return true;
         } else if (itemId == R.id.navigation_profile) {
             startActivity(new Intent(this, ProfileActivity.class));
-            return true;
-        } else if (itemId == R.id.nav_saved_events) {
-            startActivity(new Intent(this, SavedEventsActivity.class));
-            drawerLayout.closeDrawer(GravityCompat.START);
-            return true;
-        } else if (itemId == R.id.nav_settings) {
-            startActivity(new Intent(this, SettingsActivity.class));
-            drawerLayout.closeDrawer(GravityCompat.START);
             return true;
         }
         return false;

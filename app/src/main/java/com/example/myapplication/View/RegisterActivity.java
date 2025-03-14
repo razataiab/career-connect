@@ -31,6 +31,10 @@ public class RegisterActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
+        // Set status bar color to white
+        getWindow().setStatusBarColor(getResources().getColor(android.R.color.white));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
         // Initialize UI components
         editTextFullName = findViewById(R.id.editTextFullName);
         editTextEmail = findViewById(R.id.editTextEmail);
@@ -56,6 +60,24 @@ public class RegisterActivity extends AppCompatActivity {
             startActivity(intent);
         });
         imageViewBack.setOnClickListener(v -> onBackPressed());
+
+        // Setup text change listeners
+        setupTextChangeListener(editTextFullName);
+        setupTextChangeListener(editTextEmail);
+        setupTextChangeListener(editTextPassword);
+        setupTextChangeListener(editTextConfirmPassword);
+    }
+
+    private void setupTextChangeListener(TextInputEditText editText) {
+        editText.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) {
+                // Change hint color to pink when focused
+                editText.setHintTextColor(getResources().getColor(R.color.pinkish));
+            } else {
+                // Reset hint color to gray when not focused
+                editText.setHintTextColor(getResources().getColor(R.color.gray));
+            }
+        });
     }
 
     private void registerUser() {
@@ -185,7 +207,7 @@ public class RegisterActivity extends AppCompatActivity {
                             }
                         });
                     } else {
-                        Toast.makeText(RegisterActivity.this, "Authentication failed: " +
+                        Toast.makeText(this, "Authentication failed: " +
                             (task.getException() != null ? task.getException().getMessage() : "Unknown error"),
                             Toast.LENGTH_SHORT).show();
                     }

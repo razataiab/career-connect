@@ -7,7 +7,9 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -35,6 +37,7 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
     private BottomNavigationView bottomNavigationView;
     private String locationFilter = "";
     private String companyFilter = "";
+    private EditText editTextCompany;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,6 +62,7 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
         editTextSearch = findViewById(R.id.editTextSearch);
         recyclerViewResults = findViewById(R.id.recyclerViewResults);
 
+
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         bottomNavigationView.setOnNavigationItemSelectedListener(this);
         bottomNavigationView.setSelectedItemId(R.id.navigation_search);
@@ -79,9 +83,6 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
                     }
                 }));
         recyclerViewResults.setAdapter(adapter);
-
-        searchLayout.setEndIconOnClickListener(v -> showFilterDialog());
-
         editTextSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -94,27 +95,6 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
                 searchEvents(s.toString(), locationFilter, companyFilter);
             }
         });
-    }
-
-    private void showFilterDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Filters");
-
-        View view = getLayoutInflater().inflate(R.layout.dialog_filters, null);
-        EditText editTextLocation = view.findViewById(R.id.editTextLocation);
-        EditText editTextCompany = view.findViewById(R.id.editTextCompany);
-
-        editTextLocation.setText(locationFilter);
-        editTextCompany.setText(companyFilter);
-
-        builder.setView(view);
-        builder.setPositiveButton("Apply", (dialog, which) -> {
-            locationFilter = editTextLocation.getText().toString().trim();
-            companyFilter = editTextCompany.getText().toString().trim();
-            searchEvents(editTextSearch.getText().toString(), locationFilter, companyFilter);
-        });
-        builder.setNegativeButton("Cancel", null);
-        builder.show();
     }
 
     private void searchEvents(String query, String location, String company) {

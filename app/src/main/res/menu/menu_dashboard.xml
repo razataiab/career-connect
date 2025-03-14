@@ -8,4 +8,8 @@
         android:id="@+id/action_saved_events"
         android:title="Saved Events"
         android:icon="@drawable/ic_save" />
+    <item
+        android:id="@+id/nav_help"
+        android:icon="@drawable/ic_help"
+        android:title="Help" />
 </menu>

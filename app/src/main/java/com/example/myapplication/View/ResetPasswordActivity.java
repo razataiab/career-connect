@@ -21,6 +21,10 @@ public class ResetPasswordActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_reset_password);
 
+        // Set status bar color to white
+        getWindow().setStatusBarColor(getResources().getColor(android.R.color.white));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
         editTextEmail = findViewById(R.id.editTextEmail);
         imageViewBack = findViewById(R.id.imageViewBack);
         buttonSendResetLink = findViewById(R.id.buttonSendResetLink);
@@ -43,5 +47,16 @@ public class ResetPasswordActivity extends AppCompatActivity {
         });
 
         imageViewBack.setOnClickListener(v -> finish());
+
+        // Setup text change listener
+        editTextEmail.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) {
+                // Change hint color to pink when focused
+                editTextEmail.setHintTextColor(getResources().getColor(R.color.pinkish));
+            } else {
+                // Reset hint color to gray when not focused
+                editTextEmail.setHintTextColor(getResources().getColor(R.color.gray));
+            }
+        });
     }
 }

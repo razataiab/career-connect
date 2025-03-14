@@ -15,6 +15,8 @@ import com.example.myapplication.R;
 import com.example.myapplication.Controller.CompanyController;
 import com.example.myapplication.Model.Company;
 import com.example.myapplication.View.Adapters.CompanyAdapter;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,6 +34,7 @@ public class CompanyListActivity extends AppCompatActivity {
 
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
         // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -42,6 +45,27 @@ public class CompanyListActivity extends AppCompatActivity {
         backIcon.setTint(getResources().getColor(R.color.black));
         toolbar.setNavigationIcon(backIcon);
         toolbar.setBackgroundColor(getResources().getColor(R.color.white));
+
+        BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
+        bottomNavigationView.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            if (itemId == R.id.navigation_home) {
+                startActivity(new Intent(this, UserDashboardActivity.class));
+                return true;
+            } else if (itemId == R.id.navigation_search) {
+                return true;
+            } else if (itemId == R.id.navigation_create_reminder) {
+                startActivity(new Intent(this, CreateReminderActivity.class));
+                return true;
+            } else if (itemId == R.id.navigation_reminder_list) {
+                startActivity(new Intent(this, ReminderListActivity.class));
+                return true;
+            } else if (itemId == R.id.navigation_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
+                return true;
+            }
+            return false;
+        });
 
         companyController = new CompanyController(this);
         List<String> companyNames = getIntent().getStringArrayListExtra("companies");

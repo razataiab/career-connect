@@ -1,11 +1,15 @@
 package com.example.myapplication.View;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -28,6 +32,8 @@ public class EventDetailsActivity extends AppCompatActivity {
             textViewAddress, textViewDescription, textViewCompanyCount, textViewSeeAll;
     private LinearLayout dateSection, locationSection;
     private Event event;
+    private EditText notesEditText;
+    private SharedPreferences prefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -109,6 +115,27 @@ public class EventDetailsActivity extends AppCompatActivity {
             intent.putStringArrayListExtra("companies", new ArrayList<>(event.getCompanies()));
             intent.putExtra("eventName", event.getName());
             startActivity(intent);
+        });
+
+        notesEditText = findViewById(R.id.editTextNotes);
+        String eventId = getIntent().getStringExtra("eventId");
+        if (eventId == null) eventId = "default_event"; // Fallback
+        prefs = getSharedPreferences("notes", MODE_PRIVATE);
+        String savedNotes = prefs.getString(eventId, "");
+        notesEditText.setText(savedNotes);
+
+        String finalEventId = eventId;
+        notesEditText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                prefs.edit().putString(finalEventId, s.toString()).apply();
+            }
         });
     }
 

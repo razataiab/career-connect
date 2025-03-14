@@ -3,5 +3,6 @@
         <item name="android:statusBarColor">#242327</item>
         <item name="android:navigationBarColor">@color/white</item>
         <item name="titleTextColor">@android:color/white</item>
+        <item name="android:textColorHint">@color/gray</item>
     </style>
 </resources>
