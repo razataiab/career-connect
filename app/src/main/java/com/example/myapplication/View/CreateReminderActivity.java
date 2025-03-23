@@ -1,143 +1,110 @@
 package com.example.myapplication.View;
 
-import android.content.Intent;
-import android.graphics.drawable.Drawable;
+import android.Manifest;
+import android.content.ContentResolver;
+import android.content.ContentValues;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.view.MenuItem;
-import android.view.View;
+import android.provider.CalendarContract;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.content.ContextCompat;
-
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.navigation.NavigationBarView;
+import androidx.core.app.ActivityCompat;
 import com.example.myapplication.R;
-import com.example.myapplication.Controller.ReminderController;
-import com.example.myapplication.Model.Event;
-import com.example.myapplication.Model.Reminder;
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.util.Calendar;
+import java.util.Locale;
 
-public class CreateReminderActivity extends AppCompatActivity implements NavigationBarView.OnItemSelectedListener {
-    private EditText editTextName, editTextDate, editTextLocation, editTextTime;
+public class CreateReminderActivity extends AppCompatActivity {
+
+    private Calendar selectedDateTime;
+    private TextView textViewDate;
+    private TextView textViewTime;
+    private Toolbar toolbar;
     private Button buttonSave;
-    private BottomNavigationView bottomNavigationView;
-    private ReminderController reminderController;
-    private SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-    private SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm");
+    private EditText editTextLocation;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_reminder);
 
-        editTextName = findViewById(R.id.editTextName);
-        editTextDate = findViewById(R.id.editTextDate);
-        editTextLocation = findViewById(R.id.editTextLocation);
-        editTextTime = findViewById(R.id.editTextTime);
+        // Initialize views using findViewById
+        toolbar = findViewById(R.id.toolbar);
+        textViewDate = findViewById(R.id.textViewDate);
+        textViewTime = findViewById(R.id.textViewTime);
         buttonSave = findViewById(R.id.buttonSave);
-        bottomNavigationView = findViewById(R.id.bottomNavigationView);
-        reminderController = new ReminderController();
+        editTextLocation = findViewById(R.id.editTextLocation);
 
-        bottomNavigationView.setOnItemSelectedListener(this);
-        bottomNavigationView.setSelectedItemId(R.id.navigation_create_reminder);
-
-        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-        // Toolbar setup
-        Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        getSupportActionBar().setTitle("Create Reminder");
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        toolbar.setTitleTextColor(getResources().getColor(R.color.black));
-        Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
-        backIcon.setTint(getResources().getColor(R.color.black));
-        toolbar.setNavigationIcon(backIcon);
-        toolbar.setBackgroundColor(getResources().getColor(R.color.white));
+        selectedDateTime = Calendar.getInstance();
 
-        Event event = (Event) getIntent().getSerializableExtra("event");
-        if (event != null) {
-            editTextName.setText(event.getName());
-            editTextDate.setText(dateFormat.format(event.getDate()));
-            editTextLocation.setText(event.getLocation());
-            editTextTime.setText(timeFormat.format(event.getDate()));
-        }
+        textViewDate.setOnClickListener(v -> {
+            Calendar currentDate = Calendar.getInstance();
+            new android.app.DatePickerDialog(this,
+                    (view, year, month, dayOfMonth) -> {
+                        selectedDateTime.set(year, month, dayOfMonth);
+                        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+                        textViewDate.setText(sdf.format(selectedDateTime.getTime()));
+                    },
+                    currentDate.get(Calendar.YEAR),
+                    currentDate.get(Calendar.MONTH),
+                    currentDate.get(Calendar.DAY_OF_MONTH)).show();
+        });
+
+        textViewTime.setOnClickListener(v -> {
+            Calendar currentTime = Calendar.getInstance();
+            new android.app.TimePickerDialog(this,
+                    (view, hourOfDay, minute) -> {
+                        selectedDateTime.set(Calendar.HOUR_OF_DAY, hourOfDay);
+                        selectedDateTime.set(Calendar.MINUTE, minute);
+                        SimpleDateFormat sdf = new SimpleDateFormat("HH:mm", Locale.US);
+                        textViewTime.setText(sdf.format(selectedDateTime.getTime()));
+                    },
+                    currentTime.get(Calendar.HOUR_OF_DAY),
+                    currentTime.get(Calendar.MINUTE),
+                    true).show();
+        });
 
         buttonSave.setOnClickListener(v -> saveReminder());
     }
 
     private void saveReminder() {
-        String name = editTextName.getText().toString().trim();
-        String dateStr = editTextDate.getText().toString().trim();
         String location = editTextLocation.getText().toString().trim();
-        String time = editTextTime.getText().toString().trim();
-
-        if (name.isEmpty() || dateStr.isEmpty() || location.isEmpty() || time.isEmpty()) {
+        if (textViewDate.getText().toString().equals("Select Date") ||
+                textViewTime.getText().toString().equals("Select Time") ||
+                location.isEmpty()) {
             Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        Reminder reminder = new Reminder();
-
-        try {
-            Date parsedDate = dateFormat.parse(dateStr);
-            reminder.setDate(parsedDate.getTime());
-        } catch (ParseException e) {
-            e.printStackTrace();
-            Toast.makeText(this, "Invalid date format", Toast.LENGTH_SHORT).show();
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.WRITE_CALENDAR) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.WRITE_CALENDAR}, 1);
             return;
         }
 
-        reminder.setName(name);
-        reminder.setLocation(location);
-        reminder.setTime(time);
+        ContentResolver cr = getContentResolver();
+        ContentValues values = new ContentValues();
+        values.put(CalendarContract.Events.DTSTART, selectedDateTime.getTimeInMillis());
+        values.put(CalendarContract.Events.DTEND, selectedDateTime.getTimeInMillis() + 60 * 60 * 1000); // 1 hour duration
+        values.put(CalendarContract.Events.TITLE, "Event Reminder");
+        values.put(CalendarContract.Events.DESCRIPTION, "Location: " + location);
+        values.put(CalendarContract.Events.CALENDAR_ID, 1); // Default calendar
+        values.put(CalendarContract.Events.EVENT_TIMEZONE, Calendar.getInstance().getTimeZone().getID());
 
-        reminderController.addReminder(reminder, new ReminderController.AddReminderCallback() {
-            @Override
-            public void onSuccess() {
-                Toast.makeText(CreateReminderActivity.this, "Reminder saved", Toast.LENGTH_SHORT).show();
-                finish();
-            }
-
-            @Override
-            public void onFailure(String error) {
-                Toast.makeText(CreateReminderActivity.this, "Failed to save reminder: " + error, Toast.LENGTH_SHORT).show();
-            }
-        });
+        cr.insert(CalendarContract.Events.CONTENT_URI, values);
+        Toast.makeText(this, "Reminder saved to Google Calendar", Toast.LENGTH_SHORT).show();
+        finish();
     }
 
     @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == 1 && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            saveReminder();
         }
-        return super.onOptionsItemSelected(item);
-    }
-
-    @Override
-    public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.navigation_home) {
-            startActivity(new Intent(this, UserDashboardActivity.class));
-            return true;
-        } else if (itemId == R.id.navigation_search) {
-            startActivity(new Intent(this, EventSearchActivity.class));
-            return true;
-        } else if (itemId == R.id.navigation_create_reminder) {
-            return true;
-        } else if (itemId == R.id.navigation_reminder_list) {
-            startActivity(new Intent(this, ReminderListActivity.class));
-            return true;
-        } else if (itemId == R.id.navigation_profile) {
-            startActivity(new Intent(this, ProfileActivity.class));
-            return true;
-        }
-        return false;
     }
 }

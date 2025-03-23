@@ -9,6 +9,7 @@ import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
+import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -69,6 +70,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
     private FirebaseAuth mAuth;
     private boolean hasNotifications = false;
     private Set<String> savedEventIds = new HashSet<>();
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -299,6 +301,26 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         }
     }
 
+    private void showLocationAlert() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_select_location_alert, null);
+        builder.setView(dialogView);
+
+        TextView message = dialogView.findViewById(R.id.textViewMessage);
+        message.setText("Please select a location to view nearby events.");
+
+        AlertDialog dialog = builder.create();
+        dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+
+        dialogView.findViewById(R.id.imageViewClose).setOnClickListener(v -> dialog.dismiss());
+        dialogView.findViewById(R.id.buttonOk).setOnClickListener(v -> {
+            showLocationSelectionDialog();
+            dialog.dismiss();
+        });
+
+        dialog.show();
+    }
+
     private void getCurrentLocation() {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, 1);
@@ -433,5 +455,23 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             return true;
         }
         return false;
+    }
+
+    private void setupBubbles() {
+        FlexboxLayout bubbleContainer = findViewById(R.id.bubbleContainer); // Assume this exists
+        String[] industries = {"Engineering", "Science", "Technology"};
+        for (String industry : industries) {
+            TextView bubble = new TextView(this);
+            bubble.setText(industry);
+            bubble.setBackgroundResource(R.drawable.rounded_bubble);
+            bubble.setPadding(16, 8, 16, 8);
+            bubble.setTextColor(getResources().getColor(android.R.color.black));
+            bubble.setOnClickListener(v -> {
+                Intent intent = new Intent(this, EventSearchActivity.class);
+                intent.putExtra("industry", industry);
+                startActivity(intent);
+            });
+            bubbleContainer.addView(bubble);
+        }
     }
 }

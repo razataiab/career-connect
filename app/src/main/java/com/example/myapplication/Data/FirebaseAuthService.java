@@ -53,6 +53,10 @@ public class FirebaseAuthService {
                 });
     }
 
+    public boolean isGuestUser() {
+        return mAuth.getCurrentUser() != null && mAuth.getCurrentUser().isAnonymous();
+    }
+
     public interface AuthCallback {
         void onSuccess();
         void onFailure(String error);

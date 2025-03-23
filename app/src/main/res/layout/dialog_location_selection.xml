@@ -26,7 +26,8 @@
             android:layout_height="wrap_content"
             android:text="Choose your location"
             android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:textColor="@color/black" />
     </LinearLayout>
 
     <com.google.android.material.button.MaterialButton
@@ -42,7 +43,7 @@
         app:backgroundTint="@color/white"
         app:cornerRadius="16dp"
         app:icon="@drawable/ic_gps"
-        app:iconTint="@color/blue"
+        app:iconTint="@color/black"
         app:iconGravity="start"
         android:elevation="10dp"
         android:layout_marginBottom="8dp" />
@@ -75,6 +76,7 @@
         android:text="Popular Cities"
         android:textSize="16sp"
         android:textStyle="bold"
+        android:textColor="@color/black"
         android:layout_marginBottom="8dp" />
 
     <com.google.android.flexbox.FlexboxLayout

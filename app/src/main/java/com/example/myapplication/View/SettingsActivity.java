@@ -4,16 +4,19 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 import com.google.android.material.button.MaterialButton;
 import androidx.appcompat.widget.SwitchCompat;
+import android.view.MenuItem;
+import android.widget.Toast;
 
 import com.example.myapplication.R;
-
-import android.widget.Toast;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -32,6 +35,16 @@ public class SettingsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
 
+        // Toolbar setup
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        getSupportActionBar().setTitle("Settings");
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        toolbar.setTitleTextColor(getResources().getColor(R.color.black));
+        Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
+        backIcon.setTint(getResources().getColor(R.color.black));
+        toolbar.setNavigationIcon(backIcon);
+
         switchLargeText = findViewById(R.id.switchLargeText);
         switchHighContrast = findViewById(R.id.switchHighContrast);
         switchBatteryPreservation = findViewById(R.id.switchBatteryPreservation);
@@ -49,7 +62,6 @@ public class SettingsActivity extends AppCompatActivity {
             SharedPreferences.Editor editor = prefs.edit();
             editor.putBoolean("largeText", isChecked);
             editor.apply();
-            // Apply text size changes (requires custom implementation)
             Toast.makeText(this, "Restart app to apply text size changes", Toast.LENGTH_SHORT).show();
         });
 
@@ -57,7 +69,6 @@ public class SettingsActivity extends AppCompatActivity {
             SharedPreferences.Editor editor = prefs.edit();
             editor.putBoolean("highContrast", isChecked);
             editor.apply();
-            // Apply high contrast (requires custom theme implementation)
             Toast.makeText(this, "Restart app to apply high contrast mode", Toast.LENGTH_SHORT).show();
         });
 
@@ -107,5 +118,14 @@ public class SettingsActivity extends AppCompatActivity {
                     .setNegativeButton("No", null)
                     .show();
         });
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }

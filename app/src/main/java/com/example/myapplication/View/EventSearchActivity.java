@@ -30,6 +30,7 @@ import com.example.myapplication.View.Adapters.EventAdapter;
 import java.util.List;
 
 public class EventSearchActivity extends AppCompatActivity implements BottomNavigationView.OnNavigationItemSelectedListener {
+    private static final int REQUEST_CODE_FILTER = 100;
     private EventController eventController;
     private EditText editTextSearch;
     private RecyclerView recyclerViewResults;
@@ -97,41 +98,7 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
         });
 
         // Set click listener for filter icon
-        searchLayout.setEndIconOnClickListener(v -> showFilterDialog());
-    }
-
-    private void showFilterDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        View view = getLayoutInflater().inflate(R.layout.dialog_filters, null);
-        builder.setView(view);
-
-        EditText editTextStartDate = view.findViewById(R.id.editTextStartDate);
-        EditText editTextEndDate = view.findViewById(R.id.editTextEndDate);
-        EditText editTextLocation = view.findViewById(R.id.editTextLocation);
-        TextView editTextCompany = view.findViewById(R.id.editTextCompany);
-        Button buttonCancel = view.findViewById(R.id.buttonCancel);
-        Button buttonApply = view.findViewById(R.id.buttonApply);
-
-        // Set current filter values
-        editTextStartDate.setText(startDateFilter);
-        editTextEndDate.setText(endDateFilter);
-        editTextLocation.setText(locationFilter);
-        editTextCompany.setText(companyFilter);
-
-        AlertDialog dialog = builder.create();
-
-        buttonCancel.setOnClickListener(v -> dialog.dismiss());
-
-        buttonApply.setOnClickListener(v -> {
-            startDateFilter = editTextStartDate.getText().toString();
-            endDateFilter = editTextEndDate.getText().toString();
-            locationFilter = editTextLocation.getText().toString();
-            companyFilter = editTextCompany.getText().toString();
-            searchEvents(editTextSearch.getText().toString(), locationFilter, companyFilter, startDateFilter, endDateFilter);
-            dialog.dismiss();
-        });
-
-        dialog.show();
+        searchLayout.setEndIconOnClickListener(v ->startActivityForResult(new Intent(this, FilterActivity.class), REQUEST_CODE_FILTER));
     }
 
     private void searchEvents(String query, String location, String company, String startDate, String endDate) {
@@ -179,5 +146,28 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
             return true;
         }
         return false;
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_CODE_FILTER && resultCode == RESULT_OK) {
+            String industry = data.getStringExtra("industry");
+            String location = data.getStringExtra("location");
+            String date = data.getStringExtra("date");
+            applyFilters(industry, location, date);
+        }
+    }
+
+    private void applyFilters(String industry, String location, String date) {
+        // Update filter variables
+        this.locationFilter = location;
+
+        // Re-run the search with the new filters
+        String currentQuery = editTextSearch.getText().toString();
+        searchEvents(currentQuery, this.locationFilter, companyFilter, startDateFilter, endDateFilter);
+
+        // Optionally show a toast with the applied filters
+        Toast.makeText(this, "Filters applied: Industry - " + industry + ", Location - " + location + ", Date - " + date, Toast.LENGTH_SHORT).show();
     }
 }

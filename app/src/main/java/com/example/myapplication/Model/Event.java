@@ -14,7 +14,7 @@ public class Event implements Serializable {
     private Date date;
     private String location;
     private List<String> companies;
-    private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.getDefault());
+    private transient SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.getDefault());
 
     public Event() {}
 
