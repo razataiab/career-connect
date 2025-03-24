@@ -31,6 +31,18 @@ import com.google.firebase.auth.GoogleAuthProvider;
 import java.io.IOException;
 import java.util.concurrent.Executors;
 
+/**
+ * Activity for user login and authentication.
+ *
+ * This activity provides interfaces for:
+ * - Email/password login
+ * - Google Sign-In
+ * - Guest sign-in
+ * - Password reset
+ * - New user registration
+ *
+ * It handles authentication logic and navigation to the main dashboard upon successful login.
+ */
 public class LoginActivity extends AppCompatActivity {
     private EditText editTextEmail, editTextPassword;
     private Button buttonLogin, buttonGoogleSignIn, buttonGuestSignIn;

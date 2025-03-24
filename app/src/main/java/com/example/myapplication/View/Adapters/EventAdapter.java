@@ -8,8 +8,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
-import com.example.myapplication.Controller.UserController;
 import com.example.myapplication.R;
 import com.example.myapplication.Model.Event;
 import com.example.myapplication.View.EventDetailsActivity;
@@ -26,12 +24,10 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     private OnSaveClickListener saveClickListener;
     private OnDeleteClickListener deleteClickListener;
     private Set<String> savedEventIds = new HashSet<>();
-    UserController userController;
 
     public EventAdapter(List<Event> events, int layoutResId) {
         this.events = events;
         this.layoutResId = layoutResId;
-        this.userController = new UserController();
     }
 
     public void setOnSaveClickListener(OnSaveClickListener listener) {
@@ -45,36 +41,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     public void setSavedEventIds(Set<String> savedEventIds) {
         this.savedEventIds = savedEventIds;
         notifyDataSetChanged();
-    }
-
-    public void onSaveClick(Event event, ImageView imageView, int position) {
-        if (savedEventIds.contains(event.getId())) {
-            userController.deleteSavedEvent(event.getId(), new UserController.DeleteSavedEventCallback() {
-                @Override
-                public void onSuccess() {
-                    savedEventIds.remove(event.getId());
-                    imageView.setImageResource(R.drawable.bookmark);
-                    notifyItemChanged(position);
-                }
-
-                @Override
-                public void onFailure(String error) {
-                }
-            });
-        } else {
-            userController.saveEvent(event.getId(), new UserController.SaveEventCallback() {
-                @Override
-                public void onSuccess() {
-                    savedEventIds.add(event.getId());
-                    imageView.setImageResource(R.drawable.bookmark_filled);
-                    notifyItemChanged(position);
-                }
-
-                @Override
-                public void onFailure(String error) {
-                }
-            });
-        }
     }
 
     @NonNull
@@ -103,9 +69,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
 
             if (saveClickListener != null) {
                 holder.imageViewSave.setVisibility(View.VISIBLE);
-                holder.imageViewSave.setOnClickListener(v -> {
-                    onSaveClick(event, holder.imageViewSave, position);
-                });
+                holder.imageViewSave.setOnClickListener(v -> saveClickListener.onSaveClick(event, holder.imageViewSave, position));
             } else {
                 holder.imageViewSave.setVisibility(View.GONE);
             }

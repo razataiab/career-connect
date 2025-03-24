@@ -3,6 +3,10 @@ package com.example.myapplication.Model;
 import java.io.Serializable;
 import java.util.Date;
 
+/**
+ * Represents a reminder with details such as name, date, location, and time.
+ * This class is serializable and can be used with Firestore.
+ */
 public class Reminder implements Serializable {
     private String id;
     private String name;
@@ -10,10 +14,22 @@ public class Reminder implements Serializable {
     private String location;
     private String time;
 
+    /**
+     * Default constructor for Firestore.
+     */
     public Reminder() {
         // Default constructor for Firestore
     }
 
+    /**
+     * Constructs a Reminder instance with the specified details.
+     *
+     * @param id The unique identifier of the reminder.
+     * @param name The name of the reminder.
+     * @param date The date of the reminder in milliseconds.
+     * @param location The location of the reminder.
+     * @param time The time of the reminder.
+     */
     public Reminder(String id, String name, long date, String location, String time) {
         this.id = id;
         this.name = name;

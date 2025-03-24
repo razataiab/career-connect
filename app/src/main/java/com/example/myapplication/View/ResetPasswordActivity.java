@@ -10,12 +10,24 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.myapplication.R;
 import com.example.myapplication.Controller.AuthController;
 
+/**
+ * Activity for resetting a user's password.
+ * Allows users to request a password reset email by providing their registered email address.
+ */
 public class ResetPasswordActivity extends AppCompatActivity {
     private EditText editTextEmail;
     private ImageView imageViewBack;
     private Button buttonSendResetLink;
     private AuthController authController;
 
+    /**
+     * Called when the activity is first created.
+     * Initializes UI components and sets up click listeners for sending reset emails.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after previously being shut down,
+     *                           this Bundle contains the most recent data supplied in onSaveInstanceState(Bundle).
+     *                           Otherwise, it is null.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -51,10 +63,8 @@ public class ResetPasswordActivity extends AppCompatActivity {
         // Setup text change listener
         editTextEmail.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) {
-                // Change hint color to pink when focused
                 editTextEmail.setHintTextColor(getResources().getColor(R.color.pinkish));
             } else {
-                // Reset hint color to gray when not focused
                 editTextEmail.setHintTextColor(getResources().getColor(R.color.gray));
             }
         });

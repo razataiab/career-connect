@@ -1,11 +1,10 @@
 package com.example.myapplication.Controller;
 
 import android.content.Context;
+import com.example.myapplication.Utils.JsonUtil;
 import com.example.myapplication.Model.Event;
-
-import java.io.BufferedReader;
+import org.json.JSONException;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -13,56 +12,55 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
+/**
+ * Controller class for managing event data.
+ * This class handles loading event data from a JSON file and provides various methods to access and filter events.
+ */
 public class EventController {
     private List<Event> events;
     private Context context;
 
+    /**
+     * Constructs an EventController instance.
+     *
+     * @param context The application context used to access assets.
+     */
     public EventController(Context context) {
         this.context = context;
         loadEvents();
     }
 
+    /**
+     * Loads event data from a JSON file located in the assets directory.
+     * The JSON file is expected to be named "events.json".
+     *
+     * This method reads the JSON file, parses it, and populates the events list.
+     * If an error occurs during reading or parsing, it prints the stack trace.
+     */
     private void loadEvents() {
-        events = new ArrayList<>();
         try {
-            BufferedReader reader = new BufferedReader(new InputStreamReader(context.getAssets().open("events.json")));
-            StringBuilder jsonString = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                jsonString.append(line);
-            }
-            reader.close();
-
-            JSONArray jsonArray = new JSONArray(jsonString.toString());
-            for (int i = 0; i < jsonArray.length(); i++) {
-                JSONObject jsonEvent = jsonArray.getJSONObject(i);
-                Event event = new Event();
-                event.setId(jsonEvent.getString("id"));
-                event.setName(jsonEvent.getString("name"));
-                event.setDescription(jsonEvent.getString("description"));
-                event.setDate(jsonEvent.getString("date"));
-                event.setLocation(jsonEvent.getString("location"));
-                JSONArray companiesArray = jsonEvent.getJSONArray("companies");
-                List<String> companies = new ArrayList<>();
-                for (int j = 0; j < companiesArray.length(); j++) {
-                    companies.add(companiesArray.getString(j));
-                }
-                event.setCompanies(companies);
-                events.add(event);
-            }
+            String json = JsonUtil.readAssetFile(context, "events.json");
+            events = JsonUtil.parseEvents(json);
         } catch (IOException | JSONException e) {
             e.printStackTrace();
         }
     }
 
+    /**
+     * Retrieves the list of all events.
+     *
+     * @return A list of Event objects.
+     */
     public List<Event> getAllEvents() {
         return events;
     }
 
+    /**
+     * Retrieves the list of upcoming events.
+     * An event is considered upcoming if its date is after the current date.
+     *
+     * @return A list of upcoming Event objects.
+     */
     public List<Event> getUpcomingEvents() {
         List<Event> upcomingEvents = new ArrayList<>();
         Date now = new Date();
@@ -74,6 +72,12 @@ public class EventController {
         return upcomingEvents;
     }
 
+    /**
+     * Retrieves the list of events near a specified location.
+     *
+     * @param userLocation The location to search for nearby events.
+     * @return A list of Event objects whose location contains the specified userLocation.
+     */
     public List<Event> getEventsNearby(String userLocation) {
         List<Event> nearbyEvents = new ArrayList<>();
         for (Event event : events) {
@@ -84,6 +88,16 @@ public class EventController {
         return nearbyEvents;
     }
 
+    /**
+     * Searches for events based on various criteria.
+     *
+     * @param query The search query to match against event names.
+     * @param location The location to filter events by.
+     * @param company The company to filter events by.
+     * @param startDate The start date to filter events by (inclusive).
+     * @param endDate The end date to filter events by (inclusive).
+     * @return A list of Event objects that match the specified criteria.
+     */
     public List<Event> searchEvents(String query, String location, String company, String startDate, String endDate) {
         List<Event> results = new ArrayList<>();
         for (Event event : events) {
@@ -118,6 +132,12 @@ public class EventController {
         return results;
     }
 
+    /**
+     * Retrieves an event by its ID.
+     *
+     * @param id The ID of the event to find.
+     * @return The Event object if found, otherwise null.
+     */
     public Event getEventById(String id) {
         for (Event event : events) {
             if (event.getId().equals(id)) {

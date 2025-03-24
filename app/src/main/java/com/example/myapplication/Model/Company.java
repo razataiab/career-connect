@@ -2,6 +2,10 @@ package com.example.myapplication.Model;
 
 import java.io.Serializable;
 
+/**
+ * Represents a company with various details such as name, description, field, etc.
+ * This class is serializable.
+ */
 public class Company implements Serializable {
     private String id;
     private String name;
@@ -16,6 +20,22 @@ public class Company implements Serializable {
     private String companyFunctions;
     private String website;
 
+    /**
+     * Constructs a Company instance with the specified details.
+     *
+     * @param id The unique identifier of the company.
+     * @param name The name of the company.
+     * @param description A description of the company.
+     * @param field The field or industry of the company.
+     * @param applicationRequirements Requirements for applying to the company.
+     * @param headquarters The location of the company's headquarters.
+     * @param founded The founding date or year of the company.
+     * @param employees The number of employees in the company.
+     * @param brief A brief overview of the company.
+     * @param history The history of the company.
+     * @param companyFunctions The functions or services provided by the company.
+     * @param website The company's website URL.
+     */
     public Company(String id, String name, String description, String field, String applicationRequirements,
                    String headquarters, String founded, String employees, String brief, String history,
                    String companyFunctions, String website) {

@@ -12,24 +12,31 @@ import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.widget.TextViewCompat;
-
 import com.example.myapplication.R;
 import com.google.android.material.button.MaterialButton;
 
+/**
+ * Activity for managing user settings.
+ * Provides options to adjust text size, contrast, battery usage, dark mode, and access privacy/data deletion features.
+ */
 public class SettingsActivity extends AppCompatActivity {
-
     private SwitchCompat switchLargeText, switchHighContrast, switchBatteryPreservation, switchDarkMode;
     private MaterialButton buttonViewPrivacyPolicy, buttonRequestDataDeletion;
     private SharedPreferences prefs;
 
+    /**
+     * Called when the activity is first created.
+     * Initializes UI components, loads saved preferences, and sets up listeners for settings changes.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after previously being shut down,
+     *                           this Bundle contains the most recent data supplied in onSaveInstanceState(Bundle).
+     *                           Otherwise, it is null.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         prefs = getSharedPreferences("SettingsPrefs", Context.MODE_PRIVATE);
@@ -45,6 +52,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
         // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -124,24 +132,35 @@ public class SettingsActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Applies changes to text size based on the user's preference.
+     *
+     * @param isChecked True to increase text size, false to revert to default.
+     */
     private void applyTextSizeChange(boolean isChecked) {
         float scale = isChecked ? 1.25f : 1.0f;
         Resources resources = getResources();
         Configuration configuration = resources.getConfiguration();
         configuration.fontScale = scale;
         resources.updateConfiguration(configuration, resources.getDisplayMetrics());
-
-        // Rebuild the UI with new text sizes
         recreate();
     }
 
+    /**
+     * Applies high contrast mode changes.
+     * Currently a placeholder for future implementation.
+     *
+     * @param isChecked True to enable high contrast, false to disable.
+     */
     private void applyHighContrast(boolean isChecked) {
-        // Implement high contrast mode changes
-        // This could involve changing text colors, background colors, etc.
-        // For demonstration, we'll just show a toast
         Toast.makeText(this, "High contrast mode " + (isChecked ? "enabled" : "disabled"), Toast.LENGTH_SHORT).show();
     }
 
+    /**
+     * Applies battery preservation settings by enabling/disabling window animations.
+     *
+     * @param isChecked True to disable animations for battery saving, false to enable them.
+     */
     private void applyBatteryPreservation(boolean isChecked) {
         if (isChecked) {
             getWindow().setWindowAnimations(0);
@@ -150,6 +169,11 @@ public class SettingsActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Applies dark mode settings and recreates the activity to reflect the change.
+     *
+     * @param isChecked True to enable dark mode, false to disable.
+     */
     private void applyDarkMode(boolean isChecked) {
         if (isChecked) {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
@@ -161,6 +185,13 @@ public class SettingsActivity extends AppCompatActivity {
         recreate();
     }
 
+    /**
+     * Handles selection of options menu items.
+     * Processes the back button press to finish the activity.
+     *
+     * @param item The menu item that was selected.
+     * @return true if the event was handled, false to allow further processing.
+     */
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {

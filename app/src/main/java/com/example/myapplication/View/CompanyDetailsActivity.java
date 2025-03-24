@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,7 +20,7 @@ public class CompanyDetailsActivity extends AppCompatActivity {
     private TextView textViewCompanyName, textViewCompanyField, textViewFoundedYear, textViewEmployeeCount,
             briefHeader, briefContent, historyHeader, historyContent, companyFunctionsHeader, companyFunctionsContent,
             textViewHeadquarters, textViewOpenMap, textViewWebsite;
-    private LinearLayout requirementsLayout;
+    private RelativeLayout requirementsLayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

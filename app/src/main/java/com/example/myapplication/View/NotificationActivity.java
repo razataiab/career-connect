@@ -29,7 +29,6 @@ public class NotificationActivity extends AppCompatActivity implements Notificat
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_notification);
 
-        // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
@@ -48,7 +47,21 @@ public class NotificationActivity extends AppCompatActivity implements Notificat
         sharedPreferences = getSharedPreferences("loginPrefs", MODE_PRIVATE);
 
         notifications = getNotifications();
-        adapter = new NotificationAdapter(notifications, notification -> {});
+        adapter = new NotificationAdapter(notifications, new NotificationAdapter.OnItemClickListener() {
+            @Override
+            public void onItemClick(String notification) {
+                // Handle item click if needed
+            }
+
+            @Override
+            public void onDeleteClick(int position) {
+                notifications.remove(position);
+                adapter.notifyItemRemoved(position);
+                if (notifications.isEmpty()) {
+                    onListEmpty();
+                }
+            }
+        });
         adapter.setOnEmptyListener(this);
         recyclerViewNotifications.setAdapter(adapter);
 
@@ -58,7 +71,6 @@ public class NotificationActivity extends AppCompatActivity implements Notificat
     }
 
     private List<String> getNotifications() {
-        // Simulated notifications
         List<String> notifications = new ArrayList<>();
         notifications.add("New event added: Tech Conference 2023");
         notifications.add("Reminder: Startup Pitch Night tomorrow");
@@ -76,6 +88,7 @@ public class NotificationActivity extends AppCompatActivity implements Notificat
         }
     }
 
+    @Override
     public void onListEmpty() {
         runOnUiThread(this::updateEmptyState);
     }

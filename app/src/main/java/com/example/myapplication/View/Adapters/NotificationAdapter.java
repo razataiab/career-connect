@@ -16,6 +16,11 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
         void onListEmpty();
     }
 
+    public interface OnItemClickListener {
+        void onItemClick(String notification);
+        void onDeleteClick(int position);
+    }
+
     private List<String> notifications;
     private final OnItemClickListener listener;
     private OnEmptyListener emptyListener;
@@ -44,12 +49,7 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
         holder.imageViewDelete.setOnClickListener(v -> {
             int adapterPosition = holder.getAdapterPosition();
             if (adapterPosition != RecyclerView.NO_POSITION) {
-                notifications.remove(adapterPosition);
-                notifyItemRemoved(adapterPosition);
-
-                if (notifications.isEmpty() && emptyListener != null) {
-                    emptyListener.onListEmpty();
-                }
+                listener.onDeleteClick(adapterPosition);
             }
         });
     }
@@ -73,9 +73,5 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
             textViewNotification.setText(notification);
             itemView.setOnClickListener(v -> listener.onItemClick(notification));
         }
-    }
-
-    public interface OnItemClickListener {
-        void onItemClick(String notification);
     }
 }

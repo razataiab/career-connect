@@ -1,23 +1,15 @@
 package com.example.myapplication.View.Adapters;
 
-import android.content.Context;
-import android.os.Environment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
+import com.example.myapplication.Utils.FileUtil;
 import com.example.myapplication.R;
 import com.example.myapplication.Model.Company;
-
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.List;
 
 public class CompanyAdapter extends RecyclerView.Adapter<CompanyAdapter.CompanyViewHolder> {
@@ -48,9 +40,7 @@ public class CompanyAdapter extends RecyclerView.Adapter<CompanyAdapter.CompanyV
             holder.itemView.setOnClickListener(null);
         }
 
-        holder.imageViewDownload.setOnClickListener(v -> {
-            downloadCompanyDetails(company, holder.itemView.getContext());
-        });
+        holder.imageViewDownload.setOnClickListener(v -> FileUtil.downloadCompanyDetails(holder.itemView.getContext(), company));
     }
 
     @Override
@@ -72,34 +62,5 @@ public class CompanyAdapter extends RecyclerView.Adapter<CompanyAdapter.CompanyV
 
     public interface OnCompanyClickListener {
         void onCompanyClick(Company company);
-    }
-
-    private void downloadCompanyDetails(Company company, Context context) {
-        String fileName = company.getName() + ".txt";
-        String content = "Company Name: " + company.getName() + "\n" +
-                "Description: " + company.getDescription() + "\n" +
-                "Field: " + company.getField() + "\n" +
-                "Headquarters: " + company.getHeadquarters() + "\n" +
-                "Founded: " + company.getFounded() + "\n" +
-                "Employees: " + company.getEmployees() + "\n" +
-                "Brief: " + company.getBrief() + "\n" +
-                "History: " + company.getHistory() + "\n" +
-                "Company Functions: " + company.getCompanyFunctions() + "\n" +
-                "Website: " + company.getWebsite();
-
-        try {
-            File downloadsDir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-            if (downloadsDir == null) {
-                downloadsDir = context.getFilesDir();
-            }
-            File file = new File(downloadsDir, fileName);
-            FileWriter writer = new FileWriter(file);
-            writer.write(content);
-            writer.close();
-            Toast.makeText(context, "Company details downloaded to " + file.getAbsolutePath(), Toast.LENGTH_LONG).show();
-        } catch (IOException e) {
-            Toast.makeText(context, "Error downloading company details", Toast.LENGTH_SHORT).show();
-            e.printStackTrace();
-        }
     }
 }

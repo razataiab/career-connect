@@ -7,7 +7,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.example.myapplication.Controller.AuthController;
 import com.example.myapplication.R;
 import com.example.myapplication.Controller.UserController;
@@ -16,6 +15,10 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 
+/**
+ * Activity for handling user registration.
+ * Provides options to register with email/password, Google, or as a guest, and validates input fields.
+ */
 public class RegisterActivity extends AppCompatActivity {
     private TextInputEditText editTextFullName, editTextEmail, editTextPassword, editTextConfirmPassword;
     private MaterialButton buttonSignUp, buttonGoogleSignUp, buttonGuestSignUp;
@@ -26,6 +29,14 @@ public class RegisterActivity extends AppCompatActivity {
     private FirebaseAuth mAuth;
     private static final int RC_SIGN_IN = 9001;
 
+    /**
+     * Called when the activity is first created.
+     * Initializes UI components, sets up click listeners, and prepares controllers for registration.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after previously being shut down,
+     *                           this Bundle contains the most recent data supplied in onSaveInstanceState(Bundle).
+     *                           Otherwise, it is null.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,7 +65,6 @@ public class RegisterActivity extends AppCompatActivity {
         // Set click listeners
         buttonSignUp.setOnClickListener(v -> registerUser());
         buttonGoogleSignUp.setOnClickListener(v -> signInWithGoogle());
-//        buttonGuestSignUp.setOnClickListener(v -> signInAsGuest());
         textViewLogin.setOnClickListener(v -> {
             Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
             startActivity(intent);
@@ -68,18 +78,25 @@ public class RegisterActivity extends AppCompatActivity {
         setupTextChangeListener(editTextConfirmPassword);
     }
 
+    /**
+     * Configures a focus change listener for a text input field to adjust hint color.
+     *
+     * @param editText The TextInputEditText to monitor for focus changes.
+     */
     private void setupTextChangeListener(TextInputEditText editText) {
         editText.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) {
-                // Change hint color to pink when focused
                 editText.setHintTextColor(getResources().getColor(R.color.pinkish));
             } else {
-                // Reset hint color to gray when not focused
                 editText.setHintTextColor(getResources().getColor(R.color.gray));
             }
         });
     }
 
+    /**
+     * Registers a new user with email and password.
+     * Validates input fields and saves user profile data upon successful registration.
+     */
     private void registerUser() {
         String fullName = editTextFullName.getText().toString().trim();
         String email = editTextEmail.getText().toString().trim();
@@ -124,94 +141,11 @@ public class RegisterActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Initiates Google Sign-In process.
+     * Currently displays a placeholder message as the feature is not fully implemented.
+     */
     private void signInWithGoogle() {
-        // Implement Google Sign-In functionality
         Toast.makeText(this, "Google Sign-In feature coming soon", Toast.LENGTH_SHORT).show();
-
-        // When implementing, use the code that was commented out in the original file
-        // Intent signInIntent = mGoogleSignInClient.getSignInIntent();
-        // startActivityForResult(signInIntent, RC_SIGN_IN);
     }
-
-//    private void signInAsGuest() {
-//        // Implement guest sign-in logic
-//        Toast.makeText(this, "Signing in as guest...", Toast.LENGTH_SHORT).show();
-//
-//        // Example implementation - modify as needed for your app
-//        authController.signInAnonymously(new AuthController.AuthCallback() {
-//            @Override
-//            public void onSuccess() {
-//                String uid = mAuth.getCurrentUser().getUid();
-//                User user = new User(uid, "Guest User", "", "");
-//                userController.saveUserProfile(user, new UserController.SaveUserCallback() {
-//                    @Override
-//                    public void onSuccess() {
-//                        Intent intent = new Intent(RegisterActivity.this, UserDashboardActivity.class);
-//                        startActivity(intent);
-//                        finish();
-//                    }
-//
-//                    @Override
-//                    public void onFailure(String error) {
-//                        Toast.makeText(RegisterActivity.this, "Failed to create guest profile: " + error, Toast.LENGTH_SHORT).show();
-//                    }
-//                });
-//            }
-//
-//            @Override
-//            public void onFailure(String error) {
-//                Toast.makeText(RegisterActivity.this, "Guest sign-in failed: " + error, Toast.LENGTH_SHORT).show();
-//            }
-//        });
-//    }
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-
-        // This method can be uncommented and completed when Google Sign-In is implemented
-        /*
-        if (requestCode == RC_SIGN_IN) {
-            Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
-            try {
-                GoogleSignInAccount account = task.getResult(ApiException.class);
-                firebaseAuthWithGoogle(account);
-            } catch (ApiException e) {
-                Toast.makeText(this, "Google sign-in failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-            }
-        }
-        */
-    }
-
-    // Method for handling Google authentication - can be uncommented when needed
-    /*
-    private void firebaseAuthWithGoogle(GoogleSignInAccount acct) {
-        AuthCredential credential = GoogleAuthProvider.getCredential(acct.getIdToken(), null);
-        mAuth.signInWithCredential(credential)
-                .addOnCompleteListener(this, task -> {
-                    if (task.isSuccessful()) {
-                        String fullName = acct.getDisplayName();
-                        String uid = mAuth.getCurrentUser().getUid();
-                        User user = new User(uid, fullName, "", "");
-                        userController.saveUserProfile(user, new UserController.SaveUserCallback() {
-                            @Override
-                            public void onSuccess() {
-                                Intent intent = new Intent(RegisterActivity.this, UserDashboardActivity.class);
-                                startActivity(intent);
-                                finish();
-                            }
-
-                            @Override
-                            public void onFailure(String error) {
-                                Toast.makeText(RegisterActivity.this, "Failed to save profile: " + error, Toast.LENGTH_SHORT).show();
-                            }
-                        });
-                    } else {
-                        Toast.makeText(this, "Authentication failed: " +
-                            (task.getException() != null ? task.getException().getMessage() : "Unknown error"),
-                            Toast.LENGTH_SHORT).show();
-                    }
-                });
-    }
-    */
 }

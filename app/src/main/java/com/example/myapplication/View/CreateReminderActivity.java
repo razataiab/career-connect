@@ -3,14 +3,10 @@ package com.example.myapplication.View;
 import android.Manifest;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
-import android.content.ContentResolver;
-import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
-import android.net.Uri;
 import android.os.Bundle;
-import android.provider.CalendarContract;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
@@ -22,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import com.example.myapplication.Data.CalendarService;
 import com.example.myapplication.R;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import java.text.SimpleDateFormat;
@@ -43,7 +40,6 @@ public class CreateReminderActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_reminder);
 
-        // Initialize views using findViewById
         toolbar = findViewById(R.id.toolbar);
         textViewDate = findViewById(R.id.textViewDate);
         textViewTime = findViewById(R.id.textViewTime);
@@ -53,7 +49,6 @@ public class CreateReminderActivity extends AppCompatActivity {
 
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-        // Toolbar setup
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Create Reminder");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -64,10 +59,8 @@ public class CreateReminderActivity extends AppCompatActivity {
         toolbar.setBackgroundColor(getResources().getColor(R.color.white));
         selectedDateTime = Calendar.getInstance();
 
-        // Setup Bottom Navigation
         bottomNavigationView.setOnNavigationItemSelectedListener(this::onNavigationItemSelected);
 
-        // Date Picker
         if (textViewDate != null) {
             textViewDate.setOnClickListener(v -> {
                 Calendar currentDate = Calendar.getInstance();
@@ -85,11 +78,9 @@ public class CreateReminderActivity extends AppCompatActivity {
                 datePickerDialog.show();
             });
         } else {
-            // Add logging to check if textViewDate is null
             System.out.println("textViewDate is null");
         }
 
-        // Time Picker
         if (textViewTime != null) {
             textViewTime.setOnClickListener(v -> {
                 Calendar currentTime = Calendar.getInstance();
@@ -103,12 +94,11 @@ public class CreateReminderActivity extends AppCompatActivity {
                         },
                         currentTime.get(Calendar.HOUR_OF_DAY),
                         currentTime.get(Calendar.MINUTE),
-                        true // Use 24-hour format
+                        true
                 );
                 timePickerDialog.show();
             });
         } else {
-            // Add logging to check if textViewTime is null
             System.out.println("textViewTime is null");
         }
 
@@ -154,23 +144,12 @@ public class CreateReminderActivity extends AppCompatActivity {
             return;
         }
 
-        // Rest of your existing code to save to calendar
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.WRITE_CALENDAR) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.WRITE_CALENDAR}, 1);
             return;
         }
 
-        ContentResolver cr = getContentResolver();
-        ContentValues values = new ContentValues();
-        values.put(CalendarContract.Events.DTSTART, selectedDateTime.getTimeInMillis());
-        values.put(CalendarContract.Events.DTEND, selectedDateTime.getTimeInMillis() + 60 * 60 * 1000); // 1 hour duration
-        values.put(CalendarContract.Events.TITLE, "Event Reminder");
-        values.put(CalendarContract.Events.DESCRIPTION, "Location: " + location);
-        values.put(CalendarContract.Events.CALENDAR_ID, 1); // Default calendar
-        values.put(CalendarContract.Events.EVENT_TIMEZONE, Calendar.getInstance().getTimeZone().getID());
-
-        cr.insert(CalendarContract.Events.CONTENT_URI, values);
-        Toast.makeText(this, "Reminder saved to Google Calendar", Toast.LENGTH_SHORT).show();
+        CalendarService.saveReminderToCalendar(this, selectedDateTime, location);
         finish();
     }
 

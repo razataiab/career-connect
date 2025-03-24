@@ -18,12 +18,24 @@ import com.example.myapplication.View.Adapters.EventAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Activity for displaying a list of events saved by the user.
+ * Allows users to view and delete saved events.
+ */
 public class SavedEventsActivity extends AppCompatActivity {
     private RecyclerView recyclerViewSavedEvents;
     private EventAdapter adapter;
     private UserController userController;
     private EventController eventController;
 
+    /**
+     * Called when the activity is first created.
+     * Initializes UI components, sets up the toolbar, and loads saved events.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after previously being shut down,
+     *                           this Bundle contains the most recent data supplied in onSaveInstanceState(Bundle).
+     *                           Otherwise, it is null.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -31,6 +43,7 @@ public class SavedEventsActivity extends AppCompatActivity {
 
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
         // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -51,6 +64,10 @@ public class SavedEventsActivity extends AppCompatActivity {
         loadSavedEvents();
     }
 
+    /**
+     * Loads the user's saved events and updates the RecyclerView.
+     * Fetches event IDs from UserController and retrieves corresponding event details from EventController.
+     */
     private void loadSavedEvents() {
         userController.getSavedEvents(new UserController.GetSavedEventsCallback() {
             @Override
@@ -87,6 +104,13 @@ public class SavedEventsActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Handles selection of options menu items.
+     * Processes the back button press to finish the activity.
+     *
+     * @param item The menu item that was selected.
+     * @return true if the event was handled, false to allow further processing.
+     */
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {

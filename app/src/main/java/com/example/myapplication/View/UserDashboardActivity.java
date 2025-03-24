@@ -54,10 +54,33 @@ import android.location.Address;
 import android.location.Geocoder;
 import android.text.TextPaint;
 
+/**
+ * The main user dashboard activity that displays upcoming events, nearby events,
+ * and provides navigation to other parts of the application.
+ *
+ * This activity serves as the central hub for users to:
+ * - View upcoming career-related events
+ * - Discover nearby events based on location
+ * - Access profile settings
+ * - Manage reminders and notifications
+ * - Search for events with filters
+ *
+ * It implements the BottomNavigationView.OnNavigationItemSelectedListener and
+ * NavigationView.OnNavigationItemSelectedListener interfaces to handle navigation
+ * between different parts of the application.
+ */
 public class UserDashboardActivity extends AppCompatActivity implements BottomNavigationView.OnNavigationItemSelectedListener, NavigationView.OnNavigationItemSelectedListener {
-    private RecyclerView recyclerViewUpcoming, recyclerViewNearby;
-    private EventAdapter upcomingAdapter, nearbyAdapter;
-    private TextView textViewLocation, textViewSeeAllUpcoming, textViewSeeAllNearby, textViewNotificationBadge, textViewEmptyNearby;
+
+    private RecyclerView recyclerViewUpcoming;
+
+    private RecyclerView recyclerViewNearby;
+    private EventAdapter upcomingAdapter;
+    private EventAdapter nearbyAdapter;
+    private TextView textViewLocation;
+    private TextView textViewSeeAllUpcoming;
+    private TextView textViewSeeAllNearby;
+    private TextView textViewNotificationBadge;
+    private TextView textViewEmptyNearby;
     private ImageView imageViewNotifications;
     private Button buttonInvite;
     private EventController eventController;
@@ -68,13 +91,27 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
     private ActionBarDrawerToggle drawerToggle;
     private SharedPreferences sharedPreferences;
     private String userLocation = "Select a Location";
+
     private FusedLocationProviderClient fusedLocationClient;
+
     private Geocoder geocoder;
     private FirebaseAuth mAuth;
     private boolean hasNotifications = false;
     private Set<String> savedEventIds = new HashSet<>();
 
-
+    /**
+     * Initializes the activity, sets up the UI components, and loads initial data.
+     *
+     * This method:
+     * - Sets up the navigation drawer and toolbar
+     * - Initializes RecyclerViews for displaying events
+     * - Sets up click listeners for navigation and user interactions
+     * - Loads upcoming events and nearby events based on user location
+     * - Configures the bottom navigation and navigation drawer
+     * - Displays a welcome dialog for first-time users
+     *
+     * @param savedInstanceState The previous instance state bundle
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -243,27 +280,56 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         showWelcomeDialog();
     }
 
-//    private void showLocationPromptDialog() {
-//        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-//        View dialogView = getLayoutInflater().inflate(R.layout.dialog_location_prompt, null);
-//        builder.setView(dialogView);
-//        final AlertDialog dialog = builder.create();
-//
-//        dialog.show();
-//
-//        Button buttonSelectLocation = dialogView.findViewById(R.id.buttonSelectLocation);
-//        Button buttonCancel = dialogView.findViewById(R.id.buttonCancel);
-//
-//        buttonSelectLocation.setOnClickListener(v -> {
-//            dialog.dismiss();
-//            showLocationSelectionDialog();
-//        });
-//
-//        buttonCancel.setOnClickListener(v -> {
-//            dialog.dismiss();
-//        });
-//    }
+    /**
+     * Shows a welcome dialog for first-time users.
+     */
+    private void showWelcomeDialog() {
+        SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
+        boolean firstLaunch = prefs.getBoolean("first_launch", true);
 
+        if(firstLaunch) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            View dialogView = getLayoutInflater().inflate(R.layout.dialog_welcome, null);
+            builder.setView(dialogView);
+            AlertDialog dialog = builder.create();
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+
+            MaterialButton btnNext = dialogView.findViewById(R.id.buttonNext);
+            btnNext.setOnClickListener(v -> {
+                dialog.dismiss();
+                showLocationPromptDialog();
+            });
+
+            dialog.show();
+            prefs.edit().putBoolean("first_launch", false).apply();
+        }
+    }
+
+    /**
+     * Shows a dialog prompting the user to select a location.
+     */
+    private void showLocationPromptDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_location_prompt, null);
+        builder.setView(dialogView);
+        AlertDialog dialog = builder.create();
+        dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+
+        MaterialButton btnSkip = dialogView.findViewById(R.id.buttonSkip);
+        MaterialButton btnSelect = dialogView.findViewById(R.id.buttonSelectLocation);
+
+        btnSkip.setOnClickListener(v -> dialog.dismiss());
+        btnSelect.setOnClickListener(v -> {
+            dialog.dismiss();
+            showLocationSelectionDialog();
+        });
+
+        dialog.show();
+    }
+
+    /**
+     * Shows a dialog with location selection options.
+     */
     private void showLocationSelectionDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_location_selection, null);
@@ -331,6 +397,9 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         }
     }
 
+    /**
+     * Shows a location alert dialog when no location is selected.
+     */
     private void showLocationAlert() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_select_location_alert, null);
@@ -351,6 +420,9 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         dialog.show();
     }
 
+    /**
+     * Retrieves the device's current location.
+     */
     private void getCurrentLocation() {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, 1);
@@ -376,6 +448,11 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         });
     }
 
+    /**
+     * Updates the user's location and refreshes nearby events.
+     *
+     * @param location The new location string
+     */
     private void updateLocation(String location) {
         userLocation = location;
         textViewLocation.setText(location);
@@ -384,6 +461,11 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         Toast.makeText(this, "Location updated to " + location, Toast.LENGTH_SHORT).show();
     }
 
+    /**
+     * Loads nearby events based on the user's location.
+     *
+     * @param location The user's location string
+     */
     private void loadEventsForLocation(String location) {
         List<Event> nearbyEvents = eventController.getEventsNearby(location);
 
@@ -458,6 +540,12 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         upcomingAdapter.setSavedEventIds(savedEventIds);
     }
 
+    /**
+     * Handles options item selection.
+     *
+     * @param item The menu item that was selected
+     * @return true if the item was handled, false otherwise
+     */
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (drawerToggle.onOptionsItemSelected(item)) {
@@ -466,6 +554,12 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         return super.onOptionsItemSelected(item);
     }
 
+    /**
+     * Handles navigation item selection from the bottom navigation view.
+     *
+     * @param item The menu item that was selected
+     * @return true if the item was handled, false otherwise
+     */
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
@@ -486,77 +580,4 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         }
         return false;
     }
-
-    private void showWelcomeDialog() {
-        SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
-        boolean firstLaunch = prefs.getBoolean("first_launch", true);
-
-        if(firstLaunch) {
-            AlertDialog.Builder builder = new AlertDialog.Builder(this);
-            View dialogView = getLayoutInflater().inflate(R.layout.dialog_welcome, null);
-            builder.setView(dialogView);
-            AlertDialog dialog = builder.create();
-            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-
-            MaterialButton btnNext = dialogView.findViewById(R.id.buttonNext);
-            btnNext.setOnClickListener(v -> {
-                dialog.dismiss();
-                showLocationPromptDialog();
-            });
-
-            dialog.show();
-            prefs.edit().putBoolean("first_launch", false).apply();
-        }
-    }
-
-    private void showLocationPromptDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        View dialogView = getLayoutInflater().inflate(R.layout.dialog_location_prompt, null);
-        builder.setView(dialogView);
-        AlertDialog dialog = builder.create();
-        dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-
-        MaterialButton btnSkip = dialogView.findViewById(R.id.buttonSkip);
-        MaterialButton btnSelect = dialogView.findViewById(R.id.buttonSelectLocation);
-
-        btnSkip.setOnClickListener(v -> dialog.dismiss());
-        btnSelect.setOnClickListener(v -> {
-            dialog.dismiss();
-            showLocationSelectionDialog();
-        });
-
-        dialog.show();
-    }
-
-//    private void setupBubbles() {
-//        LinearLayout bubbleContainer = findViewById(R.id.categoryBubbles); // Match XML ID
-//        String[] industries = {"Engineering", "Science", "Technology"};
-//
-//        // Clear existing views if any
-//        bubbleContainer.removeAllViews();
-//
-//        // Create layout params with margins
-//        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-//                LinearLayout.LayoutParams.WRAP_CONTENT,
-//                LinearLayout.LayoutParams.WRAP_CONTENT
-//        );
-//        params.setMargins(0, 0, 16, 0); // Right margin 16dp
-//
-//        for (String industry : industries) {
-//            TextView bubble = new TextView(this);
-//            bubble.setText(industry);
-//            bubble.setBackgroundResource(R.drawable.rounded_bubble);
-//            bubble.setPadding(32, 16, 32, 16);
-//            bubble.setTextColor(getResources().getColor(android.R.color.black));
-//            bubble.setLayoutParams(params);
-//
-//            bubble.setOnClickListener(v -> {
-//                Intent intent = new Intent(this, EventSearchActivity.class);
-//                intent.putExtra("industry", industry);
-//                startActivity(intent);
-//            });
-//
-//            bubbleContainer.addView(bubble);
-//        }
-//    }
 }

@@ -17,6 +17,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
 
 import com.example.myapplication.R;
@@ -31,7 +32,7 @@ public class EventDetailsActivity extends AppCompatActivity {
 
     private TextView textViewName, textViewFormattedDate, textViewDayAndTime, textViewLocationName,
             textViewAddress, textViewDescription, textViewCompanyCount, textViewSeeAll;
-    private LinearLayout dateSection, locationSection;
+    private ConstraintLayout dateSection, locationSection;
     private Event event;
     private EditText notesEditText;
     private SharedPreferences prefs;

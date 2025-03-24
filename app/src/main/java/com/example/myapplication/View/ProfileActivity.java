@@ -25,6 +25,10 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+/**
+ * Activity for displaying and managing the user's profile.
+ * Allows users to view and edit their profile information, upload a profile image, and perform account actions like logout or deletion.
+ */
 public class ProfileActivity extends AppCompatActivity implements NavigationBarView.OnItemSelectedListener {
     private TextView textViewName, textViewAboutMe, textViewInterests;
     private BottomNavigationView bottomNavigationView;
@@ -35,6 +39,14 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
     private TextInputEditText editTextAboutMe, editTextInterests, editTextLinkedIn, editTextAdditionalSocial;
     private View buttonAddSocial;
 
+    /**
+     * Called when the activity is first created.
+     * Initializes UI components, configures the toolbar and bottom navigation, and loads the user's profile data.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after previously being shut down,
+     *                           this Bundle contains the most recent data supplied in onSaveInstanceState(Bundle).
+     *                           Otherwise, it is null.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -63,6 +75,7 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         toolbar.setPopupTheme(R.style.ThemeOverlay_AppCompat_Light);
+
         // Toolbar setup
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Profile");
@@ -103,6 +116,13 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
         loadProfile();
     }
 
+    /**
+     * Toggles the visibility of an editable text input field.
+     * Shows or hides the input field and requests focus when shown.
+     *
+     * @param textInputLayout The TextInputLayout to toggle.
+     * @param editText        The TextInputEditText within the layout to manage focus and content.
+     */
     private void toggleEdit(TextInputLayout textInputLayout, TextInputEditText editText) {
         if (textInputLayout.getVisibility() == View.GONE) {
             textInputLayout.setVisibility(View.VISIBLE);
@@ -113,6 +133,9 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
         }
     }
 
+    /**
+     * Loads the user's profile data from the UserController and updates the UI.
+     */
     private void loadProfile() {
         userController.getUserProfile(new UserController.UserCallback() {
             @Override
@@ -120,8 +143,6 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
                 textViewName.setText(user.getName() != null ? user.getName() : "Unknown Name");
                 textViewAboutMe.setText(user.getAboutMe() != null ? user.getAboutMe() : "");
                 textViewInterests.setText(user.getInterests() != null ? user.getInterests() : "No interests set");
-//                editTextLinkedIn.setText(user.getLinkedIn() != null ? user.getLinkedIn() : "");
-//                editTextAdditionalSocial.setText(user.getAdditionalSocial() != null ? user.getAdditionalSocial() : "");
             }
 
             @Override
@@ -131,12 +152,25 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
         });
     }
 
+    /**
+     * Inflates the options menu for the activity.
+     *
+     * @param menu The menu to inflate.
+     * @return true to display the menu.
+     */
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.profile_menu, menu);
         return true;
     }
 
+    /**
+     * Handles selection of options menu items.
+     * Manages logout, account deletion, and back navigation.
+     *
+     * @param item The menu item that was selected.
+     * @return true if the event was handled, false to allow further processing.
+     */
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
@@ -174,6 +208,12 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
         return super.onOptionsItemSelected(item);
     }
 
+    /**
+     * Handles navigation item selection from the bottom navigation view.
+     *
+     * @param item The selected menu item.
+     * @return true if the selection was handled, false otherwise.
+     */
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
@@ -195,6 +235,13 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
         return false;
     }
 
+    /**
+     * Handles the result of an activity launched for result, such as image selection.
+     *
+     * @param requestCode The integer request code originally supplied to startActivityForResult().
+     * @param resultCode  The integer result code returned by the child activity.
+     * @param data        An Intent containing result data.
+     */
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
