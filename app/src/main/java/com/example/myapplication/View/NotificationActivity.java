@@ -5,7 +5,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
-
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
@@ -16,20 +16,23 @@ import com.example.myapplication.View.Adapters.NotificationAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
-public class NotificationActivity extends AppCompatActivity {
+public class NotificationActivity extends AppCompatActivity implements NotificationAdapter.OnEmptyListener {
+
     private RecyclerView recyclerViewNotifications;
+    private TextView textEmptyState;
     private NotificationAdapter adapter;
     private SharedPreferences sharedPreferences;
+    private List<String> notifications = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_notification);
 
+        // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-        // Toolbar setup
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Notifications");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -39,24 +42,42 @@ public class NotificationActivity extends AppCompatActivity {
         toolbar.setNavigationIcon(backIcon);
         toolbar.setBackgroundColor(getResources().getColor(R.color.white));
 
+        textEmptyState = findViewById(R.id.textEmptyState);
         recyclerViewNotifications = findViewById(R.id.recyclerViewNotifications);
         recyclerViewNotifications.setLayoutManager(new LinearLayoutManager(this));
         sharedPreferences = getSharedPreferences("loginPrefs", MODE_PRIVATE);
 
-        List<String> notifications = getNotifications();
+        notifications = getNotifications();
         adapter = new NotificationAdapter(notifications, notification -> {});
+        adapter.setOnEmptyListener(this);
         recyclerViewNotifications.setAdapter(adapter);
+
+        updateEmptyState();
 
         sharedPreferences.edit().putBoolean("hasPendingNotifications", false).apply();
     }
 
     private List<String> getNotifications() {
-        // Simulated notification list; in a real app, this would come from a database or service
+        // Simulated notifications
         List<String> notifications = new ArrayList<>();
         notifications.add("New event added: Tech Conference 2023");
         notifications.add("Reminder: Startup Pitch Night tomorrow");
         notifications.add("Profile updated successfully");
         return notifications;
+    }
+
+    private void updateEmptyState() {
+        if (notifications.isEmpty()) {
+            recyclerViewNotifications.setVisibility(View.GONE);
+            textEmptyState.setVisibility(View.VISIBLE);
+        } else {
+            recyclerViewNotifications.setVisibility(View.VISIBLE);
+            textEmptyState.setVisibility(View.GONE);
+        }
+    }
+
+    public void onListEmpty() {
+        runOnUiThread(this::updateEmptyState);
     }
 
     @Override

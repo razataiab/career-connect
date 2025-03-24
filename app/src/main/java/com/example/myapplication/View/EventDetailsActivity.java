@@ -2,6 +2,7 @@ package com.example.myapplication.View;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
@@ -99,13 +100,29 @@ public class EventDetailsActivity extends AppCompatActivity {
         // Location section click listener
         locationSection.setOnClickListener(v -> {
             String location = event.getLocation();
-            String uri = "geo:0,0?q=" + Uri.encode(location);
-            Intent mapIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
-            mapIntent.setPackage("com.google.android.apps.maps");
-            if (mapIntent.resolveActivity(getPackageManager()) != null) {
-                startActivity(mapIntent);
+
+            // Check if location is in coordinate format
+            if (location.contains(",")) {
+                try {
+                    String[] parts = location.split(",");
+                    double latitude = Double.parseDouble(parts[0].trim());
+                    double longitude = Double.parseDouble(parts[1].trim());
+
+                    String uri = "geo:" + latitude + "," + longitude;
+                    Intent mapIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
+                    mapIntent.setPackage("com.google.android.apps.maps");
+
+                    if (mapIntent.resolveActivity(getPackageManager()) != null) {
+                        startActivity(mapIntent);
+                    } else {
+                        Toast.makeText(EventDetailsActivity.this, "Google Maps not installed", Toast.LENGTH_SHORT).show();
+                    }
+                } catch (NumberFormatException e) {
+                    // If not valid coordinates, fall back to search
+                    openMapsSearch(location);
+                }
             } else {
-                Toast.makeText(EventDetailsActivity.this, "Google Maps not installed", Toast.LENGTH_SHORT).show();
+                openMapsSearch(location);
             }
         });
 
@@ -137,6 +154,17 @@ public class EventDetailsActivity extends AppCompatActivity {
                 prefs.edit().putString(finalEventId, s.toString()).apply();
             }
         });
+    }
+
+    private void openMapsSearch(String location) {
+        String uri = "geo:0,0?q=" + Uri.encode(location);
+        Intent mapIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
+        mapIntent.setPackage("com.google.android.apps.maps");
+        if (mapIntent.resolveActivity(getPackageManager()) != null) {
+            startActivity(mapIntent);
+        } else {
+            Toast.makeText(EventDetailsActivity.this, "Google Maps not installed", Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override

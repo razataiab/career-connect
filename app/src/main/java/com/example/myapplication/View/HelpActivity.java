@@ -1,9 +1,12 @@
 package com.example.myapplication.View;
 
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+
 import com.google.android.material.button.MaterialButton;
 import android.view.View;
 import android.widget.EditText;
@@ -21,6 +24,7 @@ public class HelpActivity extends AppCompatActivity {
     private TextView textViewAnswer1, textViewAnswer2, textViewAnswer3;
     private EditText editTextQuery;
     private MaterialButton buttonSendQuery;
+    private androidx.appcompat.widget.Toolbar toolbar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +55,14 @@ public class HelpActivity extends AppCompatActivity {
                 Toast.makeText(this, "Please enter your query", Toast.LENGTH_SHORT).show();
             }
         });
+
+        // Set status bar color
+        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+
+        // Initialize toolbar
+        toolbar = findViewById(R.id.toolbar);
+        setupToolbar();
     }
 
     private void toggleAnswer(TextView answer, ImageView arrow) {
@@ -73,5 +85,25 @@ public class HelpActivity extends AppCompatActivity {
         } catch (android.content.ActivityNotFoundException ex) {
             Toast.makeText(this, "No email client installed.", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void setupToolbar() {
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Help and Support");
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+            // Customize back arrow
+            Drawable backIcon = ContextCompat.getDrawable(this, R.drawable.arrow_left);
+            if (backIcon != null) {
+                backIcon.setTint(ContextCompat.getColor(this, R.color.black));
+                getSupportActionBar().setHomeAsUpIndicator(backIcon);
+            }
+        }
+
+        // Set toolbar colors
+        toolbar.setTitleTextColor(ContextCompat.getColor(this, R.color.black));
+        toolbar.setBackgroundColor(ContextCompat.getColor(this, R.color.white));
+        toolbar.setPopupTheme(R.style.ThemeOverlay_AppCompat_Light);
     }
 }

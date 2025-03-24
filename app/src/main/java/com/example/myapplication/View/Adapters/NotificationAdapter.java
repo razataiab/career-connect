@@ -11,31 +11,47 @@ import com.example.myapplication.R;
 import java.util.List;
 
 public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapter.NotificationViewHolder> {
-    private List<String> notifications;
-    private OnNotificationClickListener listener;
 
-    public NotificationAdapter(List<String> notifications, OnNotificationClickListener listener) {
+    public interface OnEmptyListener {
+        void onListEmpty();
+    }
+
+    private List<String> notifications;
+    private final OnItemClickListener listener;
+    private OnEmptyListener emptyListener;
+
+    public NotificationAdapter(List<String> notifications, OnItemClickListener listener) {
         this.notifications = notifications;
         this.listener = listener;
+    }
+
+    public void setOnEmptyListener(OnEmptyListener listener) {
+        this.emptyListener = listener;
     }
 
     @NonNull
     @Override
     public NotificationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_notifications, parent, false);
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_notifications, parent, false);
         return new NotificationViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull NotificationViewHolder holder, int position) {
-        String notification = notifications.get(position);
-        holder.textViewNotification.setText(notification);
+        holder.bind(notifications.get(position), listener);
+
         holder.imageViewDelete.setOnClickListener(v -> {
-            notifications.remove(position);
-            notifyItemRemoved(position);
-            notifyItemRangeChanged(position, notifications.size());
+            int adapterPosition = holder.getAdapterPosition();
+            if (adapterPosition != RecyclerView.NO_POSITION) {
+                notifications.remove(adapterPosition);
+                notifyItemRemoved(adapterPosition);
+
+                if (notifications.isEmpty() && emptyListener != null) {
+                    emptyListener.onListEmpty();
+                }
+            }
         });
-        holder.itemView.setOnClickListener(v -> listener.onNotificationClick(notification));
     }
 
     @Override
@@ -43,7 +59,7 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
         return notifications.size();
     }
 
-    static class NotificationViewHolder extends RecyclerView.ViewHolder {
+    public static class NotificationViewHolder extends RecyclerView.ViewHolder {
         TextView textViewNotification;
         ImageView imageViewDelete;
 
@@ -52,9 +68,14 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
             textViewNotification = itemView.findViewById(R.id.textViewNotification);
             imageViewDelete = itemView.findViewById(R.id.imageViewDelete);
         }
+
+        public void bind(String notification, OnItemClickListener listener) {
+            textViewNotification.setText(notification);
+            itemView.setOnClickListener(v -> listener.onItemClick(notification));
+        }
     }
 
-    public interface OnNotificationClickListener {
-        void onNotificationClick(String notification);
+    public interface OnItemClickListener {
+        void onItemClick(String notification);
     }
 }

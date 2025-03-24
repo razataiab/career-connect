@@ -4,19 +4,25 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
-import androidx.appcompat.widget.Toolbar;
-import androidx.core.content.ContextCompat;
-import com.google.android.material.button.MaterialButton;
-import androidx.appcompat.widget.SwitchCompat;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.appcompat.widget.SwitchCompat;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.widget.TextViewCompat;
+
 import com.example.myapplication.R;
+import com.google.android.material.button.MaterialButton;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -29,12 +35,16 @@ public class SettingsActivity extends AppCompatActivity {
         prefs = getSharedPreferences("SettingsPrefs", Context.MODE_PRIVATE);
         if (prefs.getBoolean("darkMode", false)) {
             setTheme(R.style.Theme_MyApplication_Dark);
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
         } else {
             setTheme(R.style.Theme_MyApplication);
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
 
+        getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -62,37 +72,31 @@ public class SettingsActivity extends AppCompatActivity {
             SharedPreferences.Editor editor = prefs.edit();
             editor.putBoolean("largeText", isChecked);
             editor.apply();
-            Toast.makeText(this, "Restart app to apply text size changes", Toast.LENGTH_SHORT).show();
+            applyTextSizeChange(isChecked);
+            Toast.makeText(this, "Text size changed", Toast.LENGTH_SHORT).show();
         });
 
         switchHighContrast.setOnCheckedChangeListener((buttonView, isChecked) -> {
             SharedPreferences.Editor editor = prefs.edit();
             editor.putBoolean("highContrast", isChecked);
             editor.apply();
-            Toast.makeText(this, "Restart app to apply high contrast mode", Toast.LENGTH_SHORT).show();
+            applyHighContrast(isChecked);
+            Toast.makeText(this, "High contrast mode " + (isChecked ? "enabled" : "disabled"), Toast.LENGTH_SHORT).show();
         });
 
         switchBatteryPreservation.setOnCheckedChangeListener((buttonView, isChecked) -> {
             SharedPreferences.Editor editor = prefs.edit();
             editor.putBoolean("batteryPreservation", isChecked);
             editor.apply();
-            if (isChecked) {
-                getWindow().setWindowAnimations(0);
-            } else {
-                getWindow().setWindowAnimations(android.R.style.Animation_Activity);
-            }
+            applyBatteryPreservation(isChecked);
+            Toast.makeText(this, "Battery preservation mode " + (isChecked ? "enabled" : "disabled"), Toast.LENGTH_SHORT).show();
         });
 
         switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
             SharedPreferences.Editor editor = prefs.edit();
             editor.putBoolean("darkMode", isChecked);
             editor.apply();
-            if (isChecked) {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-            } else {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-            }
-            recreate();
+            applyDarkMode(isChecked);
         });
 
         buttonViewPrivacyPolicy.setOnClickListener(v -> {
@@ -118,6 +122,43 @@ public class SettingsActivity extends AppCompatActivity {
                     .setNegativeButton("No", null)
                     .show();
         });
+    }
+
+    private void applyTextSizeChange(boolean isChecked) {
+        float scale = isChecked ? 1.25f : 1.0f;
+        Resources resources = getResources();
+        Configuration configuration = resources.getConfiguration();
+        configuration.fontScale = scale;
+        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+
+        // Rebuild the UI with new text sizes
+        recreate();
+    }
+
+    private void applyHighContrast(boolean isChecked) {
+        // Implement high contrast mode changes
+        // This could involve changing text colors, background colors, etc.
+        // For demonstration, we'll just show a toast
+        Toast.makeText(this, "High contrast mode " + (isChecked ? "enabled" : "disabled"), Toast.LENGTH_SHORT).show();
+    }
+
+    private void applyBatteryPreservation(boolean isChecked) {
+        if (isChecked) {
+            getWindow().setWindowAnimations(0);
+        } else {
+            getWindow().setWindowAnimations(android.R.style.Animation_Activity);
+        }
+    }
+
+    private void applyDarkMode(boolean isChecked) {
+        if (isChecked) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+            setTheme(R.style.Theme_MyApplication_Dark);
+        } else {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+            setTheme(R.style.Theme_MyApplication);
+        }
+        recreate();
     }
 
     @Override

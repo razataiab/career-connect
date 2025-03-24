@@ -17,7 +17,20 @@
         android:layout_height="match_parent"
         android:layout_below="@id/toolbar"
         android:layout_above="@id/bottomNavigationView"
-        android:padding="8dp" />
+        android:padding="8dp"
+        android:visibility="visible" />
+
+    <TextView
+        android:id="@+id/textEmptyState"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/toolbar"
+        android:layout_above="@id/bottomNavigationView"
+        android:gravity="center"
+        android:text="No Notifications"
+        android:textSize="18sp"
+        android:textColor="@color/gray"
+        android:visibility="gone" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigationView"

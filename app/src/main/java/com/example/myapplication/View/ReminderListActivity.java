@@ -8,6 +8,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -29,6 +30,7 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
     private BottomNavigationView bottomNavigationView;
     private ReminderController reminderController;
     private boolean isUpcomingSelected = true;
+    private TextView textEmptyState;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +52,7 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
 
 
         recyclerViewReminders = findViewById(R.id.recyclerViewReminders);
+        textEmptyState = findViewById(R.id.textEmptyState);
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         reminderController = new ReminderController();
 
@@ -97,8 +100,7 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
             reminderController.getUpcomingReminders(new ReminderController.ReminderCallback() {
                 @Override
                 public void onSuccess(List<Reminder> reminders) {
-                    adapter = new ReminderAdapter(reminders);
-                    recyclerViewReminders.setAdapter(adapter);
+                    updateUI(reminders);
                 }
 
                 @Override
@@ -110,8 +112,7 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
             reminderController.getPastReminders(new ReminderController.ReminderCallback() {
                 @Override
                 public void onSuccess(List<Reminder> reminders) {
-                    adapter = new ReminderAdapter(reminders);
-                    recyclerViewReminders.setAdapter(adapter);
+                    updateUI(reminders);
                 }
 
                 @Override
@@ -147,5 +148,19 @@ public class ReminderListActivity extends AppCompatActivity implements Navigatio
     protected void onResume() {
         super.onResume();
         loadReminders(); // Reload reminders when returning to this activity
+    }
+
+    private void updateUI(List<Reminder> reminders) {
+        runOnUiThread(() -> {
+            if (reminders.isEmpty()) {
+                recyclerViewReminders.setVisibility(View.GONE);
+                textEmptyState.setVisibility(View.VISIBLE);
+            } else {
+                textEmptyState.setVisibility(View.GONE);
+                recyclerViewReminders.setVisibility(View.VISIBLE);
+                adapter = new ReminderAdapter(reminders);
+                recyclerViewReminders.setAdapter(adapter);
+            }
+        });
     }
 }

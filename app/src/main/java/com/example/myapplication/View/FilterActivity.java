@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -11,9 +12,8 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
-
-import com.example.myapplication.R;
 import com.google.android.flexbox.FlexboxLayout;
+import com.example.myapplication.R;
 
 public class FilterActivity extends AppCompatActivity {
 
@@ -53,7 +53,7 @@ public class FilterActivity extends AppCompatActivity {
             TextView bubble = new TextView(this);
             bubble.setText(industry);
             bubble.setBackgroundResource(R.drawable.rounded_bubble);
-            bubble.setPadding(16, 8, 16, 8);
+            bubble.setPadding(24, 12, 24, 12); // Increased padding for bigger size
             bubble.setTextColor(getResources().getColor(android.R.color.black));
             bubble.setTag(false);
             bubble.setOnClickListener(v -> {
@@ -61,10 +61,24 @@ public class FilterActivity extends AppCompatActivity {
                 v.setTag(selected);
                 v.setBackgroundResource(selected ? R.drawable.rounded_bubble_light_blue : R.drawable.rounded_bubble);
             });
+
+            // Add margin between bubbles
+            FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+            params.setMargins(8, 8, 8, 8);
+            bubble.setLayoutParams(params);
+
             industryContainer.addView(bubble);
         }
 
         buttonApply.setOnClickListener(v -> applyFilters());
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
     }
 
     private void applyFilters() {

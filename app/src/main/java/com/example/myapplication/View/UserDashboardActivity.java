@@ -9,6 +9,7 @@ import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
@@ -16,6 +17,7 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -36,6 +38,7 @@ import com.example.myapplication.Model.Event;
 import com.example.myapplication.View.Adapters.EventAdapter;
 import com.google.android.flexbox.FlexboxLayout;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -116,6 +119,7 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
         geocoder = new Geocoder(this);
         textViewEmptyNearby = findViewById(R.id.textViewEmptyNearby);
+        LinearLayout bubbleContainer = findViewById(R.id.categoryBubbles);
 
         recyclerViewUpcoming.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
         recyclerViewNearby.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
@@ -187,6 +191,18 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             startActivity(Intent.createChooser(intent, "Invite Friends"));
         });
 
+        for (int i = 0; i < bubbleContainer.getChildCount(); i++) {
+            View view = bubbleContainer.getChildAt(i);
+            if (view instanceof TextView) {
+                TextView bubble = (TextView) view;
+                bubble.setOnClickListener(v -> {
+                    Intent intent = new Intent(UserDashboardActivity.this, EventSearchActivity.class);
+                    intent.putExtra("industry", bubble.getText().toString());
+                    startActivity(intent);
+                });
+            }
+        }
+
         navigationView.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
             if (id == R.id.nav_home) {
@@ -222,6 +238,9 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             TextView nameTextView = navigationView.getHeaderView(0).findViewById(R.id.textViewUserName);
             nameTextView.setText(user.getDisplayName() != null ? user.getDisplayName() : "User");
         }
+
+
+        showWelcomeDialog();
     }
 
 //    private void showLocationPromptDialog() {
@@ -280,8 +299,18 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         for (String city : cities) {
             TextView bubble = new TextView(this);
             bubble.setText(city);
-            bubble.setPadding(24, 12, 24, 12);
-            bubble.setTextSize(14);
+
+            // Increase padding (left, top, right, bottom)
+            bubble.setPadding(48, 32, 48, 32);  // Increased internal padding
+            bubble.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);  // Use SP units
+
+            // Set minimum touch target height (48dp recommended for accessibility)
+            int minHeight = (int) TypedValue.applyDimension(
+                    TypedValue.COMPLEX_UNIT_DIP, 48, getResources().getDisplayMetrics()
+            );
+            bubble.setMinHeight(minHeight);
+
+            // Add background after setting padding
             bubble.setBackgroundResource(R.drawable.rounded_bubble);
             bubble.setTextColor(getResources().getColor(android.R.color.black));
 
@@ -289,9 +318,10 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
                     FlexboxLayout.LayoutParams.WRAP_CONTENT,
                     FlexboxLayout.LayoutParams.WRAP_CONTENT
             );
-            params.setMargins(8, 16, 8, 8);
+            params.setMargins(16, 16, 16, 16);
             bubble.setLayoutParams(params);
 
+            // Existing click listeners
             bubble.setClickable(true);
             bubble.setOnClickListener(v -> {
                 updateLocation(city);
@@ -457,21 +487,76 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         return false;
     }
 
-    private void setupBubbles() {
-        FlexboxLayout bubbleContainer = findViewById(R.id.bubbleContainer); // Assume this exists
-        String[] industries = {"Engineering", "Science", "Technology"};
-        for (String industry : industries) {
-            TextView bubble = new TextView(this);
-            bubble.setText(industry);
-            bubble.setBackgroundResource(R.drawable.rounded_bubble);
-            bubble.setPadding(16, 8, 16, 8);
-            bubble.setTextColor(getResources().getColor(android.R.color.black));
-            bubble.setOnClickListener(v -> {
-                Intent intent = new Intent(this, EventSearchActivity.class);
-                intent.putExtra("industry", industry);
-                startActivity(intent);
+    private void showWelcomeDialog() {
+        SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
+        boolean firstLaunch = prefs.getBoolean("first_launch", true);
+
+        if(firstLaunch) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            View dialogView = getLayoutInflater().inflate(R.layout.dialog_welcome, null);
+            builder.setView(dialogView);
+            AlertDialog dialog = builder.create();
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+
+            MaterialButton btnNext = dialogView.findViewById(R.id.buttonNext);
+            btnNext.setOnClickListener(v -> {
+                dialog.dismiss();
+                showLocationPromptDialog();
             });
-            bubbleContainer.addView(bubble);
+
+            dialog.show();
+            prefs.edit().putBoolean("first_launch", false).apply();
         }
     }
+
+    private void showLocationPromptDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_location_prompt, null);
+        builder.setView(dialogView);
+        AlertDialog dialog = builder.create();
+        dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+
+        MaterialButton btnSkip = dialogView.findViewById(R.id.buttonSkip);
+        MaterialButton btnSelect = dialogView.findViewById(R.id.buttonSelectLocation);
+
+        btnSkip.setOnClickListener(v -> dialog.dismiss());
+        btnSelect.setOnClickListener(v -> {
+            dialog.dismiss();
+            showLocationSelectionDialog();
+        });
+
+        dialog.show();
+    }
+
+//    private void setupBubbles() {
+//        LinearLayout bubbleContainer = findViewById(R.id.categoryBubbles); // Match XML ID
+//        String[] industries = {"Engineering", "Science", "Technology"};
+//
+//        // Clear existing views if any
+//        bubbleContainer.removeAllViews();
+//
+//        // Create layout params with margins
+//        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+//                LinearLayout.LayoutParams.WRAP_CONTENT,
+//                LinearLayout.LayoutParams.WRAP_CONTENT
+//        );
+//        params.setMargins(0, 0, 16, 0); // Right margin 16dp
+//
+//        for (String industry : industries) {
+//            TextView bubble = new TextView(this);
+//            bubble.setText(industry);
+//            bubble.setBackgroundResource(R.drawable.rounded_bubble);
+//            bubble.setPadding(32, 16, 32, 16);
+//            bubble.setTextColor(getResources().getColor(android.R.color.black));
+//            bubble.setLayoutParams(params);
+//
+//            bubble.setOnClickListener(v -> {
+//                Intent intent = new Intent(this, EventSearchActivity.class);
+//                intent.putExtra("industry", industry);
+//                startActivity(intent);
+//            });
+//
+//            bubbleContainer.addView(bubble);
+//        }
+//    }
 }

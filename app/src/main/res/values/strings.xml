@@ -1,7 +1,7 @@
 <resources>
     <string name="open">Open navigation drawer</string>
     <string name="close">Close navigation drawer</string>
-    <string-array name="uk_cities">
+    <string name="default_web_client_id">796265659805-ufu6kd50b01cmfhe6kiuol5rs49de4li.apps.googleusercontent.com</string>    <string-array name="uk_cities">
         <item>London</item>
         <item>Birmingham</item>
         <item>Manchester</item>

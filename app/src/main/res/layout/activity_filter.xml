@@ -9,8 +9,7 @@
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize">
-    </androidx.appcompat.widget.Toolbar>
+        android:layout_height="?attr/actionBarSize" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -37,7 +36,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 app:flexWrap="wrap"
-                app:flexDirection="row" />
+                app:justifyContent="flex_start"
+                app:alignItems="center"
+                app:alignContent="center" />
 
             <TextView
                 android:layout_width="wrap_content"
