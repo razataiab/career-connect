@@ -98,7 +98,7 @@ Career Connect follows Material Design 3:
 
 ---
 
-## 📬 Contact
+## Contact
 
 For feedback or collaboration opportunities:
 **Developer:** Mohamed Taiab
