@@ -24,49 +24,47 @@
                 android:layout_height="?attr/actionBarSize"
                 android:background="@android:color/transparent">
 
-                <!-- Current Location label in gray with down arrow icon -->
-                <LinearLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:orientation="vertical"
-                    android:gravity="center">
+                    android:layout_gravity="center">
 
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/textViewLocationLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
+                        android:text="Current Location"
+                        android:textColor="@android:color/darker_gray"
+                        android:textSize="14sp"
+                        app:layout_constraintBottom_toTopOf="@+id/textViewLocation"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                        <TextView
-                            android:id="@+id/textViewLocationLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Current Location"
-                            android:textSize="14sp"
-                            android:textColor="@android:color/darker_gray"
-                            android:layout_marginEnd="4dp" />
-
-                        <ImageView
-                            android:layout_width="26dp"
-                            android:layout_height="26dp"
-                            android:src="@drawable/ic_arrow_down"
-                            android:layout_marginStart="-4dp"
-                            android:contentDescription="Down Arrow"
-                            app:tint="@color/gray" />
-                    </LinearLayout>
-
-                    <!-- Actual location in white -->
                     <TextView
                         android:id="@+id/textViewLocation"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Leicester"
+                        android:textColor="@android:color/white"
                         android:textSize="14sp"
                         android:textStyle="bold"
-                        android:textColor="@android:color/white"
-                        android:layout_marginEnd="7dp" />
-                </LinearLayout>
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/textViewLocationLabel" />
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_marginStart="-4dp"
+                        android:contentDescription="Down Arrow"
+                        android:src="@drawable/ic_arrow_down"
+                        app:layout_constraintBottom_toBottomOf="@id/textViewLocationLabel"
+                        app:layout_constraintEnd_toEndOf="@id/textViewLocationLabel"
+                        app:layout_constraintTop_toTopOf="@id/textViewLocationLabel"
+                        app:tint="@color/gray" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <!-- Notification icon with circular background -->
                 <FrameLayout
@@ -104,78 +102,89 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
                 android:layout_marginTop="8dp"
-                app:cardCornerRadius="8dp"
-                app:cardBackgroundColor="#242327">
+                app:cardBackgroundColor="#242327"
+                app:cardCornerRadius="8dp">
 
-                <LinearLayout
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
                     android:padding="8dp">
 
                     <ImageView
+                        android:id="@+id/searchIcon"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
+                        android:contentDescription="Search"
                         android:src="@drawable/search"
-                        app:tint="@color/white"
-                        android:contentDescription="Search" />
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/white" />
 
                     <EditText
                         android:id="@+id/editTextSearch"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:background="@null"
                         android:hint="Search..."
-                        android:textColorHint="@android:color/darker_gray"
-                        android:textColor="@android:color/white"
                         android:padding="8dp"
-                        android:textSize="14sp" />
+                        android:textColor="@android:color/white"
+                        android:textColorHint="@android:color/darker_gray"
+                        android:textSize="14sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/filterButton"
+                        app:layout_constraintStart_toEndOf="@id/searchIcon"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                    <!-- Filter button with rounded corners and text -->
                     <androidx.cardview.widget.CardView
                         android:id="@+id/filterButton"
                         android:layout_width="wrap_content"
                         android:layout_height="32.14dp"
                         android:layout_marginStart="8dp"
+                        app:cardBackgroundColor="@color/gray"
                         app:cardCornerRadius="16dp"
-                        app:cardBackgroundColor="@color/gray">
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
 
-                        <LinearLayout
+                        <androidx.constraintlayout.widget.ConstraintLayout
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical"
                             android:paddingStart="8dp"
                             android:paddingEnd="12dp">
 
-                            <!-- Filter icon with circular white background -->
+                            <!-- Filter icon and text -->
                             <FrameLayout
+                                android:id="@+id/filterIcon"
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
                                 android:background="@drawable/circle_white"
                                 android:clipToOutline="true"
-                                android:layout_marginRight="2dp">
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent">
 
                                 <ImageView
                                     android:layout_width="12dp"
                                     android:layout_height="12dp"
-                                    android:src="@drawable/filter"
+                                    android:layout_gravity="center"
                                     android:contentDescription="Filters"
-                                    android:layout_gravity="center" />
+                                    android:src="@drawable/filter" />
                             </FrameLayout>
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:layout_marginStart="4dp"
                                 android:text="Filters"
-                                android:textSize="12sp"
                                 android:textColor="@android:color/white"
-                                android:layout_marginStart="4dp" />
-                        </LinearLayout>
+                                android:textSize="12sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toEndOf="@id/filterIcon"
+                                app:layout_constraintTop_toTopOf="parent" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
                     </androidx.cardview.widget.CardView>
-                </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.cardview.widget.CardView>
         </RelativeLayout>
 
@@ -250,17 +259,15 @@
             android:layout_above="@id/bottomNavigationView"
             android:layout_marginTop="16dp">
 
-            <LinearLayout
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:layout_marginTop="20dp">
+                android:padding="16dp">
 
                 <RelativeLayout
+                    android:id="@+id/upcomingHeader"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp">
+                    android:layout_height="wrap_content">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -286,13 +293,15 @@
                     android:id="@+id/recyclerViewUpcoming"
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
-                    android:layout_marginTop="8dp" />
+                    android:layout_below="@id/upcomingHeader"
+                    android:layout_marginTop="16dp" />
 
                 <RelativeLayout
+                    android:id="@+id/nearbyHeader"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginBottom="8dp">
+                    android:layout_below="@id/recyclerViewUpcoming"
+                    android:layout_marginTop="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -318,7 +327,8 @@
                     android:id="@+id/recyclerViewNearby"
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
-                    android:layout_marginTop="8dp" />
+                    android:layout_below="@id/nearbyHeader"
+                    android:layout_marginTop="16dp" />
 
                 <TextView
                     android:id="@+id/textViewEmptyNearby"
@@ -326,40 +336,48 @@
                     android:layout_height="wrap_content"
                     android:text="Nothing to show here"
                     android:textSize="16sp"
-                    android:layout_marginTop="5dp"
                     android:layout_marginBottom="20dp"
                     android:textColor="@color/gray"
-                    android:visibility="gone" />
+                    android:visibility="gone"
+                    android:layout_below="@id/recyclerViewNearby"
+                    android:layout_marginTop="16dp" />
 
+                <!-- Revised Invite Card with RelativeLayout instead of LinearLayout -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
+                    android:layout_below="@id/textViewEmptyNearby"
                     app:cardBackgroundColor="#F0635A"
                     app:cardCornerRadius="8dp"
                     app:cardElevation="4dp">
 
-                    <LinearLayout
+                    <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
                         android:padding="16dp">
 
                         <TextView
+                            android:id="@+id/textInviteTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Invite friends to join Career Connect"
                             android:textSize="22sp"
                             android:textStyle="bold"
                             android:textColor="@color/white"
+                            android:layout_alignParentTop="true"
+                            android:layout_alignParentStart="true"
                             android:layout_marginBottom="8dp" />
 
                         <TextView
+                            android:id="@+id/textInviteSubtitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Share the journey together!"
                             android:textSize="14sp"
                             android:textColor="@color/white"
+                            android:layout_below="@id/textInviteTitle"
+                            android:layout_alignStart="@id/textInviteTitle"
                             android:layout_marginBottom="16dp" />
 
                         <Button
@@ -371,15 +389,17 @@
                             android:textColor="@color/white"
                             android:layout_gravity="start"
                             android:textAllCaps="true"
+                            android:layout_below="@id/textInviteSubtitle"
+                            android:layout_alignStart="@id/textInviteSubtitle"
                             android:layout_marginTop="8dp"
                             android:paddingStart="24dp"
                             android:paddingEnd="24dp"
                             android:paddingTop="12dp"
                             android:paddingBottom="12dp"
                             app:cornerRadius="6dp" />
-                    </LinearLayout>
+                    </RelativeLayout>
                 </androidx.cardview.widget.CardView>
-            </LinearLayout>
+            </RelativeLayout>
         </ScrollView>
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
@@ -388,10 +408,10 @@
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:background="@color/white"
-            app:itemIconTint="@color/bottom_nav_item_color"
-            app:itemTextColor="@color/bottom_nav_item_color"
-            app:itemRippleColor="@color/white"
             app:itemActiveIndicatorStyle="@android:color/transparent"
+            app:itemIconTint="@color/bottom_nav_item_color"
+            app:itemRippleColor="@color/white"
+            app:itemTextColor="@color/bottom_nav_item_color"
             app:labelVisibilityMode="labeled"
             app:menu="@menu/bottom_navigation_menu" />
     </RelativeLayout>

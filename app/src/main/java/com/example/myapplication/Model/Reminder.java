@@ -17,9 +17,7 @@ public class Reminder implements Serializable {
     /**
      * Default constructor for Firestore.
      */
-    public Reminder() {
-        // Default constructor for Firestore
-    }
+    public Reminder() {}
 
     /**
      * Constructs a Reminder instance with the specified details.

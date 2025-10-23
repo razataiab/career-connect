@@ -1,173 +1,201 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="wrap_content">
 
-    <!-- Add Toolbar at the top -->
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@color/white"
-        android:elevation="4dp"
-        app:titleTextColor="@color/black"/>
+        <!-- Toolbar -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/white"
+            android:elevation="4dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:titleTextColor="@color/black"/>
 
-    <!-- Existing content -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <!-- FAQ 1 -->
-        <LinearLayout
-            android:id="@+id/faq1Layout"
+        <!-- FAQ Container -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/content_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="8dp"
-            android:background="@drawable/rounded_border_background"
-            android:layout_marginTop="16dp">
+            android:padding="16dp"
+            app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+            <!-- FAQ 1 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/faq1Layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_border_background"
+                android:padding="8dp"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/textViewQuestion1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="How do I search for events?"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/imageViewArrow1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/imageViewArrow1"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Expand"
+                    android:src="@drawable/ic_arrow_down"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
-                android:id="@+id/textViewQuestion1"
-                android:layout_width="0dp"
+                android:id="@+id/textViewAnswer1"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="How do I search for events?"
-                android:textSize="18sp"
-                android:textColor="@color/black" />
+                android:layout_marginTop="8dp"
+                android:text="To search for events, navigate to the Search page via the bottom navigation. Enter your query in the search bar and use the filter button to refine your search by date, location, or companies."
+                android:textColor="@color/gray"
+                android:textSize="16sp"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/faq1Layout" />
 
-            <ImageView
-                android:id="@+id/imageViewArrow1"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_arrow_down"
-                android:contentDescription="Expand" />
-        </LinearLayout>
+            <!-- FAQ 2 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/faq2Layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_border_background"
+                android:padding="8dp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@id/textViewAnswer1">
 
-        <TextView
-            android:id="@+id/textViewAnswer1"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="To search for events, navigate to the Search page via the bottom navigation. Enter your query in the search bar and use the filter button to refine your search by date, location, or companies."
-            android:textSize="16sp"
-            android:textColor="@color/gray"
-            android:visibility="gone"
-            android:layout_marginTop="8dp" />
+                <TextView
+                    android:id="@+id/textViewQuestion2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="How do I save an event?"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/imageViewArrow2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- FAQ 2 -->
-        <LinearLayout
-            android:id="@+id/faq2Layout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="8dp"
-            android:background="@drawable/rounded_border_background"
-            android:layout_marginTop="16dp">
+                <ImageView
+                    android:id="@+id/imageViewArrow2"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Expand"
+                    android:src="@drawable/ic_arrow_down"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
-                android:id="@+id/textViewQuestion2"
-                android:layout_width="0dp"
+                android:id="@+id/textViewAnswer2"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="How do I save an event?"
-                android:textSize="18sp"
-                android:textColor="@color/black" />
+                android:layout_marginTop="8dp"
+                android:text="To save an event, find the event in the search results or upcoming events list, and tap the bookmark icon. Saved events can be viewed in the Saved Events page."
+                android:textColor="@color/gray"
+                android:textSize="16sp"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/faq2Layout" />
 
-            <ImageView
-                android:id="@+id/imageViewArrow2"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_arrow_down"
-                android:contentDescription="Expand" />
-        </LinearLayout>
+            <!-- FAQ 3 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/faq3Layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_border_background"
+                android:padding="8dp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@id/textViewAnswer2">
 
-        <TextView
-            android:id="@+id/textViewAnswer2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="To save an event, find the event in the search results or upcoming events list, and tap the bookmark icon. Saved events can be viewed in the Saved Events page."
-            android:textSize="16sp"
-            android:textColor="@color/gray"
-            android:visibility="gone"
-            android:layout_marginTop="8dp" />
+                <TextView
+                    android:id="@+id/textViewQuestion3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="What if I encounter a technical issue?"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/imageViewArrow3"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- FAQ 3 -->
-        <LinearLayout
-            android:id="@+id/faq3Layout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="8dp"
-            android:background="@drawable/rounded_border_background"
-            android:layout_marginTop="16dp">
+                <ImageView
+                    android:id="@+id/imageViewArrow3"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Expand"
+                    android:src="@drawable/ic_arrow_down"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
-                android:id="@+id/textViewQuestion3"
-                android:layout_width="0dp"
+                android:id="@+id/textViewAnswer3"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="What if I encounter a technical issue?"
+                android:layout_marginTop="8dp"
+                android:text="If you encounter a technical issue, try restarting the app. If the problem persists, use the query form below to contact support with details of the issue."
+                android:textColor="@color/gray"
+                android:textSize="16sp"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/faq3Layout" />
+
+            <!-- Query Form -->
+            <TextView
+                android:id="@+id/titleQuery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Have a Question?"
+                android:textColor="@color/black"
                 android:textSize="18sp"
-                android:textColor="@color/black" />
+                android:textStyle="bold"
+                android:layout_marginTop="24dp"
+                app:layout_constraintTop_toBottomOf="@id/textViewAnswer3" />
 
-            <ImageView
-                android:id="@+id/imageViewArrow3"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_arrow_down"
-                android:contentDescription="Expand" />
-        </LinearLayout>
+            <EditText
+                android:id="@+id/editTextQuery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_border_background"
+                android:gravity="top|start"
+                android:hint="Enter your query"
+                android:minLines="3"
+                android:padding="8dp"
+                android:textColor="@color/black"
+                app:layout_constraintTop_toBottomOf="@id/titleQuery" />
 
-        <TextView
-            android:id="@+id/textViewAnswer3"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="If you encounter a technical issue, try restarting the app. If the problem persists, use the query form below to contact support with details of the issue."
-            android:textSize="16sp"
-            android:textColor="@color/gray"
-            android:visibility="gone"
-            android:layout_marginTop="8dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonSendQuery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Send Query"
+                android:textColor="@color/white"
+                app:backgroundTint="@color/black"
+                app:cornerRadius="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/editTextQuery" />
 
-        <!-- Query Form -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Have a Question?"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="@color/black"
-            android:layout_marginTop="24dp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <EditText
-            android:id="@+id/editTextQuery"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter your query"
-            android:minLines="3"
-            android:gravity="top|start"
-            android:background="@drawable/rounded_border_background"
-            android:padding="8dp"
-            android:textColor="@color/black" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonSendQuery"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Send Query"
-            android:layout_gravity="end"
-            android:layout_marginTop="16dp"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/black"
-            app:cornerRadius="16dp" />
-    </LinearLayout>
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

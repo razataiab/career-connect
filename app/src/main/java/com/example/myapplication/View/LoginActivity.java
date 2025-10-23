@@ -59,7 +59,6 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Set status bar color to white
         getWindow().setStatusBarColor(getResources().getColor(android.R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
@@ -105,10 +104,10 @@ public class LoginActivity extends AppCompatActivity {
 
     private void initiateGoogleSignIn() {
         GetGoogleIdOption googleIdOption = new GetGoogleIdOption.Builder()
-                .setFilterByAuthorizedAccounts(true) // Show authorized accounts first
+                .setFilterByAuthorizedAccounts(true)
                 .setServerClientId(getString(R.string.default_web_client_id))
-                .setAutoSelectEnabled(false) // Disable auto-select to force account picker
-                .setNonce("your_random_nonce") // Add security nonce
+                .setAutoSelectEnabled(false)
+                .setNonce("your_random_nonce")
                 .build();
 
         GetCredentialRequest request = new GetCredentialRequest.Builder()
@@ -181,7 +180,6 @@ public class LoginActivity extends AppCompatActivity {
         showToast("Authentication failed: " + exception.getLocalizedMessage());
     }
 
-    // Existing methods remain unchanged below this point
     private void setupTextChangeListeners() {
         editTextEmail.setOnFocusChangeListener((v, hasFocus) -> updateHintColor(editTextEmail, hasFocus));
         editTextPassword.setOnFocusChangeListener((v, hasFocus) -> updateHintColor(editTextPassword, hasFocus));

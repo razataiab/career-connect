@@ -43,11 +43,9 @@ public class FilterActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_filter);
 
-        // Setup status bar color
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
-        // Toolbar setup
         toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Filters");
@@ -63,7 +61,6 @@ public class FilterActivity extends AppCompatActivity {
         buttonApply = findViewById(R.id.buttonApply);
         dateRadioGroup = findViewById(R.id.dateRadioGroup);
 
-        // Setup industry bubbles
         String[] industries = {"Engineering", "Science", "Technology"};
         for (String industry : industries) {
             TextView bubble = new TextView(this);
@@ -78,7 +75,6 @@ public class FilterActivity extends AppCompatActivity {
                 v.setBackgroundResource(selected ? R.drawable.rounded_bubble_light_blue : R.drawable.rounded_bubble);
             });
 
-            // Add margin between bubbles
             FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
@@ -121,7 +117,6 @@ public class FilterActivity extends AppCompatActivity {
     private void applyFilters() {
         Intent resultIntent = new Intent();
 
-        // Collect selected industries
         StringBuilder selectedIndustries = new StringBuilder();
         for (int i = 0; i < industryContainer.getChildCount(); i++) {
             TextView bubble = (TextView) industryContainer.getChildAt(i);
@@ -134,10 +129,8 @@ public class FilterActivity extends AppCompatActivity {
         }
         resultIntent.putExtra("industry", selectedIndustries.toString());
 
-        // Collect location
         resultIntent.putExtra("location", editTextLocation.getText().toString().trim());
 
-        // Collect selected date
         int selectedId = dateRadioGroup.getCheckedRadioButtonId();
         if (selectedId != -1) {
             RadioButton selectedRadioButton = findViewById(selectedId);

@@ -45,7 +45,6 @@ public class CompanyListActivity extends AppCompatActivity {
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
-        // Configure the toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Companies");
@@ -56,7 +55,6 @@ public class CompanyListActivity extends AppCompatActivity {
         toolbar.setNavigationIcon(backIcon);
         toolbar.setBackgroundColor(getResources().getColor(R.color.white));
 
-        // Set up bottom navigation
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
         bottomNavigationView.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
@@ -79,7 +77,6 @@ public class CompanyListActivity extends AppCompatActivity {
         });
 
         companyController = new CompanyController(this);
-        // Load companies based on names provided in the intent
         List<String> companyNames = getIntent().getStringArrayListExtra("companies");
         List<Company> companies = new ArrayList<>();
 

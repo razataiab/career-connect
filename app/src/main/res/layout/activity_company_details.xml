@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white">
 
     <androidx.appcompat.widget.Toolbar
@@ -17,10 +17,9 @@
         android:layout_below="@id/toolbar"
         android:layout_above="@id/bottomNavigationView">
 
-        <LinearLayout
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
             android:padding="16dp">
 
             <!-- Company Name -->
@@ -36,16 +35,17 @@
                 android:id="@+id/textViewCompanyField"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_below="@id/textViewCompanyName"
                 android:layout_marginTop="8dp"
                 android:textSize="16sp"
                 android:textColor="@color/black" />
 
             <!-- Founded Section -->
-            <LinearLayout
+            <RelativeLayout
                 android:id="@+id/foundedSection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:layout_below="@id/textViewCompanyField"
                 android:layout_marginTop="16dp">
 
                 <ImageView
@@ -57,35 +57,45 @@
                     android:scaleType="centerInside"
                     android:contentDescription="Founded" />
 
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:layout_marginStart="16dp">
+                    android:layout_toEndOf="@+id/foundedImageView"
+                    android:layout_marginStart="16dp"
+                    android:text="Founded"
+                    android:textSize="16sp"
+                    android:textColor="@color/black" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Founded"
-                        android:textSize="16sp"
-                        android:textColor="@color/black" />
+                <TextView
+                    android:id="@+id/textViewFoundedYear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/foundedLabel"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="22dp"
+                    android:layout_toEndOf="@+id/foundedImageView"
+                    android:textColor="@color/gray"
+                    android:textSize="14sp" />
 
-                    <TextView
-                        android:id="@+id/textViewFoundedYear"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="14sp"
-                        android:textColor="@color/gray" />
-                </LinearLayout>
-            </LinearLayout>
+                <View
+                    android:id="@+id/foundedImageView"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp" />
+
+                <View
+                    android:id="@+id/foundedLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@+id/foundedImageView"
+                    android:layout_marginStart="16dp" />
+            </RelativeLayout>
 
             <!-- Employees Section -->
-            <LinearLayout
+            <RelativeLayout
                 android:id="@+id/employeesSection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:layout_below="@id/foundedSection"
                 android:layout_marginTop="16dp">
 
                 <ImageView
@@ -97,35 +107,45 @@
                     android:scaleType="centerInside"
                     android:contentDescription="Employees" />
 
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:layout_marginStart="16dp">
+                    android:layout_toEndOf="@+id/employeesImageView"
+                    android:layout_marginStart="16dp"
+                    android:text="Employees"
+                    android:textSize="16sp"
+                    android:textColor="@color/black" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Employees"
-                        android:textSize="16sp"
-                        android:textColor="@color/black" />
+                <TextView
+                    android:id="@+id/textViewEmployeeCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/employeesLabel"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="22dp"
+                    android:layout_toEndOf="@+id/employeesImageView"
+                    android:textColor="@color/gray"
+                    android:textSize="14sp" />
 
-                    <TextView
-                        android:id="@+id/textViewEmployeeCount"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="14sp"
-                        android:textColor="@color/gray" />
-                </LinearLayout>
-            </LinearLayout>
+                <View
+                    android:id="@+id/employeesImageView"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp" />
+
+                <View
+                    android:id="@+id/employeesLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@+id/employeesImageView"
+                    android:layout_marginStart="16dp" />
+            </RelativeLayout>
 
             <!-- Brief Section (Collapsible) -->
-            <LinearLayout
+            <RelativeLayout
                 android:id="@+id/briefSection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:layout_below="@id/employeesSection"
                 android:layout_marginTop="16dp">
 
                 <TextView
@@ -141,17 +161,18 @@
                     android:id="@+id/briefContent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_below="@id/briefHeader"
+                    android:layout_marginTop="8dp"
                     android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_marginTop="8dp" />
-            </LinearLayout>
+                    android:textColor="@color/black" />
+            </RelativeLayout>
 
             <!-- History Section (Collapsible) -->
-            <LinearLayout
+            <RelativeLayout
                 android:id="@+id/historySection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:layout_below="@id/briefSection"
                 android:layout_marginTop="16dp">
 
                 <TextView
@@ -167,17 +188,18 @@
                     android:id="@+id/historyContent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_below="@id/historyHeader"
+                    android:layout_marginTop="8dp"
                     android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_marginTop="8dp" />
-            </LinearLayout>
+                    android:textColor="@color/black" />
+            </RelativeLayout>
 
             <!-- Company Functions Section (Collapsible) -->
-            <LinearLayout
+            <RelativeLayout
                 android:id="@+id/companyFunctionsSection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:layout_below="@id/historySection"
                 android:layout_marginTop="16dp">
 
                 <TextView
@@ -193,96 +215,129 @@
                     android:id="@+id/companyFunctionsContent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_below="@id/companyFunctionsHeader"
+                    android:layout_marginTop="8dp"
                     android:textSize="16sp"
-                    android:textColor="@color/black"
-                    android:layout_marginTop="8dp" />
-            </LinearLayout>
+                    android:textColor="@color/black" />
+            </RelativeLayout>
 
             <!-- Application Requirements -->
             <TextView
+                android:id="@+id/applicationRequirementsHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_below="@id/companyFunctionsSection"
+                android:layout_marginTop="16dp"
                 android:text="Application Requirements"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:textColor="@color/black"
-                android:layout_marginTop="16dp" />
+                android:textColor="@color/black" />
 
-            <LinearLayout
+            <!-- Requirements Content -->
+            <RelativeLayout
                 android:id="@+id/requirementsLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginTop="8dp" />
+                android:layout_below="@id/applicationRequirementsHeader"
+                android:layout_marginTop="8dp">
+
+                <!-- Add your requirements content here -->
+            </RelativeLayout>
 
             <!-- Headquarters Section -->
-            <LinearLayout
+            <RelativeLayout
                 android:id="@+id/headquartersSection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:layout_below="@id/requirementsLayout"
                 android:layout_marginTop="16dp">
 
                 <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@drawable/ic_location"
                     android:background="@drawable/bg_gray_rounded"
+                    android:contentDescription="Headquarters"
                     android:padding="8dp"
                     android:scaleType="centerInside"
-                    android:contentDescription="Headquarters" />
+                    android:src="@drawable/ic_location" />
 
-                <LinearLayout
-                    android:layout_width="0dp"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:layout_marginStart="16dp">
+                    android:layout_marginStart="16dp"
+                    android:layout_toEndOf="@+id/headquartersImageView"
+                    android:text="Headquarters"
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Headquarters"
-                        android:textSize="16sp"
-                        android:textColor="@color/black" />
+                <TextView
+                    android:id="@+id/textViewHeadquarters"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/headquartersLabel"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_toEndOf="@+id/headquartersImageView"
+                    android:textColor="@color/gray"
+                    android:textSize="14sp" />
 
-                    <TextView
-                        android:id="@+id/textViewHeadquarters"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="14sp"
-                        android:textColor="@color/gray" />
+                <TextView
+                    android:id="@+id/textViewOpenMap"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/headquartersLocation"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="36dp"
+                    android:layout_toEndOf="@+id/headquartersImageView"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:text="Open in map"
+                    android:textColor="@color/blue"
+                    android:textSize="14sp" />
 
-                    <TextView
-                        android:id="@+id/textViewOpenMap"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Open in map"
-                        android:textSize="14sp"
-                        android:textColor="@color/blue"
-                        android:clickable="true"
-                        android:focusable="true" />
-                </LinearLayout>
-            </LinearLayout>
+                <View
+                    android:id="@+id/headquartersImageView"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp" />
 
+                <View
+                    android:id="@+id/headquartersLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_toEndOf="@+id/headquartersImageView" />
+
+                <View
+                    android:id="@+id/headquartersLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/headquartersLabel"
+                    android:layout_marginStart="16dp"
+                    android:layout_toEndOf="@+id/headquartersImageView" />
+            </RelativeLayout>
+
+            <!-- Website -->
             <TextView
+                android:id="@+id/websiteHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_below="@id/headquartersSection"
+                android:layout_marginTop="16dp"
                 android:text="Website"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:textColor="@color/black"
-                android:layout_marginTop="16dp" />
+                android:textColor="@color/black" />
 
             <TextView
                 android:id="@+id/textViewWebsite"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_below="@id/websiteHeader"
+                android:layout_marginTop="8dp"
                 android:textSize="16sp"
                 android:textColor="@color/blue"
-                android:autoLink="web"
-                android:layout_marginTop="8dp" />
-        </LinearLayout>
+                android:autoLink="web" />
+        </RelativeLayout>
     </ScrollView>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView

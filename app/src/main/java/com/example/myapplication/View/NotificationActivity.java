@@ -50,7 +50,6 @@ public class NotificationActivity extends AppCompatActivity implements Notificat
         adapter = new NotificationAdapter(notifications, new NotificationAdapter.OnItemClickListener() {
             @Override
             public void onItemClick(String notification) {
-                // Handle item click if needed
             }
 
             @Override

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white">
 
     <androidx.appcompat.widget.Toolbar
@@ -16,14 +16,14 @@
         android:layout_height="match_parent"
         android:layout_below="@id/toolbar">
 
-        <LinearLayout
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Accessibility Settings -->
+            <!-- Accessibility Settings Header -->
             <TextView
+                android:id="@+id/textAccessibilityTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Accessibility"
@@ -33,156 +33,173 @@
                 android:layout_marginTop="16dp" />
 
             <TextView
+                android:id="@+id/textAccessibilityDescription"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Adjust settings for better accessibility"
                 android:textSize="14sp"
                 android:textColor="@color/gray"
+                android:layout_below="@id/textAccessibilityTitle"
                 android:layout_marginTop="4dp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Large Text"
-                    android:textSize="16sp"
-                    android:textColor="@color/black" />
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchLargeText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:theme="@style/SwitchCompatStyle" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/gray"
-                android:layout_marginTop="8dp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="High Contrast Mode"
-                    android:textSize="16sp"
-                    android:textColor="@color/black" />
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchHighContrast"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:theme="@style/SwitchCompatStyle" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/gray"
-                android:layout_marginTop="8dp" />
-
-            <!-- Performance -->
+            <!-- Large Text Setting -->
             <TextView
+                android:id="@+id/textLargeText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Large Text"
+                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:layout_below="@id/textAccessibilityDescription"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="15dp"/>
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchLargeText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:theme="@style/SwitchCompatStyle"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentEnd="true"
+                android:layout_alignTop="@id/textLargeText" />
+
+            <View
+                android:id="@+id/dividerLargeText"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/gray"
+                android:layout_below="@id/textLargeText"
+                android:layout_marginTop="8dp" />
+
+            <!-- High Contrast Mode Setting -->
+            <TextView
+                android:id="@+id/textHighContrast"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="High Contrast Mode"
+                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:layout_below="@id/dividerLargeText"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="15dp"/>
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchHighContrast"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:theme="@style/SwitchCompatStyle"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentEnd="true"
+                android:layout_alignTop="@id/textHighContrast" />
+
+            <View
+                android:id="@+id/dividerHighContrast"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/gray"
+                android:layout_below="@id/textHighContrast"
+                android:layout_marginTop="8dp" />
+
+            <!-- Performance Section -->
+            <TextView
+                android:id="@+id/textPerformanceTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Performance"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@color/black"
+                android:layout_below="@id/dividerHighContrast"
                 android:layout_marginTop="16dp" />
 
             <TextView
+                android:id="@+id/textPerformanceDescription"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Optimize app performance"
                 android:textSize="14sp"
                 android:textColor="@color/gray"
+                android:layout_below="@id/textPerformanceTitle"
                 android:layout_marginTop="4dp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Battery Preservation Mode"
-                    android:textSize="16sp"
-                    android:textColor="@color/black" />
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchBatteryPreservation"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:theme="@style/SwitchCompatStyle" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/gray"
-                android:layout_marginTop="8dp" />
-
-            <!-- Dark Mode -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="8dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Dark Mode"
-                    android:textSize="16sp"
-                    android:textColor="@color/black" />
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchDarkMode"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:theme="@style/SwitchCompatStyle" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="@color/gray"
-                android:layout_marginTop="8dp" />
-
-            <!-- Data and Privacy -->
+            <!-- Battery Preservation Mode Setting -->
             <TextView
+                android:id="@+id/textBatteryPreservation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Battery Preservation Mode"
+                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:layout_below="@id/textPerformanceDescription"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="15dp"/>
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchBatteryPreservation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:theme="@style/SwitchCompatStyle"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentEnd="true"
+                android:layout_alignTop="@id/textBatteryPreservation" />
+
+            <View
+                android:id="@+id/dividerBatteryPreservation"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/gray"
+                android:layout_below="@id/textBatteryPreservation"
+                android:layout_marginTop="8dp" />
+
+            <!-- Dark Mode Setting -->
+            <TextView
+                android:id="@+id/textDarkMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dark Mode"
+                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:layout_below="@id/dividerBatteryPreservation"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="15dp"/>
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchDarkMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:theme="@style/SwitchCompatStyle"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentEnd="true"
+                android:layout_alignTop="@id/textDarkMode" />
+
+            <View
+                android:id="@+id/dividerDarkMode"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/gray"
+                android:layout_below="@id/textDarkMode"
+                android:layout_marginTop="8dp" />
+
+            <!-- Data and Privacy Section -->
+            <TextView
+                android:id="@+id/textDataPrivacyTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Data and Privacy"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@color/black"
+                android:layout_below="@id/dividerDarkMode"
                 android:layout_marginTop="16dp" />
 
             <TextView
+                android:id="@+id/textDataPrivacyDescription"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Manage your data and privacy settings"
                 android:textSize="14sp"
                 android:textColor="@color/gray"
+                android:layout_below="@id/textDataPrivacyTitle"
                 android:layout_marginTop="4dp" />
 
             <com.google.android.material.button.MaterialButton
@@ -193,12 +210,15 @@
                 android:textColor="@color/white"
                 app:backgroundTint="@color/black"
                 app:cornerRadius="16dp"
+                android:layout_below="@id/textDataPrivacyDescription"
                 android:layout_marginTop="8dp" />
 
             <View
+                android:id="@+id/dividerPrivacyPolicy"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/gray"
+                android:layout_below="@id/buttonViewPrivacyPolicy"
                 android:layout_marginTop="8dp" />
 
             <com.google.android.material.button.MaterialButton
@@ -209,7 +229,8 @@
                 android:textColor="@color/white"
                 app:backgroundTint="@color/black"
                 app:cornerRadius="16dp"
+                android:layout_below="@id/dividerPrivacyPolicy"
                 android:layout_marginTop="8dp" />
-        </LinearLayout>
+        </RelativeLayout>
     </ScrollView>
 </RelativeLayout>

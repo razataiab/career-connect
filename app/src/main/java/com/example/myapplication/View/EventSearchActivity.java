@@ -48,7 +48,6 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
 
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-        // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Search Events");
@@ -97,7 +96,6 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
             }
         });
 
-        // Set click listener for filter icon
         searchLayout.setEndIconOnClickListener(v ->startActivityForResult(new Intent(this, FilterActivity.class), REQUEST_CODE_FILTER));
     }
 
@@ -160,14 +158,11 @@ public class EventSearchActivity extends AppCompatActivity implements BottomNavi
     }
 
     private void applyFilters(String industry, String location, String date) {
-        // Update filter variables
         this.locationFilter = location;
 
-        // Re-run the search with the new filters
         String currentQuery = editTextSearch.getText().toString();
         searchEvents(currentQuery, this.locationFilter, companyFilter, startDateFilter, endDateFilter);
 
-        // Optionally show a toast with the applied filters
         Toast.makeText(this, "Filters applied: Industry - " + industry + ", Location - " + location + ", Date - " + date, Toast.LENGTH_SHORT).show();
     }
 }

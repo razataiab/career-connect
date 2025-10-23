@@ -52,7 +52,6 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
 
-        // Initialize views
         Toolbar toolbar = findViewById(R.id.toolbar);
         textViewName = findViewById(R.id.textViewName);
         imageViewProfile = findViewById(R.id.imageViewProfile);
@@ -76,7 +75,6 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         toolbar.setPopupTheme(R.style.ThemeOverlay_AppCompat_Light);
 
-        // Toolbar setup
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Profile");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -86,17 +84,14 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
         toolbar.setNavigationIcon(backIcon);
         toolbar.setBackgroundColor(getResources().getColor(R.color.white));
 
-        // Setup Bottom Navigation
         bottomNavigationView.setOnItemSelectedListener(this);
         bottomNavigationView.setSelectedItemId(R.id.navigation_profile);
 
-        // Setup profile image click
         imageViewProfile.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
             startActivityForResult(intent, 1);
         });
 
-        // Setup edit buttons
         findViewById(R.id.imageViewEditAboutMe).setOnClickListener(v -> toggleEdit(aboutMeTextInput, editTextAboutMe));
         findViewById(R.id.imageViewEditInterests).setOnClickListener(v -> toggleEdit(interestsTextInput, editTextInterests));
         buttonAddSocial.setOnClickListener(v -> {
@@ -112,7 +107,6 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
             finish();
         }
 
-        // Load profile data
         loadProfile();
     }
 
@@ -129,7 +123,6 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
             editText.requestFocus();
         } else {
             textInputLayout.setVisibility(View.GONE);
-            // Save the edited text here if needed
         }
     }
 
@@ -248,7 +241,6 @@ public class ProfileActivity extends AppCompatActivity implements NavigationBarV
         if (requestCode == 1 && resultCode == RESULT_OK && data != null) {
             Uri selectedImage = data.getData();
             imageViewProfile.setImageURI(selectedImage);
-            // TODO: Implement profile image upload to Firebase
         }
     }
 }

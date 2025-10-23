@@ -132,7 +132,6 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
 
         navigationView.setNavigationItemSelectedListener(this);
 
-        // Make sidebar header clickable
         View headerView = navigationView.getHeaderView(0);
         headerView.setOnClickListener(v -> {
             startActivity(new Intent(this, ProfileActivity.class));
@@ -179,7 +178,6 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
                 }));
         recyclerViewUpcoming.setAdapter(upcomingAdapter);
 
-        // Search and Filter click listeners
         EditText editTextSearch = findViewById(R.id.editTextSearch);
         editTextSearch.setOnClickListener(v -> startActivity(new Intent(this, EventSearchActivity.class)));
 
@@ -193,7 +191,6 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
         userLocation = sharedPreferences.getString("userLocation", "Select a Location");
         textViewLocation.setText(userLocation);
         if (savedInstanceState == null && userLocation.equals("Select a Location")) {
-//            showLocationPromptDialog();
         }
         loadEventsForLocation(userLocation);
 
@@ -269,7 +266,6 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             return true;
         });
 
-        // Set user's actual name in sidebar header
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user != null) {
             TextView nameTextView = navigationView.getHeaderView(0).findViewById(R.id.textViewUserName);
@@ -366,17 +362,14 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             TextView bubble = new TextView(this);
             bubble.setText(city);
 
-            // Increase padding (left, top, right, bottom)
-            bubble.setPadding(48, 32, 48, 32);  // Increased internal padding
-            bubble.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);  // Use SP units
+            bubble.setPadding(48, 32, 48, 32);
+            bubble.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
 
-            // Set minimum touch target height (48dp recommended for accessibility)
             int minHeight = (int) TypedValue.applyDimension(
                     TypedValue.COMPLEX_UNIT_DIP, 48, getResources().getDisplayMetrics()
             );
             bubble.setMinHeight(minHeight);
 
-            // Add background after setting padding
             bubble.setBackgroundResource(R.drawable.rounded_bubble);
             bubble.setTextColor(getResources().getColor(android.R.color.black));
 
@@ -387,7 +380,6 @@ public class UserDashboardActivity extends AppCompatActivity implements BottomNa
             params.setMargins(16, 16, 16, 16);
             bubble.setLayoutParams(params);
 
-            // Existing click listeners
             bubble.setClickable(true);
             bubble.setOnClickListener(v -> {
                 updateLocation(city);

@@ -44,7 +44,6 @@ public class EventDetailsActivity extends AppCompatActivity {
 
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-        // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Event Details");
@@ -56,7 +55,6 @@ public class EventDetailsActivity extends AppCompatActivity {
         toolbar.setBackgroundColor(getResources().getColor(R.color.white));
 
 
-        // Initialize views
         textViewName = findViewById(R.id.textViewEventName);
         textViewFormattedDate = findViewById(R.id.textViewFormattedDate);
         textViewDayAndTime = findViewById(R.id.textViewDayAndTime);
@@ -69,40 +67,32 @@ public class EventDetailsActivity extends AppCompatActivity {
         TextView textViewCompanyCountNew = findViewById(R.id.textViewCompanyCountNew);
         TextView textViewSeeAllNew = findViewById(R.id.textViewSeeAllNew);
 
-        // Get event data
         event = (Event) getIntent().getSerializableExtra("event");
         if (event != null) {
             textViewName.setText(event.getName());
 
-            // Format date with ordinal suffix
             Date eventDate = event.getDate();
             textViewFormattedDate.setText(getFormattedDate(eventDate));
             SimpleDateFormat dayTimeFormat = new SimpleDateFormat("EEEE, HH:mm", Locale.getDefault());
             textViewDayAndTime.setText(dayTimeFormat.format(eventDate));
 
-            // Location (using same value for name and address due to JSON limitation)
             textViewLocationName.setText(event.getLocation());
             textViewAddress.setText(event.getLocation());
 
-            // Description
             textViewDescription.setText(event.getDescription());
 
-            // Company count
             textViewCompanyCountNew.setText(String.valueOf(event.getCompanies().size()) + " Companies are Attending");
         }
 
-        // Date section click listener
         dateSection.setOnClickListener(v -> {
             Intent intent = new Intent(EventDetailsActivity.this, CreateReminderActivity.class);
             intent.putExtra("event", event);
             startActivity(intent);
         });
 
-        // Location section click listener
         locationSection.setOnClickListener(v -> {
             String location = event.getLocation();
 
-            // Check if location is in coordinate format
             if (location.contains(",")) {
                 try {
                     String[] parts = location.split(",");
@@ -119,7 +109,6 @@ public class EventDetailsActivity extends AppCompatActivity {
                         Toast.makeText(EventDetailsActivity.this, "Google Maps not installed", Toast.LENGTH_SHORT).show();
                     }
                 } catch (NumberFormatException e) {
-                    // If not valid coordinates, fall back to search
                     openMapsSearch(location);
                 }
             } else {
@@ -127,7 +116,6 @@ public class EventDetailsActivity extends AppCompatActivity {
             }
         });
 
-        // See All click listener
         textViewSeeAllNew.setOnClickListener(v -> {
             Intent intent = new Intent(EventDetailsActivity.this, CompanyListActivity.class);
             intent.putStringArrayListExtra("companies", new ArrayList<>(event.getCompanies()));
@@ -137,7 +125,7 @@ public class EventDetailsActivity extends AppCompatActivity {
 
         notesEditText = findViewById(R.id.editTextNotes);
         String eventId = getIntent().getStringExtra("eventId");
-        if (eventId == null) eventId = "default_event"; // Fallback
+        if (eventId == null) eventId = "default_event";
         prefs = getSharedPreferences("notes", MODE_PRIVATE);
         String savedNotes = prefs.getString(eventId, "");
         notesEditText.setText(savedNotes);
@@ -177,7 +165,6 @@ public class EventDetailsActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    // Helper method to format date with ordinal suffix (e.g., "15th December 2025")
     private String getFormattedDate(Date date) {
         SimpleDateFormat dayFormat = new SimpleDateFormat("d", Locale.getDefault());
         String day = dayFormat.format(date);

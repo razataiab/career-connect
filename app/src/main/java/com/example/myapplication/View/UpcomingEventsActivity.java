@@ -45,7 +45,6 @@ public class UpcomingEventsActivity extends AppCompatActivity implements BottomN
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
-        // Toolbar setup
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Upcoming Events");
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);

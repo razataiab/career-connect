@@ -59,7 +59,6 @@ public class NearbyEventsActivity extends AppCompatActivity implements BottomNav
         eventController = new EventController(this);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        // Fetch nearby events based on user's location from intent
         String userLocation = getIntent().getStringExtra("userLocation");
         List<Event> nearbyEvents = eventController.getEventsNearby(userLocation);
         adapter = new EventAdapter(nearbyEvents, R.layout.item_event);

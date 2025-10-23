@@ -53,7 +53,6 @@ public class SettingsActivity extends AppCompatActivity {
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
-        // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Settings");
@@ -70,7 +69,6 @@ public class SettingsActivity extends AppCompatActivity {
         buttonViewPrivacyPolicy = findViewById(R.id.buttonViewPrivacyPolicy);
         buttonRequestDataDeletion = findViewById(R.id.buttonRequestDataDeletion);
 
-        // Load saved preferences
         switchLargeText.setChecked(prefs.getBoolean("largeText", false));
         switchHighContrast.setChecked(prefs.getBoolean("highContrast", false));
         switchBatteryPreservation.setChecked(prefs.getBoolean("batteryPreservation", false));

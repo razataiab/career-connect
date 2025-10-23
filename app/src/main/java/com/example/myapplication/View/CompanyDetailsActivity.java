@@ -29,7 +29,6 @@ public class CompanyDetailsActivity extends AppCompatActivity {
 
         getWindow().setStatusBarColor(ContextCompat.getColor(this, R.color.white));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-        // Toolbar setup
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Company Details");
@@ -61,7 +60,6 @@ public class CompanyDetailsActivity extends AppCompatActivity {
             return false;
         });
 
-        // Initialize views
         textViewCompanyName = findViewById(R.id.textViewCompanyName);
         textViewCompanyField = findViewById(R.id.textViewCompanyField);
         textViewFoundedYear = findViewById(R.id.textViewFoundedYear);
@@ -77,7 +75,6 @@ public class CompanyDetailsActivity extends AppCompatActivity {
         textViewOpenMap = findViewById(R.id.textViewOpenMap);
         textViewWebsite = findViewById(R.id.textViewWebsite);
 
-        // Get company data
         Company company = (Company) getIntent().getSerializableExtra("company");
         if (company != null) {
             textViewCompanyName.setText(company.getName());
@@ -85,12 +82,10 @@ public class CompanyDetailsActivity extends AppCompatActivity {
             textViewFoundedYear.setText(company.getFounded() != null ? company.getFounded() : "Not specified");
             textViewEmployeeCount.setText(company.getEmployees() != null ? company.getEmployees() : "Not specified");
 
-            // Set collapsible sections
             briefContent.setText(company.getBrief() != null ? company.getBrief() : "No brief available");
             historyContent.setText(company.getHistory() != null ? company.getHistory() : "No history available");
             companyFunctionsContent.setText(company.getCompanyFunctions() != null ? company.getCompanyFunctions() : "No company functions available");
 
-            // Expand sections for first three companies by default
             if (company.getId().equals("1") || company.getId().equals("2") || company.getId().equals("3")) {
                 briefContent.setVisibility(View.VISIBLE);
                 historyContent.setVisibility(View.VISIBLE);
@@ -101,12 +96,10 @@ public class CompanyDetailsActivity extends AppCompatActivity {
                 companyFunctionsContent.setVisibility(View.GONE);
             }
 
-            // Set up collapsible functionality
             briefHeader.setOnClickListener(v -> toggleVisibility(briefContent));
             historyHeader.setOnClickListener(v -> toggleVisibility(historyContent));
             companyFunctionsHeader.setOnClickListener(v -> toggleVisibility(companyFunctionsContent));
 
-            // Application requirements as bullet points
             String requirements = company.getApplicationRequirements();
             if (requirements != null && !requirements.isEmpty()) {
                 String[] reqList = requirements.split(",\\s*");
@@ -125,7 +118,6 @@ public class CompanyDetailsActivity extends AppCompatActivity {
                 requirementsLayout.addView(tv);
             }
 
-            // Headquarters
             textViewHeadquarters.setText(company.getHeadquarters() != null ? company.getHeadquarters() : "Not specified");
             textViewOpenMap.setOnClickListener(v -> {
                 String location = company.getHeadquarters();
@@ -141,7 +133,6 @@ public class CompanyDetailsActivity extends AppCompatActivity {
                 }
             });
 
-            // Website
             textViewWebsite.setText(company.getWebsite() != null ? company.getWebsite() : "Not specified");
         }
     }

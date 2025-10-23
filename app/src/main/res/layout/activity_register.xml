@@ -152,8 +152,6 @@
         android:layout_width="300dp"
         android:layout_height="74dp"
         android:layout_marginTop="24dp"
-        android:width="271dp"
-        android:height="58dp"
         android:text="SIGN UP"
         android:textSize="16dp"
         android:textAllCaps="true"
@@ -182,8 +180,6 @@
         android:layout_width="300dp"
         android:layout_height="74dp"
         android:layout_marginTop="20dp"
-        android:width="274dp"
-        android:height="57dp"
         android:text="Sign up with Google"
         android:textSize="16dp"
         android:textColor="@color/black"
@@ -206,8 +202,6 @@
         android:layout_width="300dp"
         android:layout_height="74dp"
         android:layout_marginTop="20dp"
-        android:width="274dp"
-        android:height="57dp"
         android:text="Sign up as Guest"
         android:textSize="16dp"
         android:textColor="@color/black"
@@ -224,32 +218,33 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/buttonGoogleSignUp" />
 
-    <!-- Login Text (properly constrained) -->
-    <LinearLayout
-        android:id="@+id/loginLayout"
+    <!-- Login Text (replaced LinearLayout with direct ConstraintLayout constraints) -->
+    <TextView
+        android:id="@+id/textViewAlreadyHaveAccount"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="2dp"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:text="Already have an account? "
+        android:textColor="@color/black"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/buttonGuestSignUp"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="2dp"
+        android:layout_marginLeft="144dp"/>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Already have an account? "
-            android:textColor="@color/black" />
+    <TextView
+        android:id="@+id/textViewLogin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true"
+        android:text="Login"
+        android:textColor="@color/blue"
+        app:layout_constraintStart_toEndOf="@+id/textViewAlreadyHaveAccount"
+        app:layout_constraintTop_toBottomOf="@+id/buttonGuestSignUp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="2dp"/>
 
-        <TextView
-            android:id="@+id/textViewLogin"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:clickable="true"
-            android:focusable="true"
-            android:text="Login"
-            android:textColor="@color/blue" />
-    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

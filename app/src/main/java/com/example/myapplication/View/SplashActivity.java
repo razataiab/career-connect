@@ -41,10 +41,10 @@ public class SplashActivity extends AppCompatActivity {
             if (onboardingCompleted) {
                 intent = new Intent(SplashActivity.this, LoginActivity.class);
             } else {
-                intent = new Intent(SplashActivity.this, OnboardingActivity.class);
+                intent = new Intent(SplashActivity.this, LoginActivity.class);
             }
             startActivity(intent);
             finish();
-        }, 2000); // 2-second delay
+        }, 2000);
     }
 }
